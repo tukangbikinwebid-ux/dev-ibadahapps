@@ -1,5 +1,10 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import PrayerTimeCard from '../components/features/PrayerTimeCard.astro';
+import QuranFeatureCard from '../components/features/QuranFeatureCard.astro';
+import DailyContentCard from '../components/features/DailyContentCard.astro';
+import AsmaulHusnaGrid from '../components/features/AsmaulHusnaGrid.astro';
+import UtilityFeature from '../components/features/UtilityFeature.astro';
 ---
 
 <MainLayout title="Fitur - Media Belajar dan Berkegiatan">
@@ -11,22 +16,55 @@ import MainLayout from '../layouts/MainLayout.astro';
 			</p>
 		</div>
 
-		<!-- Features akan ditambahkan di tahap selanjutnya -->
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-			<div class="bg-white p-6 rounded-lg shadow-md">
-				<h3 class="text-xl font-semibold mb-2">Jadwal Sholat & Qibla</h3>
-				<p class="text-gray-600">Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah Anda</p>
-			</div>
-			
-			<div class="bg-white p-6 rounded-lg shadow-md">
-				<h3 class="text-xl font-semibold mb-2">Al-Qur'an & Terjemahan</h3>
-				<p class="text-gray-600">Baca Al-Qur'an dengan terjemahan dan audio yang berkualitas</p>
-			</div>
-			
-			<div class="bg-white p-6 rounded-lg shadow-md">
-				<h3 class="text-xl font-semibold mb-2">Hadits & Doa Harian</h3>
-				<p class="text-gray-600">Hadits dan doa harian untuk menambah keimanan</p>
-			</div>
+		<!-- Features Showcase -->
+		<div class="space-y-16">
+			<!-- Prayer Time & Qibla -->
+			<section>
+				<div class="text-center mb-8">
+					<h2 class="text-3xl font-bold text-gray-900 mb-4">Jadwal Sholat & Qibla</h2>
+					<p class="text-lg text-gray-600">Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah Anda</p>
+				</div>
+				<PrayerTimeCard />
+			</section>
+
+			<!-- Quran Feature -->
+			<section>
+				<div class="text-center mb-8">
+					<h2 class="text-3xl font-bold text-gray-900 mb-4">Al-Qur'an & Terjemahan</h2>
+					<p class="text-lg text-gray-600">Baca Al-Qur'an dengan terjemahan dan audio yang berkualitas</p>
+				</div>
+				<QuranFeatureCard />
+			</section>
+
+			<!-- Daily Content -->
+			<section>
+				<div class="text-center mb-8">
+					<h2 class="text-3xl font-bold text-gray-900 mb-4">Hadits & Doa Harian</h2>
+					<p class="text-lg text-gray-600">Hadits dan doa harian untuk menambah keimanan</p>
+				</div>
+				<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+					<DailyContentCard type="hadith" />
+					<DailyContentCard type="prayer" />
+				</div>
+			</section>
+
+			<!-- Asmaul Husna -->
+			<section>
+				<div class="text-center mb-8">
+					<h2 class="text-3xl font-bold text-gray-900 mb-4">Asmaul Husna</h2>
+					<p class="text-lg text-gray-600">Pelajari 99 nama Allah yang indah</p>
+				</div>
+				<AsmaulHusnaGrid showCount={6} />
+			</section>
+
+			<!-- Utility Features -->
+			<section>
+				<div class="text-center mb-8">
+					<h2 class="text-3xl font-bold text-gray-900 mb-4">Temukan di Sekitar Anda</h2>
+					<p class="text-lg text-gray-600">Kajian, Resto Halal, dan Masjid Terdekat</p>
+				</div>
+				<UtilityFeature activeTab="kajian" />
+			</section>
 		</div>
 	</div>
 </MainLayout>

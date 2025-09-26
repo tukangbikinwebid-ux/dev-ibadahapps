@@ -1,0 +1,338 @@
+---
+// UtilityFeature component dengan tabs untuk kajian, resto halal, dan masjid
+export interface Props {
+  activeTab?: 'kajian' | 'halal' | 'masjid';
+}
+
+const { activeTab = 'kajian' } = Astro.props;
+
+// Mock data untuk setiap tab
+const kajianData = [
+  {
+    title: "Tafsir Al-Qur'an Juz 1",
+    speaker: "Ust. Abdul Somad",
+    duration: "45 menit",
+    category: "Tafsir",
+    listeners: "12.5K"
+  },
+  {
+    title: "Fiqh Sholat Lengkap",
+    speaker: "Ust. Adi Hidayat",
+    duration: "38 menit",
+    category: "Fiqh",
+    listeners: "8.2K"
+  },
+  {
+    title: "Sejarah Nabi Muhammad",
+    speaker: "Ust. Khalid Basalamah",
+    duration: "52 menit",
+    category: "Sejarah",
+    listeners: "15.1K"
+  },
+  {
+    title: "Akhlak Muslim Sehari-hari",
+    speaker: "Ust. Hanan Attaki",
+    duration: "41 menit",
+    category: "Akhlak",
+    listeners: "9.7K"
+  }
+];
+
+const halalData = [
+  {
+    name: "Warung Nasi Padang Sederhana",
+    address: "Jl. Sudirman No. 123, Jakarta Pusat",
+    rating: 4.8,
+    distance: "0.5 km",
+    category: "Nasi Padang"
+  },
+  {
+    name: "Restoran Ayam Bakar Madu",
+    address: "Jl. Thamrin No. 45, Jakarta Selatan",
+    rating: 4.6,
+    distance: "1.2 km",
+    category: "Ayam Bakar"
+  },
+  {
+    name: "Kedai Kopi Halal",
+    address: "Jl. Gatot Subroto No. 78, Jakarta Barat",
+    rating: 4.9,
+    distance: "0.8 km",
+    category: "Kopi & Snack"
+  },
+  {
+    name: "Bakso Malang Pak Haji",
+    address: "Jl. Senayan No. 12, Jakarta Selatan",
+    rating: 4.7,
+    distance: "1.5 km",
+    category: "Bakso"
+  }
+];
+
+const masjidData = [
+  {
+    name: "Masjid Istiqlal",
+    address: "Jl. Taman Wijaya Kusuma, Jakarta Pusat",
+    distance: "2.1 km",
+    capacity: "200,000",
+    facilities: ["Parkir", "AC", "Sound System", "Wudhu"]
+  },
+  {
+    name: "Masjid Al-Azhar",
+    address: "Jl. Sisingamangaraja, Jakarta Selatan",
+    distance: "1.8 km",
+    capacity: "15,000",
+    facilities: ["Parkir", "AC", "Perpustakaan", "Wudhu"]
+  },
+  {
+    name: "Masjid Cut Meutia",
+    address: "Jl. Cut Meutia No. 1, Jakarta Pusat",
+    distance: "0.9 km",
+    capacity: "5,000",
+    facilities: ["Parkir", "AC", "Wudhu"]
+  },
+  {
+    name: "Masjid At-Tin",
+    address: "Jl. Taman Mini Indonesia Indah, Jakarta Timur",
+    distance: "3.2 km",
+    capacity: "8,000",
+    facilities: ["Parkir", "AC", "Sound System", "Wudhu", "Kantin"]
+  }
+];
+---
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-white text-lg font-semibold">Temukan di Sekitar Anda</h3>
+        <p class="text-indigo-100 text-sm">Kajian, Resto Halal, dan Masjid Terdekat</p>
+      </div>
+      <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="border-b border-gray-200">
+    <nav class="flex">
+      <button class={`flex-1 px-6 py-4 text-sm font-medium transition-colors ${
+        activeTab === 'kajian' 
+          ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50' 
+          : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+      }`}>
+        <div class="flex items-center justify-center space-x-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+          </svg>
+          <span>Kajian</span>
+        </div>
+      </button>
+      
+      <button class={`flex-1 px-6 py-4 text-sm font-medium transition-colors ${
+        activeTab === 'halal' 
+          ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50' 
+          : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+      }`}>
+        <div class="flex items-center justify-center space-x-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01" />
+          </svg>
+          <span>Resto Halal</span>
+        </div>
+      </button>
+      
+      <button class={`flex-1 px-6 py-4 text-sm font-medium transition-colors ${
+        activeTab === 'masjid' 
+          ? 'text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50' 
+          : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+      }`}>
+        <div class="flex items-center justify-center space-x-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          <span>Masjid</span>
+        </div>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Tab Content -->
+  <div class="p-6">
+    {activeTab === 'kajian' && (
+      <div class="space-y-4">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="text-lg font-semibold text-gray-800">Kajian Terbaru</h4>
+          <span class="text-sm text-gray-500">4 kajian tersedia</span>
+        </div>
+        
+        {kajianData.map((kajian, index) => (
+          <div class="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-lg p-4 border border-indigo-100 hover:shadow-md transition-shadow">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+              </div>
+              
+              <div class="flex-1">
+                <h5 class="font-semibold text-gray-800 mb-1">{kajian.title}</h5>
+                <p class="text-sm text-gray-600 mb-2">{kajian.speaker}</p>
+                
+                <div class="flex items-center space-x-4 text-xs text-gray-500">
+                  <span class="flex items-center">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {kajian.duration}
+                  </span>
+                  <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">
+                    {kajian.category}
+                  </span>
+                  <span class="flex items-center">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    {kajian.listeners}
+                  </span>
+                </div>
+              </div>
+              
+              <button class="p-2 text-indigo-600 hover:bg-indigo-100 rounded-lg transition-colors">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {activeTab === 'halal' && (
+      <div class="space-y-4">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="text-lg font-semibold text-gray-800">Restoran Halal Terdekat</h4>
+          <span class="text-sm text-gray-500">4 restoran tersedia</span>
+        </div>
+        
+        {halalData.map((resto, index) => (
+          <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-100 hover:shadow-md transition-shadow">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01" />
+                </svg>
+              </div>
+              
+              <div class="flex-1">
+                <h5 class="font-semibold text-gray-800 mb-1">{resto.name}</h5>
+                <p class="text-sm text-gray-600 mb-2">{resto.address}</p>
+                
+                <div class="flex items-center space-x-4 text-xs text-gray-500">
+                  <span class="flex items-center">
+                    <svg class="w-3 h-3 mr-1 text-yellow-500" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    {resto.rating}
+                  </span>
+                  <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full">
+                    {resto.category}
+                  </span>
+                  <span class="flex items-center">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    </svg>
+                    {resto.distance}
+                  </span>
+                </div>
+              </div>
+              
+              <button class="p-2 text-green-600 hover:bg-green-100 rounded-lg transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+
+    {activeTab === 'masjid' && (
+      <div class="space-y-4">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="text-lg font-semibold text-gray-800">Masjid Terdekat</h4>
+          <span class="text-sm text-gray-500">4 masjid tersedia</span>
+        </div>
+        
+        {masjidData.map((masjid, index) => (
+          <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4 border border-blue-100 hover:shadow-md transition-shadow">
+            <div class="flex items-start space-x-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              
+              <div class="flex-1">
+                <h5 class="font-semibold text-gray-800 mb-1">{masjid.name}</h5>
+                <p class="text-sm text-gray-600 mb-2">{masjid.address}</p>
+                
+                <div class="flex items-center space-x-4 text-xs text-gray-500 mb-2">
+                  <span class="flex items-center">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    </svg>
+                    {masjid.distance}
+                  </span>
+                  <span class="flex items-center">
+                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    {masjid.capacity} jamaah
+                  </span>
+                </div>
+                
+                <div class="flex flex-wrap gap-1">
+                  {masjid.facilities.map((facility) => (
+                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs">
+                      {facility}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <button class="p-2 text-blue-600 hover:bg-blue-100 rounded-lg transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <!-- Footer Info -->
+  <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+    <div class="flex items-center justify-between text-sm text-gray-600">
+      <div class="flex items-center space-x-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Data diperbarui setiap hari</span>
+      </div>
+      <button class="text-indigo-600 hover:text-indigo-700 font-medium">
+        Lihat Semua →
+      </button>
+    </div>
+  </div>
+</div>

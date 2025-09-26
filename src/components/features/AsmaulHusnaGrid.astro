@@ -1,0 +1,180 @@
+---
+// AsmaulHusnaGrid component untuk showcase Asmaul Husna
+export interface Props {
+  showCount?: number;
+}
+
+const { showCount = 6 } = Astro.props;
+
+// Mock data untuk Asmaul Husna
+const asmaulHusna = [
+  {
+    arabic: "الرحمن",
+    transliteration: "Ar-Rahman",
+    meaning: "Yang Maha Pengasih",
+    description: "Maha Pengasih kepada semua makhluk di dunia"
+  },
+  {
+    arabic: "الرحيم",
+    transliteration: "Ar-Rahim",
+    meaning: "Yang Maha Penyayang",
+    description: "Maha Penyayang kepada hamba-hamba yang beriman"
+  },
+  {
+    arabic: "الملك",
+    transliteration: "Al-Malik",
+    meaning: "Yang Maha Merajai",
+    description: "Raja dari segala raja, pemilik kekuasaan mutlak"
+  },
+  {
+    arabic: "القدوس",
+    transliteration: "Al-Quddus",
+    meaning: "Yang Maha Suci",
+    description: "Maha Suci dari segala kekurangan dan cela"
+  },
+  {
+    arabic: "السلام",
+    transliteration: "As-Salam",
+    meaning: "Yang Maha Memberi Kesejahteraan",
+    description: "Sumber kedamaian dan kesejahteraan"
+  },
+  {
+    arabic: "المؤمن",
+    transliteration: "Al-Mu'min",
+    meaning: "Yang Maha Memberi Keamanan",
+    description: "Yang memberikan keamanan kepada hamba-hamba-Nya"
+  },
+  {
+    arabic: "المهيمن",
+    transliteration: "Al-Muhaymin",
+    meaning: "Yang Maha Memelihara",
+    description: "Yang mengawasi dan memelihara segala sesuatu"
+  },
+  {
+    arabic: "العزيز",
+    transliteration: "Al-Aziz",
+    meaning: "Yang Maha Perkasa",
+    description: "Yang tidak terkalahkan dan sangat perkasa"
+  },
+  {
+    arabic: "الجبار",
+    transliteration: "Al-Jabbar",
+    meaning: "Yang Maha Memaksa",
+    description: "Yang memaksa kehendak-Nya dengan kekuasaan"
+  }
+];
+
+const displayData = asmaulHusna.slice(0, showCount);
+---
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-amber-600 to-amber-700 px-6 py-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h3 class="text-white text-lg font-semibold">Asmaul Husna</h3>
+        <p class="text-amber-100 text-sm">99 Nama Allah yang Indah</p>
+      </div>
+      <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-6">
+    <!-- Grid of Asmaul Husna -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {displayData.map((asma, index) => (
+        <div class="group bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-4 border border-amber-100 hover:shadow-md transition-all duration-300 hover:scale-105">
+          <!-- Arabic Text -->
+          <div class="text-center mb-3">
+            <div class="bg-white rounded-lg p-3 shadow-sm">
+              <p class="text-2xl font-arabic text-gray-800" dir="rtl">
+                {asma.arabic}
+              </p>
+            </div>
+          </div>
+
+          <!-- Transliteration -->
+          <div class="text-center mb-2">
+            <h4 class="font-semibold text-amber-800 text-sm">
+              {asma.transliteration}
+            </h4>
+          </div>
+
+          <!-- Meaning -->
+          <div class="text-center mb-3">
+            <p class="text-gray-700 text-sm font-medium">
+              {asma.meaning}
+            </p>
+          </div>
+
+          <!-- Description (on hover) -->
+          <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="bg-amber-100 rounded-lg p-2 border border-amber-200">
+              <p class="text-xs text-amber-800 text-center">
+                {asma.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Decorative Elements -->
+          <div class="flex justify-center mt-2">
+            <div class="flex space-x-1">
+              {[...Array(3)].map((_, i) => (
+                <div class={`w-1 h-1 rounded-full ${
+                  i === index % 3 ? 'bg-amber-500' : 'bg-amber-200'
+                }`}></div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Info Section -->
+    <div class="mt-8 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-6 border border-amber-200">
+      <div class="text-center">
+        <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+        </div>
+        
+        <h4 class="text-lg font-semibold text-amber-800 mb-2">
+          Keutamaan Asmaul Husna
+        </h4>
+        
+        <p class="text-amber-700 text-sm leading-relaxed mb-4">
+          "Allah memiliki 99 nama, seratus kurang satu. Barangsiapa menghafalnya akan masuk surga."
+          <br>
+          <span class="text-xs text-amber-600">- HR. Bukhari dan Muslim</span>
+        </p>
+
+        <div class="flex justify-center space-x-4">
+          <div class="text-center">
+            <p class="text-2xl font-bold text-amber-600">99</p>
+            <p class="text-xs text-amber-700">Nama Indah</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-amber-600">∞</p>
+            <p class="text-xs text-amber-700">Keutamaan</p>
+          </div>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-amber-600">100%</p>
+            <p class="text-xs text-amber-700">Barakah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Button -->
+    <div class="mt-6 text-center">
+      <button class="bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-200 shadow-lg hover:shadow-xl">
+        Lihat Semua 99 Nama
+      </button>
+    </div>
+  </div>
+</div>
