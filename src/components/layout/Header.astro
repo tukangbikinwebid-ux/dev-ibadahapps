@@ -149,10 +149,10 @@ const { currentLocale = 'id' } = Astro.props;
 		</div>
 
 		<!-- Mobile Sidebar Overlay -->
-		<div id="mobile-overlay" class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity duration-300"></div>
+		<div id="mobile-overlay" class="md:hidden fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm z-40 hidden transition-opacity duration-300"></div>
 
 		<!-- Mobile Sidebar -->
-		<div id="mobile-sidebar" class="md:hidden fixed top-0 left-0 h-full w-80 bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+		<div id="mobile-sidebar" class="md:hidden fixed top-0 right-0 h-full w-80 bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
 			<!-- Sidebar Header -->
 			<div class="flex items-center justify-between p-6 border-b border-gray-200">
 				<div class="flex items-center">
@@ -320,14 +320,14 @@ const { currentLocale = 'id' } = Astro.props;
 
 		// Function to open sidebar
 		function openSidebar() {
-			mobileSidebar.classList.remove('-translate-x-full');
+			mobileSidebar.classList.remove('translate-x-full');
 			mobileOverlay.classList.remove('hidden');
 			document.body.style.overflow = 'hidden'; // Prevent body scroll
 		}
 
 		// Function to close sidebar
 		function closeSidebar() {
-			mobileSidebar.classList.add('-translate-x-full');
+			mobileSidebar.classList.add('translate-x-full');
 			mobileOverlay.classList.add('hidden');
 			document.body.style.overflow = ''; // Restore body scroll
 		}
