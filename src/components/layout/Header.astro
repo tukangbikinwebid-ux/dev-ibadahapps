@@ -1,5 +1,12 @@
 ---
+import LanguageToggle from '../ui/LanguageToggle.astro';
+
 // Header component untuk navigasi utama
+export interface Props {
+  currentLocale?: 'id' | 'en';
+}
+
+const { currentLocale = 'id' } = Astro.props;
 ---
 
 <header class="bg-white shadow-sm border-b">
@@ -34,9 +41,11 @@
 				</a>
 			</nav>
 
-			<!-- Mobile menu button -->
-			<div class="md:hidden">
-				<button type="button" class="text-gray-700 hover:text-green-600 focus:outline-none focus:text-green-600">
+			<!-- Language Toggle & Mobile menu button -->
+			<div class="flex items-center space-x-4">
+				<LanguageToggle currentLocale={currentLocale} />
+				
+				<button type="button" class="md:hidden text-gray-700 hover:text-green-600 focus:outline-none focus:text-green-600">
 					<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
 						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
 					</svg>
