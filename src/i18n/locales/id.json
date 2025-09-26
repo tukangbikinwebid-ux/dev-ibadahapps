@@ -1,0 +1,40 @@
+{
+  "site": {
+    "title": "Media Belajar dan Berkegiatan",
+    "description": "Platform digital untuk pembelajaran dan kegiatan keislaman yang komprehensif"
+  },
+  "navigation": {
+    "home": "Beranda",
+    "features": "Fitur",
+    "blog": "Blog",
+    "about": "Tentang Kami",
+    "donate": "Donasi",
+    "contact": "Kontak"
+  },
+  "features": {
+    "prayerTime": {
+      "title": "Jadwal Sholat & Qibla",
+      "description": "Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah Anda"
+    },
+    "quran": {
+      "title": "Al-Qur'an & Terjemahan",
+      "description": "Baca Al-Qur'an dengan terjemahan dan audio yang berkualitas"
+    },
+    "hadith": {
+      "title": "Hadits & Doa Harian",
+      "description": "Hadits dan doa harian untuk menambah keimanan"
+    },
+    "asmaulHusna": {
+      "title": "Asmaul Husna",
+      "description": "Pelajari 99 nama Allah yang indah"
+    },
+    "kajian": {
+      "title": "Kajian & Masjid",
+      "description": "Temukan kajian terdekat dan masjid di sekitar Anda"
+    },
+    "tracker": {
+      "title": "Prayer Tracker",
+      "description": "Pantau dan catat ibadah harian Anda"
+    }
+  }
+}

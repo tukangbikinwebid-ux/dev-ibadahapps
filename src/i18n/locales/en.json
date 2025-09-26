@@ -1,0 +1,40 @@
+{
+  "site": {
+    "title": "Islamic Learning & Activity Media",
+    "description": "Comprehensive digital platform for Islamic learning and activities"
+  },
+  "navigation": {
+    "home": "Home",
+    "features": "Features",
+    "blog": "Blog",
+    "about": "About Us",
+    "donate": "Donate",
+    "contact": "Contact"
+  },
+  "features": {
+    "prayerTime": {
+      "title": "Prayer Times & Qibla",
+      "description": "Accurate prayer times and Qibla compass to assist your worship"
+    },
+    "quran": {
+      "title": "Quran & Translation",
+      "description": "Read the Quran with quality translations and audio"
+    },
+    "hadith": {
+      "title": "Daily Hadith & Prayers",
+      "description": "Daily hadith and prayers to strengthen your faith"
+    },
+    "asmaulHusna": {
+      "title": "Asmaul Husna",
+      "description": "Learn the 99 beautiful names of Allah"
+    },
+    "kajian": {
+      "title": "Lectures & Mosques",
+      "description": "Find nearby lectures and mosques around you"
+    },
+    "tracker": {
+      "title": "Prayer Tracker",
+      "description": "Track and record your daily worship"
+    }
+  }
+}
