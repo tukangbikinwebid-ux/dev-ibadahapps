@@ -1,45 +1,276 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+
+// Mock data untuk program donasi
+const donationPrograms = [
+	{
+		id: 1,
+		title: "Pengembangan Aplikasi",
+		description: "Mendukung pengembangan fitur-fitur baru dan perbaikan aplikasi untuk pengalaman yang lebih baik",
+		amount: "Rp 50.000",
+		icon: "📱",
+		progress: 75,
+		target: "Rp 100.000.000",
+		raised: "Rp 75.000.000"
+	},
+	{
+		id: 2,
+		title: "Konten Islami",
+		description: "Mendukung pembuatan konten berkualitas tinggi, artikel, dan materi pembelajaran Islam",
+		amount: "Rp 25.000",
+		icon: "📚",
+		progress: 60,
+		target: "Rp 50.000.000",
+		raised: "Rp 30.000.000"
+	},
+	{
+		id: 3,
+		title: "Infrastruktur Server",
+		description: "Mendukung biaya server dan infrastruktur untuk menjaga aplikasi tetap online 24/7",
+		amount: "Rp 100.000",
+		icon: "🖥️",
+		progress: 45,
+		target: "Rp 200.000.000",
+		raised: "Rp 90.000.000"
+	},
+	{
+		id: 4,
+		title: "Tim Pengembang",
+		description: "Mendukung tim pengembang dan ahli konten untuk terus berinovasi dan memberikan yang terbaik",
+		amount: "Rp 75.000",
+		icon: "👥",
+		progress: 30,
+		target: "Rp 150.000.000",
+		raised: "Rp 45.000.000"
+	}
+];
+
+// Mock data untuk donatur
+const recentDonors = [
+	{ name: "Ahmad S.", amount: "Rp 100.000", date: "2 jam yang lalu" },
+	{ name: "Fatimah Z.", amount: "Rp 50.000", date: "5 jam yang lalu" },
+	{ name: "Umar A.", amount: "Rp 200.000", date: "1 hari yang lalu" },
+	{ name: "Aisyah M.", amount: "Rp 75.000", date: "1 hari yang lalu" },
+	{ name: "Abdullah K.", amount: "Rp 150.000", date: "2 hari yang lalu" }
+];
+
+// Mock data untuk manfaat donasi
+const benefits = [
+	{
+		title: "Akses Premium",
+		description: "Dapatkan akses ke fitur-fitur premium dan konten eksklusif",
+		icon: "⭐"
+	},
+	{
+		title: "Update Prioritas",
+		description: "Dapatkan notifikasi update dan fitur baru terlebih dahulu",
+		icon: "🔔"
+	},
+	{
+		title: "Komunitas VIP",
+		description: "Bergabung dengan komunitas donatur dan berinteraksi langsung dengan tim",
+		icon: "👑"
+	},
+	{
+		title: "Laporan Transparan",
+		description: "Dapatkan laporan penggunaan donasi secara transparan dan detail",
+		icon: "📊"
+	}
+];
 ---
 
-<MainLayout title="Donasi - Media Belajar dan Berkegiatan">
-	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-		<div class="text-center mb-12">
-			<h1 class="text-4xl font-bold text-gray-900 mb-4">Donasi</h1>
-			<p class="text-xl text-gray-600">
-				Bantu kami mengembangkan platform ini untuk kemaslahatan umat
-			</p>
+<MainLayout title="Donasi - Media Belajar dan Berkegiatan" currentLocale="id">
+	<!-- Hero Section -->
+	<section class="bg-gradient-to-br from-amber-600 via-amber-700 to-orange-800 text-white py-20 relative overflow-hidden">
+		<div class="absolute inset-0 opacity-10">
+			<div class="absolute top-10 left-10 w-20 h-20 border-2 border-white rounded-full"></div>
+			<div class="absolute top-32 right-20 w-16 h-16 border-2 border-white rounded-full"></div>
+			<div class="absolute bottom-20 left-1/4 w-12 h-12 border-2 border-white rounded-full"></div>
 		</div>
-
-		<div class="bg-green-50 p-8 rounded-lg text-center">
-			<h2 class="text-2xl font-bold text-gray-900 mb-4">Dukung Pengembangan</h2>
-			<p class="text-gray-700 mb-6">
-				Donasi Anda akan membantu kami mengembangkan fitur-fitur baru dan menjaga kualitas 
-				platform Media Belajar dan Berkegiatan agar dapat terus melayani umat muslim.
-			</p>
-			
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-				<div class="bg-white p-6 rounded-lg">
-					<h3 class="text-lg font-semibold mb-2">Bank Transfer</h3>
-					<p class="text-gray-600">BCA: 1234567890</p>
-					<p class="text-gray-600">a.n. Media Islami</p>
-				</div>
-				
-				<div class="bg-white p-6 rounded-lg">
-					<h3 class="text-lg font-semibold mb-2">E-Wallet</h3>
-					<p class="text-gray-600">DANA: 081234567890</p>
-					<p class="text-gray-600">a.n. Media Islami</p>
-				</div>
-				
-				<div class="bg-white p-6 rounded-lg">
-					<h3 class="text-lg font-semibold mb-2">PayPal</h3>
-					<p class="text-gray-600">donate@mediaislami.com</p>
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+			<div class="text-center">
+				<h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+					<span class="text-amber-200">Donasi</span> untuk Kebaikan
+				</h1>
+				<p class="text-xl md:text-2xl mb-8 text-amber-100 max-w-3xl mx-auto leading-relaxed">
+					Bantu kami mengembangkan platform yang memudahkan umat Islam dalam belajar dan beribadah
+				</p>
+				<div class="flex flex-col sm:flex-row gap-4 justify-center">
+					<button class="bg-white text-amber-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl">
+						Donasi Sekarang
+					</button>
+					<button class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-amber-600 transition-all duration-200">
+						Lihat Program
+					</button>
 				</div>
 			</div>
-
-			<p class="text-sm text-gray-500">
-				Terima kasih atas dukungan dan kepercayaan Anda. Semoga Allah membalas kebaikan Anda.
-			</p>
 		</div>
-	</div>
+	</section>
+
+	<!-- Why Donate -->
+	<section class="py-20 bg-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-16">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">Mengapa Berdonasi?</h2>
+				<p class="text-xl text-gray-600">Dukungan Anda sangat berarti untuk kemajuan umat Islam</p>
+			</div>
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+				{benefits.map((benefit) => (
+					<div class="text-center p-6 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-100 hover:shadow-lg transition-all duration-300">
+						<div class="text-4xl mb-4">{benefit.icon}</div>
+						<h3 class="text-xl font-semibold text-gray-900 mb-3">{benefit.title}</h3>
+						<p class="text-gray-600 leading-relaxed">{benefit.description}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Donation Programs -->
+	<section class="py-20 bg-gray-50">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-16">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">Program Donasi</h2>
+				<p class="text-xl text-gray-600">Pilih program yang ingin Anda dukung</p>
+			</div>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+				{donationPrograms.map((program) => (
+					<div class="bg-white rounded-xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100">
+						<div class="flex items-center mb-6">
+							<div class="text-4xl mr-4">{program.icon}</div>
+							<div>
+								<h3 class="text-xl font-semibold text-gray-900 mb-2">{program.title}</h3>
+								<p class="text-gray-600">{program.description}</p>
+							</div>
+						</div>
+						<div class="mb-6">
+							<div class="flex justify-between items-center mb-2">
+								<span class="text-sm text-gray-600">Progress</span>
+								<span class="text-sm font-medium text-gray-900">{program.progress}%</span>
+							</div>
+							<div class="w-full bg-gray-200 rounded-full h-2">
+								<div class="bg-amber-600 h-2 rounded-full" style={`width: ${program.progress}%`}></div>
+							</div>
+							<div class="flex justify-between items-center mt-2">
+								<span class="text-sm text-gray-600">Terkumpul: {program.raised}</span>
+								<span class="text-sm text-gray-600">Target: {program.target}</span>
+							</div>
+						</div>
+						<div class="flex items-center justify-between">
+							<span class="text-2xl font-bold text-amber-600">{program.amount}</span>
+							<button class="bg-amber-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-amber-700 transition-colors">
+								Donasi
+							</button>
+						</div>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Quick Donation -->
+	<section class="py-20 bg-white">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-12">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">Donasi Cepat</h2>
+				<p class="text-xl text-gray-600">Pilih nominal donasi yang sesuai dengan kemampuan Anda</p>
+			</div>
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+				<button class="bg-amber-100 text-amber-700 p-4 rounded-lg font-semibold hover:bg-amber-200 transition-colors">
+					Rp 25.000
+				</button>
+				<button class="bg-amber-100 text-amber-700 p-4 rounded-lg font-semibold hover:bg-amber-200 transition-colors">
+					Rp 50.000
+				</button>
+				<button class="bg-amber-100 text-amber-700 p-4 rounded-lg font-semibold hover:bg-amber-200 transition-colors">
+					Rp 100.000
+				</button>
+				<button class="bg-amber-100 text-amber-700 p-4 rounded-lg font-semibold hover:bg-amber-200 transition-colors">
+					Rp 250.000
+				</button>
+			</div>
+			<div class="text-center">
+				<button class="bg-amber-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-amber-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+					Donasi Sekarang
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Recent Donors -->
+	<section class="py-20 bg-gray-50">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-12">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">Donatur Terbaru</h2>
+				<p class="text-xl text-gray-600">Terima kasih atas dukungan Anda</p>
+			</div>
+			<div class="bg-white rounded-xl p-8 shadow-sm">
+				<div class="space-y-4">
+					{recentDonors.map((donor) => (
+						<div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+							<div class="flex items-center">
+								<div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center mr-4">
+									<svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+									</svg>
+								</div>
+								<div>
+									<p class="font-medium text-gray-900">{donor.name}</p>
+									<p class="text-sm text-gray-500">{donor.date}</p>
+								</div>
+							</div>
+							<span class="text-lg font-semibold text-amber-600">{donor.amount}</span>
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Impact -->
+	<section class="py-20 bg-white">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="text-center mb-16">
+				<h2 class="text-4xl font-bold text-gray-900 mb-4">Dampak Donasi Anda</h2>
+				<p class="text-xl text-gray-600">Lihat bagaimana donasi Anda membuat perbedaan</p>
+			</div>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+				<div class="text-center p-8 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-100">
+					<div class="text-4xl mb-4">📱</div>
+					<h3 class="text-xl font-semibold text-gray-900 mb-3">Fitur Baru</h3>
+					<p class="text-gray-600">Donasi Anda membantu pengembangan fitur-fitur baru yang memudahkan ibadah</p>
+				</div>
+				<div class="text-center p-8 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-100">
+					<div class="text-4xl mb-4">📚</div>
+					<h3 class="text-xl font-semibold text-gray-900 mb-3">Konten Berkualitas</h3>
+					<p class="text-gray-600">Mendukung pembuatan konten Islami yang akurat dan bermanfaat</p>
+				</div>
+				<div class="text-center p-8 bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-100">
+					<div class="text-4xl mb-4">🌍</div>
+					<h3 class="text-xl font-semibold text-gray-900 mb-3">Jangkauan Global</h3>
+					<p class="text-gray-600">Membantu platform kami menjangkau lebih banyak umat Islam di seluruh dunia</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="py-20 bg-gradient-to-r from-amber-600 to-orange-700 text-white">
+		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+			<h2 class="text-4xl md:text-5xl font-bold mb-6">
+				Siap Berdonasi?
+			</h2>
+			<p class="text-xl text-amber-100 mb-8 max-w-2xl mx-auto">
+				Setiap donasi Anda adalah investasi untuk kemajuan umat Islam dan teknologi yang bermanfaat
+			</p>
+			<div class="flex flex-col sm:flex-row gap-4 justify-center">
+				<button class="bg-white text-amber-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-200 shadow-lg hover:shadow-xl">
+					Donasi Sekarang
+				</button>
+				<a href="/contact" class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold hover:bg-white hover:text-amber-600 transition-all duration-200">
+					Hubungi Kami
+				</a>
+			</div>
+		</div>
+	</section>
 </MainLayout>
