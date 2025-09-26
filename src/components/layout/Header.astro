@@ -9,7 +9,7 @@ export interface Props {
 const { currentLocale = 'id' } = Astro.props;
 ---
 
-<header class="bg-white/95 backdrop-blur-md shadow-sm border-b sticky top-0 z-50">
+<header class="bg-white/95 backdrop-blur-md shadow-sm border-b sticky top-0 z-40">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex justify-between items-center h-16">
 			<!-- Logo -->
@@ -149,10 +149,10 @@ const { currentLocale = 'id' } = Astro.props;
 		</div>
 
 		<!-- Mobile Sidebar Overlay -->
-		<div id="mobile-overlay" class="md:hidden fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm z-40 hidden transition-opacity duration-300"></div>
+		<div id="mobile-overlay" class="md:hidden fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm z-[9998] hidden transition-opacity duration-300"></div>
 
 		<!-- Mobile Sidebar -->
-		<div id="mobile-sidebar" class="md:hidden fixed top-0 right-0 h-full w-80 bg-white shadow-xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+		<div id="mobile-sidebar" class="md:hidden fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-[9999] transform translate-x-full transition-transform duration-300 ease-in-out">
 			<!-- Sidebar Header -->
 			<div class="flex items-center justify-between p-6 border-b border-gray-200">
 				<div class="flex items-center">
