@@ -10,38 +10,38 @@ Styling: Tailwind CSS
 Tahap 1: Inisialisasi & Pengaturan Proyek
 Langkah ini tetap sama, sebagai fondasi yang solid.
 
-[ ] Inisialisasi Proyek Astro dengan Tailwind CSS.
+[x] Inisialisasi Proyek Astro dengan Tailwind CSS.
 
 Prompt untuk Cursor:
 
 Generate the terminal command to create a new Astro project named 'media-islami-web' and integrate Tailwind CSS during the setup process.
-[ ] Buat struktur folder yang scalable. Termasuk src/components, src/layouts, src/pages, src/data (untuk mock data), dan src/i18n.
+[x] Buat struktur folder yang scalable. Termasuk src/components, src/layouts, src/pages, src/data (untuk mock data), dan src/i18n.
 
 Prompt untuk Cursor:
 
 Suggest a scalable folder structure for an Astro project that will support multiple languages. Show me where to place pages, layouts, components, and i18n configuration files.
-[ ] Inisialisasi Git repository dan buat initial commit.
+[x] Inisialisasi Git repository dan buat initial commit.
 
 Tahap 2: Pengembangan Frontend (UI Showcase)
 Fase ini dibagi menjadi pembangunan kerangka (layout, halaman inti) dan pembuatan komponen spesifik untuk setiap fitur.
 
 2.1. Layout & Komponen Global
-[ ] Buat Layout Utama (MainLayout.astro). Ini akan menjadi cangkang untuk semua halaman, berisi Header dan Footer.
+[x] Buat Layout Utama (MainLayout.astro). Ini akan menjadi cangkang untuk semua halaman, berisi Header dan Footer.
 
-[ ] Buat Komponen Header & Footer. Navigasi yang jelas dan informasi kontak adalah kunci.
+[x] Buat Komponen Header & Footer. Navigasi yang jelas dan informasi kontak adalah kunci.
 
-[ ] Siapkan Struktur Multi-Bahasa (i18n). Buat file id.json dan en.json untuk menampung semua teks.
+[x] Siapkan Struktur Multi-Bahasa (i18n). Buat file id.json dan en.json untuk menampung semua teks.
 
 Prompt untuk Cursor:
 
 Show me the best practice for setting up the 'astro-i18n' library. Provide an example of JSON translation files and how to use the translation function `t()` inside an Astro component.
 
 2.2. Halaman Inti (Kerangka Website)
-[ ] Halaman Home: Akan menjadi halaman utama yang menampilkan ringkasan fitur paling menarik.
+[x] Halaman Home: Akan menjadi halaman utama yang menampilkan ringkasan fitur paling menarik.
 
-[ ] Halaman Features: Halaman khusus yang akan menjelaskan setiap fitur secara lebih mendalam menggunakan komponen-komponen yang akan kita buat di tahap selanjutnya.
+[x] Halaman Features: Halaman khusus yang akan menjelaskan setiap fitur secara lebih mendalam menggunakan komponen-komponen yang akan kita buat di tahap selanjutnya.
 
-[ ] Halaman Blog, About Us, Donate, Contact Us: Halaman pendukung lainnya.
+[x] Halaman Blog, About Us, Donate, Contact Us: Halaman pendukung lainnya.
 
 2.3. Implementasi Komponen Showcase Fitur
 Ini adalah bagian terpenting. Kita akan membuat komponen-komponen yang bisa digunakan di Halaman Home dan Halaman Features untuk "memamerkan" fungsionalitas aplikasi.
