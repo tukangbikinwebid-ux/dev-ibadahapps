@@ -9,7 +9,7 @@ export interface Props {
 const { currentLocale = 'id' } = Astro.props;
 ---
 
-<header class="bg-white shadow-sm border-b">
+<header class="bg-white/95 backdrop-blur-md shadow-sm border-b sticky top-0 z-50">
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex justify-between items-center h-16">
 			<!-- Logo -->
@@ -24,9 +24,104 @@ const { currentLocale = 'id' } = Astro.props;
 				<a href="/" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">
 					Beranda
 				</a>
-				<a href="/features" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">
-					Fitur
-				</a>
+				
+				<!-- Features Dropdown -->
+				<div class="relative group">
+					<button class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors flex items-center">
+						Fitur
+						<svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+						</svg>
+					</button>
+					
+					<!-- Dropdown Menu -->
+					<div class="absolute top-full left-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+						<div class="grid grid-cols-1 gap-1">
+							<a href="/features#prayer-time" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-green-50 hover:text-green-600 transition-colors">
+								<div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+									<svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+									</svg>
+								</div>
+								<div>
+									<div class="font-medium">Jadwal Sholat & Qibla</div>
+									<div class="text-xs text-gray-500">Waktu sholat akurat dan kompas Qibla</div>
+								</div>
+							</a>
+							
+							<a href="/features#quran" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors">
+								<div class="w-8 h-8 bg-emerald-100 rounded-lg flex items-center justify-center mr-3">
+									<svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+									</svg>
+								</div>
+								<div>
+									<div class="font-medium">Al-Qur'an & Terjemahan</div>
+									<div class="text-xs text-gray-500">Baca Al-Qur'an dengan audio berkualitas</div>
+								</div>
+							</a>
+							
+							<a href="/features#hadith" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors">
+								<div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+									<svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+									</svg>
+								</div>
+								<div>
+									<div class="font-medium">Hadits & Doa Harian</div>
+									<div class="text-xs text-gray-500">Hadits dan doa untuk memperkuat iman</div>
+								</div>
+							</a>
+							
+							<a href="/features#asmaul-husna" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-600 transition-colors">
+								<div class="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mr-3">
+									<svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+									</svg>
+								</div>
+								<div>
+									<div class="font-medium">Asmaul Husna</div>
+									<div class="text-xs text-gray-500">99 nama Allah yang indah</div>
+								</div>
+							</a>
+							
+							<a href="/features#utility" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition-colors">
+								<div class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center mr-3">
+									<svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+									</svg>
+								</div>
+								<div>
+									<div class="font-medium">Kajian, Halal & Masjid</div>
+									<div class="text-xs text-gray-500">Temukan kajian, resto halal, dan masjid</div>
+								</div>
+							</a>
+							
+							<a href="/features#tracker" class="flex items-center px-4 py-3 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition-colors">
+								<div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+									<svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+									</svg>
+								</div>
+								<div>
+									<div class="font-medium">Prayer Tracker</div>
+									<div class="text-xs text-gray-500">Pantau dan catat ibadah harian</div>
+								</div>
+							</a>
+						</div>
+						
+						<!-- View All Features Link -->
+						<div class="border-t border-gray-100 mt-2 pt-2">
+							<a href="/features" class="flex items-center px-4 py-2 text-sm font-medium text-green-600 hover:bg-green-50 transition-colors">
+								<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+								</svg>
+								Lihat Semua Fitur
+							</a>
+						</div>
+					</div>
+				</div>
+				
 				<a href="/blog" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">
 					Blog
 				</a>
