@@ -79,6 +79,10 @@ body {
   color: var(--color-foreground);
 }
 
+button {
+  @apply cursor-pointer select-none outline-none;
+}
+
 /* Utility classes for easy color usage */
 .bg-primary {
   background-color: var(--color-accent);

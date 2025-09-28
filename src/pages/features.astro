@@ -1,107 +1,162 @@
 ---
-import MainLayout from '../layouts/MainLayout.astro';
-import PrayerTimeCard from '../components/features/PrayerTimeCard.astro';
-import QuranFeatureCard from '../components/features/QuranFeatureCard.astro';
-import DailyContentCard from '../components/features/DailyContentCard.astro';
-import AsmaulHusnaGrid from '../components/features/AsmaulHusnaGrid.astro';
-import UtilityFeature from '../components/features/UtilityFeature.astro';
+import MainLayout from "../layouts/MainLayout.astro";
+import PrayerTimeCard from "../components/features/PrayerTimeCard.astro";
+import QuranFeatureCard from "../components/features/QuranFeatureCard.astro";
+import DailyContentCard from "../components/features/DailyContentCard.astro";
+import AsmaulHusnaGrid from "../components/features/AsmaulHusnaGrid.astro";
+import UtilityFeature from "../components/features/UtilityFeature.astro";
 ---
 
 <MainLayout title="Fitur - Media Belajar dan Berkegiatan">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-		<div class="text-center mb-12">
-			<h1 class="text-4xl font-bold text-gray-900 mb-4">Fitur Aplikasi</h1>
-			<p class="text-xl text-gray-600">
-				Jelajahi semua fitur yang tersedia dalam aplikasi Media Belajar dan Berkegiatan
-			</p>
-		</div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-foreground mb-4">Fitur Aplikasi</h1>
+      <p class="text-xl text-secondary">
+        Jelajahi semua fitur yang tersedia dalam aplikasi Media Belajar dan
+        Berkegiatan
+      </p>
+    </div>
 
-		<!-- Features Showcase -->
-		<div class="space-y-16">
-			<!-- Prayer Time & Qibla -->
-			<section id="prayer-time">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-4">Jadwal Sholat & Qibla</h2>
-					<p class="text-lg text-gray-600">Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah Anda</p>
-				</div>
-				<PrayerTimeCard />
-			</section>
+    <!-- Features Showcase -->
+    <div class="space-y-16">
+      <!-- Prayer Time & Qibla -->
+      <section id="prayer-time">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Jadwal Sholat & Qibla
+          </h2>
+          <p class="text-lg text-secondary">
+            Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah
+            Anda
+          </p>
+        </div>
+        <PrayerTimeCard />
+      </section>
 
-			<!-- Quran Feature -->
-			<section id="quran">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-4">Al-Qur'an & Terjemahan</h2>
-					<p class="text-lg text-gray-600">Baca Al-Qur'an dengan terjemahan dan audio yang berkualitas</p>
-				</div>
-				<QuranFeatureCard />
-			</section>
+      <!-- Quran Feature -->
+      <section id="quran">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Al-Qur'an & Terjemahan
+          </h2>
+          <p class="text-lg text-secondary">
+            Baca Al-Qur'an dengan terjemahan dan audio yang berkualitas
+          </p>
+        </div>
+        <QuranFeatureCard />
+      </section>
 
-			<!-- Daily Content -->
-			<section id="hadith">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-4">Hadits & Doa Harian</h2>
-					<p class="text-lg text-gray-600">Hadits dan doa harian untuk menambah keimanan</p>
-				</div>
-				<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-					<DailyContentCard type="hadith" />
-					<DailyContentCard type="prayer" />
-				</div>
-			</section>
+      <!-- Daily Content -->
+      <section id="hadith">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Hadits & Doa Harian
+          </h2>
+          <p class="text-lg text-secondary">
+            Hadits dan doa harian untuk menambah keimanan
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <DailyContentCard
+            type="hadith"
+            title="Hadits Hari Ini"
+            content="Sesungguhnya Allah tidak melihat kepada rupa dan harta kalian, tetapi Allah melihat kepada hati dan amal kalian."
+            source="HR. Muslim"
+            arabic="إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ"
+          />
+          <DailyContentCard
+            type="prayer"
+            title="Doa Hari Ini"
+            content="Ya Allah, berikanlah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka."
+            source="Al-Baqarah: 201"
+            arabic="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+          />
+        </div>
+      </section>
 
-			<!-- Asmaul Husna -->
-			<section id="asmaul-husna">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-4">Asmaul Husna</h2>
-					<p class="text-lg text-gray-600">Pelajari 99 nama Allah yang indah</p>
-				</div>
-				<AsmaulHusnaGrid showCount={6} />
-			</section>
+      <!-- Asmaul Husna -->
+      <section id="asmaul-husna">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">Asmaul Husna</h2>
+          <p class="text-lg text-secondary">
+            Pelajari 99 nama Allah yang indah
+          </p>
+        </div>
+        <AsmaulHusnaGrid showCount={6} />
+      </section>
 
-			<!-- Utility Features -->
-			<section id="utility">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-4">Temukan di Sekitar Anda</h2>
-					<p class="text-lg text-gray-600">Kajian, Resto Halal, dan Masjid Terdekat</p>
-				</div>
-				<UtilityFeature activeTab="kajian" />
-			</section>
+      <!-- Utility Features -->
+      <section id="utility">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Temukan di Sekitar Anda
+          </h2>
+          <p class="text-lg text-secondary">
+            Kajian, Resto Halal, dan Masjid Terdekat
+          </p>
+        </div>
+        <UtilityFeature activeTab="kajian" />
+      </section>
 
-			<!-- Prayer Tracker -->
-			<section id="tracker">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-4">Prayer Tracker</h2>
-					<p class="text-lg text-gray-600">Pantau dan catat ibadah harian Anda</p>
-				</div>
-				<div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 border border-purple-100">
-					<div class="text-center">
-						<div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
-							<svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
-							</svg>
-						</div>
-						<h3 class="text-2xl font-bold text-gray-900 mb-4">Pantau Ibadah Harian Anda</h3>
-						<p class="text-gray-600 mb-6 max-w-2xl mx-auto">
-							Fitur Prayer Tracker membantu Anda mencatat dan memantau konsistensi ibadah harian. 
-							Dengan statistik yang detail, Anda dapat melihat progress spiritual dan tetap termotivasi 
-							untuk meningkatkan kualitas ibadah.
-						</p>
-						<div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
-							<div class="bg-white p-4 rounded-lg border border-purple-200">
-								<div class="text-2xl font-bold text-purple-600 mb-2">5x</div>
-								<div class="text-sm text-gray-600">Sholat Wajib</div>
-							</div>
-							<div class="bg-white p-4 rounded-lg border border-purple-200">
-								<div class="text-2xl font-bold text-purple-600 mb-2">30</div>
-								<div class="text-sm text-gray-600">Hari Streak</div>
-							</div>
-							<div class="bg-white p-4 rounded-lg border border-purple-200">
-								<div class="text-2xl font-bold text-purple-600 mb-2">95%</div>
-								<div class="text-sm text-gray-600">Konsistensi</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
-		</div>
-	</div>
+      <!-- Prayer Tracker -->
+      <section id="tracker">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Prayer Tracker
+          </h2>
+          <p class="text-lg text-secondary">
+            Pantau dan catat ibadah harian Anda
+          </p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20"
+        >
+          <div class="text-center">
+            <div
+              class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <svg
+                class="w-10 h-10 text-accent"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-foreground mb-4">
+              Pantau Ibadah Harian Anda
+            </h3>
+            <p class="text-secondary mb-6 max-w-2xl mx-auto">
+              Fitur Prayer Tracker membantu Anda mencatat dan memantau
+              konsistensi ibadah harian. Dengan statistik yang detail, Anda
+              dapat melihat progress spiritual dan tetap termotivasi untuk
+              meningkatkan kualitas ibadah.
+            </p>
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto"
+            >
+              <div class="bg-white p-4 rounded-lg border border-accent/20">
+                <div class="text-2xl font-bold text-accent mb-2">5x</div>
+                <div class="text-sm text-secondary">Sholat Wajib</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg border border-accent/20">
+                <div class="text-2xl font-bold text-accent mb-2">30</div>
+                <div class="text-sm text-secondary">Hari Streak</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg border border-accent/20">
+                <div class="text-2xl font-bold text-accent mb-2">95%</div>
+                <div class="text-sm text-secondary">Konsistensi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 </MainLayout>
