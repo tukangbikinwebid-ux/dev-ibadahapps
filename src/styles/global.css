@@ -1,1 +1,122 @@
 @import "tailwindcss";
+
+:root {
+  --font-sans: "Comfortaa", sans-serif;
+
+  /* AWQAF-inspired Color Scheme - Accurate Colors */
+  /* Primary Colors */
+  --color-foreground: #232528;
+  --color-background: #ffffff;
+  --color-background-secondary: #f7f7f7;
+  --color-accent: #7c5e24;
+  --color-accent-subtle: #f2eccf;
+  --color-border: #cba344;
+
+  /* Extended Color Palette */
+  --color-accent-light: #8b6f2a;
+  --color-accent-dark: #6b4f1e;
+  --color-accent-50: #fdfcf8;
+  --color-accent-100: #f2eccf;
+  --color-accent-200: #e5d9a3;
+  --color-accent-300: #d8c677;
+  --color-accent-400: #cbb34b;
+  --color-accent-500: #cba344;
+  --color-accent-600: #b8923a;
+  --color-accent-700: #a58130;
+  --color-accent-800: #7c5e24;
+  --color-accent-900: #5a4419;
+
+  /* Neutral Colors */
+  --color-foreground-secondary: #4a4a4a;
+  --color-foreground-tertiary: #6b6b6b;
+  --color-background-tertiary: #f0f0f0;
+  --color-border-light: #e5e5e5;
+  --color-border-dark: #a0a0a0;
+
+  /* Status Colors */
+  --color-success: #059669;
+  --color-success-light: #10b981;
+  --color-warning: #d97706;
+  --color-warning-light: #f59e0b;
+  --color-error: #dc2626;
+  --color-error-light: #ef4444;
+  --color-info: #0284c7;
+  --color-info-light: #0ea5e9;
+
+  /* Gradient Colors */
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-accent-dark) 100%
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    var(--color-accent-light) 0%,
+    var(--color-accent) 100%
+  );
+  --gradient-subtle: linear-gradient(
+    135deg,
+    var(--color-accent-subtle) 0%,
+    var(--color-background) 100%
+  );
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+
+  /* Custom color variables for Tailwind */
+  --color-foreground: var(--color-foreground);
+  --color-background: var(--color-background);
+  --color-bg-secondary: var(--color-background-secondary);
+  --color-accent: var(--color-accent);
+  --color-accent-subtle: var(--color-accent-subtle);
+  --color-border: var(--color-border);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Utility classes for easy color usage */
+.bg-primary {
+  background-color: var(--color-accent);
+}
+.bg-secondary {
+  background-color: var(--color-background-secondary);
+}
+.bg-accent {
+  background-color: var(--color-accent);
+}
+.bg-accent-subtle {
+  background-color: var(--color-accent-subtle);
+}
+
+.text-primary {
+  color: var(--color-accent);
+}
+.text-foreground {
+  color: var(--color-foreground);
+}
+.text-secondary {
+  color: var(--color-foreground-secondary);
+}
+
+.border-primary {
+  border-color: var(--color-accent);
+}
+.border-accent {
+  border-color: var(--color-border);
+}
+
+/* Custom gradient backgrounds */
+.gradient-primary {
+  background: var(--gradient-primary);
+}
+.gradient-accent {
+  background: var(--gradient-accent);
+}
+.gradient-subtle {
+  background: var(--gradient-subtle);
+}
