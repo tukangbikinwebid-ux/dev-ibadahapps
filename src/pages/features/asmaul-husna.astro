@@ -68,13 +68,13 @@ const categories = [
 
 <MainLayout title="Asmaul Husna - Media Belajar dan Berkegiatan" currentLocale="id">
 	<!-- Header Section -->
-	<section class="bg-gradient-to-br from-amber-600 via-amber-700 to-yellow-800 text-white py-12">
+	<section class="gradient-primary text-white py-12">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="text-center">
 				<h1 class="text-4xl md:text-5xl font-bold mb-4">
 					Asmaul Husna
 				</h1>
-				<p class="text-lg text-amber-100">
+				<p class="text-lg" style="color: var(--color-accent-100);">
 					99 Nama Allah yang Indah • Dengan Makna dan Keutamaannya
 				</p>
 			</div>
@@ -90,8 +90,8 @@ const categories = [
 						class="px-4 py-2 rounded-full text-sm font-medium transition-colors"
 						class:list={[
 							category.value === "all" 
-								? "bg-amber-600 text-white" 
-								: "bg-gray-100 text-gray-700 hover:bg-amber-100 hover:text-amber-700"
+								? "bg-primary text-white" 
+								: "bg-secondary text-foreground hover:bg-accent-subtle hover:text-primary"
 						]}
 						data-category={category.value}
 					>
@@ -103,28 +103,28 @@ const categories = [
 	</section>
 
 	<!-- Daftar Asmaul Husna -->
-	<section class="py-12 bg-gray-50">
+	<section class="py-12 bg-secondary">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">99 Asmaul Husna</h2>
-				<p class="text-gray-600">Nama-nama Allah yang indah dengan makna dan keutamaannya</p>
+				<h2 class="text-3xl font-bold text-foreground mb-2">99 Asmaul Husna</h2>
+				<p class="text-secondary">Nama-nama Allah yang indah dengan makna dan keutamaannya</p>
 			</div>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="asmaul-husna-grid">
 				{asmaulHusna.map((name) => (
 					<div 
-						class="bg-white rounded-xl p-4 border border-amber-100 hover:shadow-md transition-all duration-200 cursor-pointer"
+						class="bg-white rounded-xl p-4 border border-accent-subtle hover:shadow-md transition-all duration-200 cursor-pointer"
 						data-category={name.category}
 					>
 						<div class="flex items-center justify-between mb-3">
-							<span class="text-2xl font-bold text-amber-600">{name.number}</span>
-							<span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">{name.category}</span>
+							<span class="text-2xl font-bold text-primary">{name.number}</span>
+							<span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">{name.category}</span>
 						</div>
-						<p class="text-3xl font-arabic text-amber-700 mb-2 text-center" dir="rtl">{name.arabic}</p>
-						<h3 class="text-lg font-semibold text-gray-900 mb-1 text-center">{name.transliteration}</h3>
-						<p class="text-sm text-gray-600 text-center">{name.meaning}</p>
+						<p class="text-3xl font-arabic text-primary mb-2 text-center" dir="rtl">{name.arabic}</p>
+						<h3 class="text-lg font-semibold text-foreground mb-1 text-center">{name.transliteration}</h3>
+						<p class="text-sm text-secondary text-center">{name.meaning}</p>
 						<div class="mt-3 flex justify-center">
-							<button class="text-amber-600 hover:text-amber-700">
+							<button class="text-primary hover:text-accent-dark">
 								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
 									<path d="M8 5v14l11-7z" />
 								</svg>
@@ -145,19 +145,19 @@ const categories = [
 			</div>
 
 			<div class="space-y-6">
-				<div class="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-xl p-6 border border-amber-100">
+				<div class="gradient-subtle rounded-xl p-6 border border-accent-subtle">
 					<div class="flex items-start">
-						<div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-							<svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<div class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
 								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
 							</svg>
 						</div>
 						<div>
-							<h3 class="text-lg font-semibold text-gray-900 mb-2">Hadits Utama</h3>
-							<p class="text-gray-700 italic mb-2">
+							<h3 class="text-lg font-semibold text-foreground mb-2">Hadits Utama</h3>
+							<p class="text-secondary italic mb-2">
 								"Allah memiliki 99 nama, seratus kurang satu. Barangsiapa menghafalnya akan masuk surga."
 							</p>
-							<p class="text-sm text-gray-500">HR. Bukhari dan Muslim</p>
+							<p class="text-sm" style="color: var(--color-foreground-tertiary);">HR. Bukhari dan Muslim</p>
 						</div>
 					</div>
 				</div>
@@ -170,11 +170,11 @@ const categories = [
 							</svg>
 						</div>
 						<div>
-							<h3 class="text-lg font-semibold text-gray-900 mb-2">Keutamaan Membaca</h3>
-							<p class="text-gray-700 italic mb-2">
+							<h3 class="text-lg font-semibold text-foreground mb-2">Keutamaan Membaca</h3>
+							<p class="text-secondary italic mb-2">
 								"Barangsiapa yang membaca 'Ya Rahman, Ya Rahim' sebanyak 100 kali setelah sholat subuh, maka Allah akan mengampuni dosa-dosanya meskipun sebanyak buih di lautan."
 							</p>
-							<p class="text-sm text-gray-500">HR. Tirmidzi</p>
+							<p class="text-sm" style="color: var(--color-foreground-tertiary);">HR. Tirmidzi</p>
 						</div>
 					</div>
 				</div>
@@ -187,11 +187,11 @@ const categories = [
 							</svg>
 						</div>
 						<div>
-							<h3 class="text-lg font-semibold text-gray-900 mb-2">Manfaat Spiritual</h3>
-							<p class="text-gray-700 mb-2">
+							<h3 class="text-lg font-semibold text-foreground mb-2">Manfaat Spiritual</h3>
+							<p class="text-secondary mb-2">
 								Mempelajari Asmaul Husna membantu kita:
 							</p>
-							<ul class="text-gray-600 text-sm space-y-1">
+							<ul class="text-secondary text-sm space-y-1">
 								<li>• Mendekatkan diri kepada Allah</li>
 								<li>• Memahami sifat-sifat Allah</li>
 								<li>• Memperkuat keimanan dan ketakwaan</li>
@@ -205,53 +205,53 @@ const categories = [
 	</section>
 
 	<!-- Tips Menghafal -->
-	<section class="py-12 bg-gray-50">
+	<section class="py-12 bg-secondary">
 		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Tips Menghafal Asmaul Husna</h2>
-				<p class="text-gray-600">Cara efektif untuk menghafal dan memahami Asmaul Husna</p>
+				<h2 class="text-3xl font-bold text-foreground mb-2">Tips Menghafal Asmaul Husna</h2>
+				<p class="text-secondary">Cara efektif untuk menghafal dan memahami Asmaul Husna</p>
 			</div>
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-gray-900 mb-4">Metode Menghafal</h3>
-					<ul class="space-y-2 text-gray-600">
+					<h3 class="text-xl font-semibold text-foreground mb-4">Metode Menghafal</h3>
+					<ul class="space-y-2 text-secondary">
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Hafalkan 5-10 nama setiap hari</span>
 						</li>
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Ulangi nama yang sudah dihafal setiap hari</span>
 						</li>
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Pahami makna setiap nama</span>
 						</li>
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Gunakan dalam doa sehari-hari</span>
 						</li>
 					</ul>
 				</div>
 
 				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-gray-900 mb-4">Praktik Harian</h3>
-					<ul class="space-y-2 text-gray-600">
+					<h3 class="text-xl font-semibold text-foreground mb-4">Praktik Harian</h3>
+					<ul class="space-y-2 text-secondary">
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Bacalah Asmaul Husna setelah sholat</span>
 						</li>
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Gunakan nama Allah dalam berdoa</span>
 						</li>
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Refleksikan makna nama-nama tersebut</span>
 						</li>
 						<li class="flex items-start">
-							<span class="text-amber-500 mr-2">•</span>
+							<span class="text-primary mr-2">•</span>
 							<span>Ajarkan kepada keluarga dan teman</span>
 						</li>
 					</ul>
@@ -271,19 +271,19 @@ const categories = [
 					
 					// Update button styles
 					filterButtons.forEach(btn => {
-						btn.classList.remove('bg-amber-600', 'text-white');
-						btn.classList.add('bg-gray-100', 'text-gray-700', 'hover:bg-amber-100', 'hover:text-amber-700');
+						btn.classList.remove('bg-primary', 'text-white');
+						btn.classList.add('bg-secondary', 'text-foreground', 'hover:bg-accent-subtle', 'hover:text-primary');
 					});
-					button.classList.remove('bg-gray-100', 'text-gray-700', 'hover:bg-amber-100', 'hover:text-amber-700');
-					button.classList.add('bg-amber-600', 'text-white');
+					button.classList.remove('bg-secondary', 'text-foreground', 'hover:bg-accent-subtle', 'hover:text-primary');
+					button.classList.add('bg-primary', 'text-white');
 
 					// Filter cards
 					nameCards.forEach(card => {
 						const cardCategory = card.getAttribute('data-category');
 						if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-							card.style.display = 'block';
+							(card as HTMLElement).style.display = 'block';
 						} else {
-							card.style.display = 'none';
+							(card as HTMLElement).style.display = 'none';
 						}
 					});
 				});

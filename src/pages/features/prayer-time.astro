@@ -1,255 +1,390 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import MainLayout from "../../layouts/MainLayout.astro";
 
 // Mock data untuk jadwal sholat (dalam aplikasi real, ini akan diambil dari API)
 const prayerTimes = {
-	date: new Date().toLocaleDateString('id-ID', { 
-		weekday: 'long', 
-		year: 'numeric', 
-		month: 'long', 
-		day: 'numeric' 
-	}),
-	location: "Jakarta, Indonesia",
-	times: {
-		subuh: "04:30",
-		syuruq: "05:45",
-		dzuhur: "12:00",
-		ashar: "15:20",
-		maghrib: "18:00",
-		isya: "19:15"
-	},
-	nextPrayer: "Dzuhur",
-	timeToNext: "2 jam 15 menit"
+  date: new Date().toLocaleDateString("id-ID", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }),
+  location: "Jakarta, Indonesia",
+  times: {
+    subuh: "04:30",
+    syuruq: "05:45",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  nextPrayer: "Dzuhur",
+  timeToNext: "2 jam 15 menit",
 };
 
 // Mock data untuk jadwal sholat mingguan
 const weeklySchedule = [
-	{ day: "Senin", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
-	{ day: "Selasa", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
-	{ day: "Rabu", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
-	{ day: "Kamis", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
-	{ day: "Jumat", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
-	{ day: "Sabtu", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
-	{ day: "Minggu", subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" }
+  {
+    day: "Senin",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  {
+    day: "Selasa",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  {
+    day: "Rabu",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  {
+    day: "Kamis",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  {
+    day: "Jumat",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  {
+    day: "Sabtu",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  {
+    day: "Minggu",
+    subuh: "04:30",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
 ];
 ---
 
-<MainLayout title="Jadwal Sholat & Qibla - Media Belajar dan Berkegiatan" currentLocale="id">
-	<!-- Header Section -->
-	<section class="bg-gradient-to-br from-green-600 via-green-700 to-emerald-800 text-white py-12">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center">
-				<h1 class="text-4xl md:text-5xl font-bold mb-4">
-					Jadwal Sholat & Qibla
-				</h1>
-				<p class="text-lg text-green-100">
-					{new Date().toLocaleDateString('id-ID', { 
-						weekday: 'long', 
-						year: 'numeric', 
-						month: 'long', 
-						day: 'numeric' 
-					})}
-				</p>
-			</div>
-		</div>
-	</section>
+<MainLayout
+  title="Jadwal Sholat & Qibla - Media Belajar dan Berkegiatan"
+  currentLocale="id"
+>
+  <!-- Header Section -->
+  <section class="gradient-primary text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          Jadwal Sholat & Qibla
+        </h1>
+        <p class="text-lg opacity-90">
+          {
+            new Date().toLocaleDateString("id-ID", {
+              weekday: "long",
+              year: "numeric",
+              month: "long",
+              day: "numeric",
+            })
+          }
+        </p>
+      </div>
+    </div>
+  </section>
 
-	<!-- Jadwal Sholat Hari Ini -->
-	<section class="py-12 bg-white">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border border-green-100">
-				<div class="text-center mb-8">
-					<h2 class="text-3xl font-bold text-gray-900 mb-2">Jadwal Sholat Hari Ini</h2>
-					<p class="text-gray-600">{prayerTimes.location}</p>
-				</div>
+  <!-- Jadwal Sholat Hari Ini -->
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="gradient-subtle rounded-2xl p-8 border border-accent">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-gray-900 mb-2">
+            Jadwal Sholat Hari Ini
+          </h2>
+          <p class="text-gray-600">{prayerTimes.location}</p>
+        </div>
 
-				<div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-					<div class="text-center p-4 bg-white rounded-xl shadow-sm">
-						<div class="text-2xl font-bold text-green-600 mb-1">{prayerTimes.times.subuh}</div>
-						<div class="text-sm text-gray-600">Subuh</div>
-					</div>
-					<div class="text-center p-4 bg-white rounded-xl shadow-sm">
-						<div class="text-2xl font-bold text-green-600 mb-1">{prayerTimes.times.syuruq}</div>
-						<div class="text-sm text-gray-600">Syuruq</div>
-					</div>
-					<div class="text-center p-4 bg-white rounded-xl shadow-sm">
-						<div class="text-2xl font-bold text-green-600 mb-1">{prayerTimes.times.dzuhur}</div>
-						<div class="text-sm text-gray-600">Dzuhur</div>
-					</div>
-					<div class="text-center p-4 bg-white rounded-xl shadow-sm">
-						<div class="text-2xl font-bold text-green-600 mb-1">{prayerTimes.times.ashar}</div>
-						<div class="text-sm text-gray-600">Ashar</div>
-					</div>
-					<div class="text-center p-4 bg-white rounded-xl shadow-sm">
-						<div class="text-2xl font-bold text-green-600 mb-1">{prayerTimes.times.maghrib}</div>
-						<div class="text-sm text-gray-600">Maghrib</div>
-					</div>
-					<div class="text-center p-4 bg-white rounded-xl shadow-sm">
-						<div class="text-2xl font-bold text-green-600 mb-1">{prayerTimes.times.isya}</div>
-						<div class="text-sm text-gray-600">Isya</div>
-					</div>
-				</div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.subuh}
+            </div>
+            <div class="text-sm text-gray-600">Subuh</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.syuruq}
+            </div>
+            <div class="text-sm text-gray-600">Syuruq</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.dzuhur}
+            </div>
+            <div class="text-sm text-gray-600">Dzuhur</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.ashar}
+            </div>
+            <div class="text-sm text-gray-600">Ashar</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.maghrib}
+            </div>
+            <div class="text-sm text-gray-600">Maghrib</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.isya}
+            </div>
+            <div class="text-sm text-gray-600">Isya</div>
+          </div>
+        </div>
 
-				<div class="mt-6 p-4 bg-green-100 rounded-xl text-center">
-					<p class="text-green-800 font-medium">
-						Sholat selanjutnya: <span class="font-bold">{prayerTimes.nextPrayer}</span> dalam {prayerTimes.timeToNext}
-					</p>
-				</div>
-			</div>
-		</div>
-	</section>
+        <div class="mt-6 p-4 bg-accent-subtle rounded-xl text-center">
+          <p class="text-primary font-medium">
+            Sholat selanjutnya: <span class="font-bold"
+              >{prayerTimes.nextPrayer}</span
+            > dalam {prayerTimes.timeToNext}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Jadwal Sholat Mingguan -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Jadwal Sholat Mingguan</h2>
-				<p class="text-gray-600">Jadwal sholat untuk 7 hari ke depan</p>
-			</div>
+  <!-- Jadwal Sholat Mingguan -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Jadwal Sholat Mingguan
+        </h2>
+        <p class="text-gray-600">Jadwal sholat untuk 7 hari ke depan</p>
+      </div>
 
-			<div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-				<div class="overflow-x-auto">
-					<table class="w-full">
-						<thead class="bg-green-600 text-white">
-							<tr>
-								<th class="px-6 py-4 text-left">Hari</th>
-								<th class="px-6 py-4 text-center">Subuh</th>
-								<th class="px-6 py-4 text-center">Dzuhur</th>
-								<th class="px-6 py-4 text-center">Ashar</th>
-								<th class="px-6 py-4 text-center">Maghrib</th>
-								<th class="px-6 py-4 text-center">Isya</th>
-							</tr>
-						</thead>
-						<tbody>
-							{weeklySchedule.map((day, index) => (
-								<tr class={index % 2 === 0 ? "bg-white" : "bg-gray-50"}>
-									<td class="px-6 py-4 font-medium text-gray-900">{day.day}</td>
-									<td class="px-6 py-4 text-center text-gray-600">{day.subuh}</td>
-									<td class="px-6 py-4 text-center text-gray-600">{day.dzuhur}</td>
-									<td class="px-6 py-4 text-center text-gray-600">{day.ashar}</td>
-									<td class="px-6 py-4 text-center text-gray-600">{day.maghrib}</td>
-									<td class="px-6 py-4 text-center text-gray-600">{day.isya}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
-				</div>
-			</div>
-		</div>
-	</section>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-primary text-white">
+              <tr>
+                <th class="px-6 py-4 text-left">Hari</th>
+                <th class="px-6 py-4 text-center">Subuh</th>
+                <th class="px-6 py-4 text-center">Dzuhur</th>
+                <th class="px-6 py-4 text-center">Ashar</th>
+                <th class="px-6 py-4 text-center">Maghrib</th>
+                <th class="px-6 py-4 text-center">Isya</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                weeklySchedule.map((day, index) => (
+                  <tr class={index % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                    <td class="px-6 py-4 font-medium text-gray-900">
+                      {day.day}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.subuh}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.dzuhur}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.ashar}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.maghrib}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.isya}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Kompas Qibla -->
-	<section class="py-12 bg-white">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Kompas Qibla</h2>
-				<p class="text-gray-600">Arah kiblat untuk {prayerTimes.location}</p>
-			</div>
+  <!-- Kompas Qibla -->
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Kompas Qibla</h2>
+        <p class="text-gray-600">Arah kiblat untuk {prayerTimes.location}</p>
+      </div>
 
-			<div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-8 border border-blue-100">
-				<div class="flex flex-col md:flex-row items-center gap-8">
-					<!-- Kompas Visual -->
-					<div class="flex-1 text-center">
-						<div class="relative w-64 h-64 mx-auto">
-							<!-- Kompas Border -->
-							<div class="absolute inset-0 border-8 border-blue-200 rounded-full"></div>
-							<!-- Arah Mata Angin -->
-							<div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 text-blue-600 font-bold">N</div>
-							<div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2 text-blue-600 font-bold">S</div>
-							<div class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-2 text-blue-600 font-bold">W</div>
-							<div class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-2 text-blue-600 font-bold">E</div>
-							
-							<!-- Qibla Arrow -->
-							<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-								<div class="w-2 h-32 bg-red-500 rounded-full transform rotate-45 origin-bottom"></div>
-							</div>
-							
-							<!-- Kaaba Icon -->
-							<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 -translate-y-16">
-								<div class="w-8 h-8 bg-gray-800 rounded-sm flex items-center justify-center">
-									<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-										<path d="M12 2L6 5v6c0 5.5 6 11 6 11s6-5.5 6-11V5L12 2zM12 10a2 2 0 100-4 2 2 0 000 4z"/>
-									</svg>
-								</div>
-							</div>
-							
-							<!-- Center Point -->
-							<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-blue-600 rounded-full"></div>
-						</div>
-						<p class="text-sm text-gray-600 mt-4">Arah Qibla: 292° dari Utara</p>
-					</div>
+      <div class="gradient-subtle rounded-2xl p-8 border border-accent">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Kompas Visual -->
+          <div class="flex-1 text-center">
+            <div class="relative w-64 h-64 mx-auto">
+              <!-- Kompas Border -->
+              <div class="absolute inset-0 border-8 border-accent rounded-full">
+              </div>
+              <!-- Arah Mata Angin -->
+              <div
+                class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 text-primary font-bold"
+              >
+                N
+              </div>
+              <div
+                class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2 text-primary font-bold"
+              >
+                S
+              </div>
+              <div
+                class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-2 text-primary font-bold"
+              >
+                W
+              </div>
+              <div
+                class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-2 text-primary font-bold"
+              >
+                E
+              </div>
 
-					<!-- Informasi Qibla -->
-					<div class="flex-1">
-						<div class="space-y-4">
-							<div class="bg-white p-4 rounded-xl shadow-sm">
-								<h3 class="font-semibold text-gray-900 mb-2">Jarak ke Kaaba</h3>
-								<p class="text-2xl font-bold text-blue-600">8,847 km</p>
-							</div>
-							<div class="bg-white p-4 rounded-xl shadow-sm">
-								<h3 class="font-semibold text-gray-900 mb-2">Arah Qibla</h3>
-								<p class="text-2xl font-bold text-blue-600">Barat Laut</p>
-							</div>
-							<div class="bg-white p-4 rounded-xl shadow-sm">
-								<h3 class="font-semibold text-gray-900 mb-2">Koordinat Lokasi</h3>
-								<p class="text-sm text-gray-600">-6.2088° S, 106.8456° E</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+              <!-- Qibla Arrow -->
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+              >
+                <div
+                  class="w-2 h-32 bg-red-500 rounded-full transform rotate-45 origin-bottom"
+                >
+                </div>
+              </div>
 
-	<!-- Informasi Tambahan -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Informasi Tambahan</h2>
-				<p class="text-gray-600">Panduan dan tips untuk ibadah yang lebih baik</p>
-			</div>
+              <!-- Kaaba Icon -->
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-20"
+              >
+                <div
+                  class="w-8 h-8 bg-gray-800 rounded-sm flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L6 5v6c0 5.5 6 11 6 11s6-5.5 6-11V5L12 2zM12 10a2 2 0 100-4 2 2 0 000 4z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-gray-900 mb-4">Tips Sholat Tepat Waktu</h3>
-					<ul class="space-y-2 text-gray-600">
-						<li class="flex items-start">
-							<span class="text-green-500 mr-2">•</span>
-							<span>Selalu siapkan waktu 5-10 menit sebelum adzan</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-green-500 mr-2">•</span>
-							<span>Gunakan notifikasi untuk mengingatkan waktu sholat</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-green-500 mr-2">•</span>
-							<span>Bersihkan diri dan tempat sholat sebelum waktu tiba</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-green-500 mr-2">•</span>
-							<span>Bacalah doa sebelum dan sesudah sholat</span>
-						</li>
-					</ul>
-				</div>
+              <!-- Center Point -->
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full"
+              >
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mt-4">
+              Arah Qibla: 292° dari Utara
+            </p>
+          </div>
 
-				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-gray-900 mb-4">Keutamaan Sholat Tepat Waktu</h3>
-					<div class="space-y-4">
-						<div class="p-4 bg-green-50 rounded-lg">
-							<p class="text-sm text-gray-700 italic">
-								"Barangsiapa yang menjaga sholat lima waktu, maka Allah akan memasukkannya ke dalam surga."
-							</p>
-							<p class="text-xs text-gray-500 mt-2">HR. Bukhari</p>
-						</div>
-						<div class="p-4 bg-blue-50 rounded-lg">
-							<p class="text-sm text-gray-700 italic">
-								"Sholat adalah tiang agama, barangsiapa yang mendirikannya maka ia telah mendirikan agama."
-							</p>
-							<p class="text-xs text-gray-500 mt-2">HR. Tirmidzi</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+          <!-- Informasi Qibla -->
+          <div class="flex-1">
+            <div class="space-y-4">
+              <div class="bg-white p-4 rounded-xl shadow-sm">
+                <h3 class="font-semibold text-gray-900 mb-2">Jarak ke Kaaba</h3>
+                <p class="text-2xl font-bold text-primary">8,847 km</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl shadow-sm">
+                <h3 class="font-semibold text-gray-900 mb-2">Arah Qibla</h3>
+                <p class="text-2xl font-bold text-primary">Barat Laut</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl shadow-sm">
+                <h3 class="font-semibold text-gray-900 mb-2">
+                  Koordinat Lokasi
+                </h3>
+                <p class="text-sm text-gray-600">-6.2088° S, 106.8456° E</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Informasi Tambahan -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Informasi Tambahan
+        </h2>
+        <p class="text-gray-600">
+          Panduan dan tips untuk ibadah yang lebih baik
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            Tips Sholat Tepat Waktu
+          </h3>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Selalu siapkan waktu 5-10 menit sebelum adzan</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Gunakan notifikasi untuk mengingatkan waktu sholat</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Bersihkan diri dan tempat sholat sebelum waktu tiba</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Bacalah doa sebelum dan sesudah sholat</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            Keutamaan Sholat Tepat Waktu
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                "Barangsiapa yang menjaga sholat lima waktu, maka Allah akan
+                memasukkannya ke dalam surga."
+              </p>
+              <p class="text-xs text-gray-500 mt-2">HR. Bukhari</p>
+            </div>
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                "Sholat adalah tiang agama, barangsiapa yang mendirikannya maka
+                ia telah mendirikan agama."
+              </p>
+              <p class="text-xs text-gray-500 mt-2">HR. Tirmidzi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </MainLayout>

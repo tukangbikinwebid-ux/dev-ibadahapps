@@ -1,388 +1,559 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import MainLayout from "../../layouts/MainLayout.astro";
 
 // Mock data untuk tracking harian
-const todayDate = new Date().toLocaleDateString('id-ID', { 
-	weekday: 'long', 
-	year: 'numeric', 
-	month: 'long', 
-	day: 'numeric' 
+const todayDate = new Date().toLocaleDateString("id-ID", {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
 });
 
 // Mock data untuk tracking sholat
 const prayerTracking = {
-	date: todayDate,
-	prayers: [
-		{ name: "Subuh", time: "04:30", completed: true, streak: 7 },
-		{ name: "Dzuhur", time: "12:00", completed: true, streak: 5 },
-		{ name: "Ashar", time: "15:20", completed: false, streak: 3 },
-		{ name: "Maghrib", time: "18:00", completed: false, streak: 12 },
-		{ name: "Isya", time: "19:15", completed: false, streak: 8 }
-	],
-	totalCompleted: 2,
-	totalPrayers: 5
+  date: todayDate,
+  prayers: [
+    { name: "Subuh", time: "04:30", completed: true, streak: 7 },
+    { name: "Dzuhur", time: "12:00", completed: true, streak: 5 },
+    { name: "Ashar", time: "15:20", completed: false, streak: 3 },
+    { name: "Maghrib", time: "18:00", completed: false, streak: 12 },
+    { name: "Isya", time: "19:15", completed: false, streak: 8 },
+  ],
+  totalCompleted: 2,
+  totalPrayers: 5,
 };
 
 // Mock data untuk tracking puasa
 const fastingTracking = {
-	currentStreak: 3,
-	totalThisMonth: 15,
-	targetThisMonth: 30,
-	upcomingFasting: [
-		{ date: "2024-01-15", type: "Puasa Senin-Kamis", completed: true },
-		{ date: "2024-01-16", type: "Puasa Senin-Kamis", completed: true },
-		{ date: "2024-01-17", type: "Puasa Senin-Kamis", completed: true },
-		{ date: "2024-01-18", type: "Puasa Senin-Kamis", completed: false }
-	]
+  currentStreak: 3,
+  totalThisMonth: 15,
+  targetThisMonth: 30,
+  upcomingFasting: [
+    { date: "2024-01-15", type: "Puasa Senin-Kamis", completed: true },
+    { date: "2024-01-16", type: "Puasa Senin-Kamis", completed: true },
+    { date: "2024-01-17", type: "Puasa Senin-Kamis", completed: true },
+    { date: "2024-01-18", type: "Puasa Senin-Kamis", completed: false },
+  ],
 };
 
 // Mock data untuk tracking baca Quran
 const quranTracking = {
-	todayPages: 3,
-	targetPages: 5,
-	currentStreak: 12,
-	totalPagesThisMonth: 45,
-	targetPagesThisMonth: 150,
-	recentReading: [
-		{ date: "2024-01-15", pages: 4, surah: "Al-Baqarah 1-4" },
-		{ date: "2024-01-14", pages: 3, surah: "Al-Fatihah" },
-		{ date: "2024-01-13", pages: 5, surah: "Al-Baqarah 5-9" },
-		{ date: "2024-01-12", pages: 2, surah: "Al-Fatihah" }
-	]
+  todayPages: 3,
+  targetPages: 5,
+  currentStreak: 12,
+  totalPagesThisMonth: 45,
+  targetPagesThisMonth: 150,
+  recentReading: [
+    { date: "2024-01-15", pages: 4, surah: "Al-Baqarah 1-4" },
+    { date: "2024-01-14", pages: 3, surah: "Al-Fatihah" },
+    { date: "2024-01-13", pages: 5, surah: "Al-Baqarah 5-9" },
+    { date: "2024-01-12", pages: 2, surah: "Al-Fatihah" },
+  ],
 };
 
 // Statistik mingguan
 const weeklyStats = {
-	prayer: { completed: 28, total: 35, percentage: 80 },
-	fasting: { completed: 4, total: 7, percentage: 57 },
-	quran: { pages: 18, target: 35, percentage: 51 }
+  prayer: { completed: 28, total: 35, percentage: 80 },
+  fasting: { completed: 4, total: 7, percentage: 57 },
+  quran: { pages: 18, target: 35, percentage: 51 },
 };
 ---
 
-<MainLayout title="Prayer Tracker - Media Belajar dan Berkegiatan" currentLocale="id">
-	<!-- Header Section -->
-	<section class="bg-gradient-to-br from-purple-600 via-purple-700 to-pink-800 text-white py-12">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center">
-				<h1 class="text-4xl md:text-5xl font-bold mb-4">
-					Prayer Tracker
-				</h1>
-				<p class="text-lg text-purple-100">
-					Pantau dan Catat Ibadah Harian Anda
-				</p>
-			</div>
-		</div>
-	</section>
+<MainLayout
+  title="Prayer Tracker - Media Belajar dan Berkegiatan"
+  currentLocale="id"
+>
+  <!-- Header Section -->
+  <section class="gradient-primary text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Prayer Tracker</h1>
+        <p class="text-lg opacity-90">Pantau dan Catat Ibadah Harian Anda</p>
+      </div>
+    </div>
+  </section>
 
-	<!-- Overview Stats -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Statistik Minggu Ini</h2>
-				<p class="text-gray-600">Progress ibadah Anda dalam 7 hari terakhir</p>
-			</div>
+  <!-- Overview Stats -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Statistik Minggu Ini
+        </h2>
+        <p class="text-gray-600">Progress ibadah Anda dalam 7 hari terakhir</p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-				<!-- Sholat Stats -->
-				<div class="bg-white rounded-xl p-6 shadow-sm border border-green-100">
-					<div class="flex items-center justify-between mb-4">
-						<div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-							<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-							</svg>
-						</div>
-						<span class="text-2xl font-bold text-green-600">{weeklyStats.prayer.percentage}%</span>
-					</div>
-					<h3 class="text-lg font-semibold text-gray-900 mb-2">Sholat</h3>
-					<p class="text-sm text-gray-600 mb-3">{weeklyStats.prayer.completed} dari {weeklyStats.prayer.total} sholat</p>
-					<div class="w-full bg-gray-200 rounded-full h-2">
-						<div class="bg-green-600 h-2 rounded-full" style={`width: ${weeklyStats.prayer.percentage}%`}></div>
-					</div>
-				</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Sholat Stats -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-accent">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <span class="text-2xl font-bold text-primary"
+              >{weeklyStats.prayer.percentage}%</span
+            >
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Sholat</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            {weeklyStats.prayer.completed} dari {weeklyStats.prayer.total} sholat
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              class="bg-primary h-2 rounded-full"
+              style={`width: ${weeklyStats.prayer.percentage}%`}
+            >
+            </div>
+          </div>
+        </div>
 
-				<!-- Puasa Stats -->
-				<div class="bg-white rounded-xl p-6 shadow-sm border border-blue-100">
-					<div class="flex items-center justify-between mb-4">
-						<div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-							<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-							</svg>
-						</div>
-						<span class="text-2xl font-bold text-blue-600">{weeklyStats.fasting.percentage}%</span>
-					</div>
-					<h3 class="text-lg font-semibold text-gray-900 mb-2">Puasa</h3>
-					<p class="text-sm text-gray-600 mb-3">{weeklyStats.fasting.completed} dari {weeklyStats.fasting.total} hari</p>
-					<div class="w-full bg-gray-200 rounded-full h-2">
-						<div class="bg-blue-600 h-2 rounded-full" style={`width: ${weeklyStats.fasting.percentage}%`}></div>
-					</div>
-				</div>
+        <!-- Puasa Stats -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-accent">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                ></path>
+              </svg>
+            </div>
+            <span class="text-2xl font-bold text-primary"
+              >{weeklyStats.fasting.percentage}%</span
+            >
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Puasa</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            {weeklyStats.fasting.completed} dari {weeklyStats.fasting.total} hari
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              class="bg-primary h-2 rounded-full"
+              style={`width: ${weeklyStats.fasting.percentage}%`}
+            >
+            </div>
+          </div>
+        </div>
 
-				<!-- Quran Stats -->
-				<div class="bg-white rounded-xl p-6 shadow-sm border border-purple-100">
-					<div class="flex items-center justify-between mb-4">
-						<div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-							<svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-							</svg>
-						</div>
-						<span class="text-2xl font-bold text-purple-600">{weeklyStats.quran.percentage}%</span>
-					</div>
-					<h3 class="text-lg font-semibold text-gray-900 mb-2">Baca Quran</h3>
-					<p class="text-sm text-gray-600 mb-3">{weeklyStats.quran.pages} dari {weeklyStats.quran.target} halaman</p>
-					<div class="w-full bg-gray-200 rounded-full h-2">
-						<div class="bg-purple-600 h-2 rounded-full" style={`width: ${weeklyStats.quran.percentage}%`}></div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+        <!-- Quran Stats -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-accent">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </div>
+            <span class="text-2xl font-bold text-primary"
+              >{weeklyStats.quran.percentage}%</span
+            >
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">Baca Quran</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            {weeklyStats.quran.pages} dari {weeklyStats.quran.target} halaman
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              class="bg-primary h-2 rounded-full"
+              style={`width: ${weeklyStats.quran.percentage}%`}
+            >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Prayer Tracking -->
-	<section class="py-12 bg-white">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Tracking Sholat Hari Ini</h2>
-				<p class="text-gray-600">{prayerTracking.date}</p>
-			</div>
+  <!-- Prayer Tracking -->
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Tracking Sholat Hari Ini
+        </h2>
+        <p class="text-gray-600">{prayerTracking.date}</p>
+      </div>
 
-			<div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border border-green-100">
-				<div class="text-center mb-6">
-					<div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-						<span class="text-2xl font-bold text-green-600">{prayerTracking.totalCompleted}/{prayerTracking.totalPrayers}</span>
-					</div>
-					<h3 class="text-xl font-semibold text-gray-900">Sholat Selesai</h3>
-				</div>
+      <div
+        class="bg-gradient-to-br gradient-subtle rounded-2xl p-8 border border-accent"
+      >
+        <div class="text-center mb-6">
+          <div
+            class="w-20 h-20 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <span class="text-2xl font-bold text-primary"
+              >{prayerTracking.totalCompleted}/{
+                prayerTracking.totalPrayers
+              }</span
+            >
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900">Sholat Selesai</h3>
+        </div>
 
-				<div class="space-y-4">
-					{prayerTracking.prayers.map((prayer) => (
-						<div class="bg-white rounded-xl p-4 shadow-sm">
-							<div class="flex items-center justify-between">
-								<div class="flex items-center space-x-4">
-									<button 
-										class={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
-											prayer.completed 
-												? 'bg-green-600 border-green-600 text-white' 
-												: 'border-gray-300 hover:border-green-600'
-										}`}
-									>
-										{prayer.completed && (
-											<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-												<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
-											</svg>
-										)}
-									</button>
-									<div>
-										<h4 class="font-semibold text-gray-900">{prayer.name}</h4>
-										<p class="text-sm text-gray-600">{prayer.time}</p>
-									</div>
-								</div>
-								<div class="text-right">
-									<span class="text-sm text-green-600 font-medium">{prayer.streak} hari streak</span>
-								</div>
-							</div>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	</section>
+        <div class="space-y-4">
+          {
+            prayerTracking.prayers.map((prayer) => (
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-4">
+                    <button
+                      class={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
+                        prayer.completed
+                          ? "bg-primary border-primary text-white"
+                          : "border-gray-300 hover:border-primary"
+                      }`}
+                    >
+                      {prayer.completed && (
+                        <svg
+                          class="w-5 h-5"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                      )}
+                    </button>
+                    <div>
+                      <h4 class="font-semibold text-gray-900">{prayer.name}</h4>
+                      <p class="text-sm text-gray-600">{prayer.time}</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm text-primary font-medium">
+                      {prayer.streak} hari streak
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Fasting Tracking -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Tracking Puasa</h2>
-				<p class="text-gray-600">Pantau puasa sunnah dan wajib Anda</p>
-			</div>
+  <!-- Fasting Tracking -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Tracking Puasa</h2>
+        <p class="text-gray-600">Pantau puasa sunnah dan wajib Anda</p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<!-- Current Streak -->
-				<div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
-					<div class="text-center">
-						<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-blue-600">{fastingTracking.currentStreak}</span>
-						</div>
-						<h3 class="text-lg font-semibold text-gray-900 mb-2">Streak Saat Ini</h3>
-						<p class="text-sm text-gray-600">Hari berturut-turut</p>
-					</div>
-				</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Current Streak -->
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{fastingTracking.currentStreak}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              Streak Saat Ini
+            </h3>
+            <p class="text-sm text-gray-600">Hari berturut-turut</p>
+          </div>
+        </div>
 
-				<!-- Monthly Progress -->
-				<div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
-					<div class="text-center">
-						<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-blue-600">{fastingTracking.totalThisMonth}</span>
-						</div>
-						<h3 class="text-lg font-semibold text-gray-900 mb-2">Bulan Ini</h3>
-						<p class="text-sm text-gray-600">{fastingTracking.totalThisMonth} dari {fastingTracking.targetThisMonth} hari</p>
-						<div class="w-full bg-gray-200 rounded-full h-2 mt-2">
-							<div class="bg-blue-600 h-2 rounded-full" style={`width: ${(fastingTracking.totalThisMonth / fastingTracking.targetThisMonth) * 100}%`}></div>
-						</div>
-					</div>
-				</div>
-			</div>
+        <!-- Monthly Progress -->
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{fastingTracking.totalThisMonth}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Bulan Ini</h3>
+            <p class="text-sm text-gray-600">
+              {fastingTracking.totalThisMonth} dari {
+                fastingTracking.targetThisMonth
+              } hari
+            </p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div
+                class="bg-primary h-2 rounded-full"
+                style={`width: ${(fastingTracking.totalThisMonth / fastingTracking.targetThisMonth) * 100}%`}
+              >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-			<!-- Upcoming Fasting -->
-			<div class="mt-8">
-				<h3 class="text-xl font-semibold text-gray-900 mb-4">Jadwal Puasa Mendatang</h3>
-				<div class="space-y-3">
-					{fastingTracking.upcomingFasting.map((fast) => (
-						<div class="bg-white rounded-lg p-4 shadow-sm">
-							<div class="flex items-center justify-between">
-								<div>
-									<h4 class="font-medium text-gray-900">{fast.type}</h4>
-									<p class="text-sm text-gray-600">{fast.date}</p>
-								</div>
-								<button 
-									class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-										fast.completed 
-											? 'bg-green-100 text-green-700' 
-											: 'bg-gray-100 text-gray-700 hover:bg-blue-100 hover:text-blue-700'
-									}`}
-								>
-									{fast.completed ? 'Selesai' : 'Tandai Selesai'}
-								</button>
-							</div>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	</section>
+      <!-- Upcoming Fasting -->
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
+          Jadwal Puasa Mendatang
+        </h3>
+        <div class="space-y-3">
+          {
+            fastingTracking.upcomingFasting.map((fast) => (
+              <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-medium text-gray-900">{fast.type}</h4>
+                    <p class="text-sm text-gray-600">{fast.date}</p>
+                  </div>
+                  <button
+                    class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      fast.completed
+                        ? "bg-accent-subtle text-primary"
+                        : "bg-gray-100 text-gray-700 hover:bg-accent-subtle hover:text-primary"
+                    }`}
+                  >
+                    {fast.completed ? "Selesai" : "Tandai Selesai"}
+                  </button>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Quran Reading Tracking -->
-	<section class="py-12 bg-white">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Tracking Baca Quran</h2>
-				<p class="text-gray-600">Pantau progress membaca Al-Qur'an Anda</p>
-			</div>
+  <!-- Quran Reading Tracking -->
+  <section class="py-12 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Tracking Baca Quran
+        </h2>
+        <p class="text-gray-600">Pantau progress membaca Al-Qur'an Anda</p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-				<!-- Today's Progress -->
-				<div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
-					<div class="text-center">
-						<div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-purple-600">{quranTracking.todayPages}</span>
-						</div>
-						<h3 class="text-lg font-semibold text-gray-900 mb-2">Hari Ini</h3>
-						<p class="text-sm text-gray-600">{quranTracking.todayPages} dari {quranTracking.targetPages} halaman</p>
-						<div class="w-full bg-gray-200 rounded-full h-2 mt-2">
-							<div class="bg-purple-600 h-2 rounded-full" style={`width: ${(quranTracking.todayPages / quranTracking.targetPages) * 100}%`}></div>
-						</div>
-					</div>
-				</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <!-- Today's Progress -->
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{quranTracking.todayPages}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">Hari Ini</h3>
+            <p class="text-sm text-gray-600">
+              {quranTracking.todayPages} dari {quranTracking.targetPages} halaman
+            </p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div
+                class="bg-primary h-2 rounded-full"
+                style={`width: ${(quranTracking.todayPages / quranTracking.targetPages) * 100}%`}
+              >
+              </div>
+            </div>
+          </div>
+        </div>
 
-				<!-- Current Streak -->
-				<div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100">
-					<div class="text-center">
-						<div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-							<span class="text-2xl font-bold text-purple-600">{quranTracking.currentStreak}</span>
-						</div>
-						<h3 class="text-lg font-semibold text-gray-900 mb-2">Streak Saat Ini</h3>
-						<p class="text-sm text-gray-600">Hari berturut-turut</p>
-					</div>
-				</div>
-			</div>
+        <!-- Current Streak -->
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{quranTracking.currentStreak}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              Streak Saat Ini
+            </h3>
+            <p class="text-sm text-gray-600">Hari berturut-turut</p>
+          </div>
+        </div>
+      </div>
 
-			<!-- Recent Reading -->
-			<div>
-				<h3 class="text-xl font-semibold text-gray-900 mb-4">Riwayat Membaca Terbaru</h3>
-				<div class="space-y-3">
-					{quranTracking.recentReading.map((reading) => (
-						<div class="bg-white rounded-lg p-4 shadow-sm border border-purple-100">
-							<div class="flex items-center justify-between">
-								<div>
-									<h4 class="font-medium text-gray-900">{reading.surah}</h4>
-									<p class="text-sm text-gray-600">{reading.date}</p>
-								</div>
-								<div class="text-right">
-									<span class="text-sm font-medium text-purple-600">{reading.pages} halaman</span>
-								</div>
-							</div>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	</section>
+      <!-- Recent Reading -->
+      <div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
+          Riwayat Membaca Terbaru
+        </h3>
+        <div class="space-y-3">
+          {
+            quranTracking.recentReading.map((reading) => (
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-accent">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-medium text-gray-900">{reading.surah}</h4>
+                    <p class="text-sm text-gray-600">{reading.date}</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm font-medium text-primary">
+                      {reading.pages} halaman
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Quick Actions -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Aksi Cepat</h2>
-				<p class="text-gray-600">Update progress ibadah Anda dengan mudah</p>
-			</div>
+  <!-- Quick Actions -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Aksi Cepat</h2>
+        <p class="text-gray-600">Update progress ibadah Anda dengan mudah</p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-				<button class="bg-green-600 text-white p-6 rounded-xl hover:bg-green-700 transition-colors">
-					<div class="text-center">
-						<svg class="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-						</svg>
-						<h3 class="text-lg font-semibold mb-2">Tandai Sholat</h3>
-						<p class="text-sm opacity-90">Update status sholat hari ini</p>
-					</div>
-				</button>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <button
+          class="bg-primary text-white p-6 rounded-xl hover:opacity-90 transition-colors"
+        >
+          <div class="text-center">
+            <svg
+              class="w-12 h-12 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 class="text-lg font-semibold mb-2">Tandai Sholat</h3>
+            <p class="text-sm opacity-90">Update status sholat hari ini</p>
+          </div>
+        </button>
 
-				<button class="bg-blue-600 text-white p-6 rounded-xl hover:bg-blue-700 transition-colors">
-					<div class="text-center">
-						<svg class="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-						</svg>
-						<h3 class="text-lg font-semibold mb-2">Tandai Puasa</h3>
-						<p class="text-sm opacity-90">Update status puasa hari ini</p>
-					</div>
-				</button>
+        <button
+          class="bg-primary text-white p-6 rounded-xl hover:opacity-90 transition-colors"
+        >
+          <div class="text-center">
+            <svg
+              class="w-12 h-12 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+              ></path>
+            </svg>
+            <h3 class="text-lg font-semibold mb-2">Tandai Puasa</h3>
+            <p class="text-sm opacity-90">Update status puasa hari ini</p>
+          </div>
+        </button>
 
-				<button class="bg-purple-600 text-white p-6 rounded-xl hover:bg-purple-700 transition-colors">
-					<div class="text-center">
-						<svg class="w-12 h-12 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-						</svg>
-						<h3 class="text-lg font-semibold mb-2">Update Quran</h3>
-						<p class="text-sm opacity-90">Catat halaman yang sudah dibaca</p>
-					</div>
-				</button>
-			</div>
-		</div>
-	</section>
+        <button
+          class="bg-primary text-white p-6 rounded-xl hover:opacity-90 transition-colors"
+        >
+          <div class="text-center">
+            <svg
+              class="w-12 h-12 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              ></path>
+            </svg>
+            <h3 class="text-lg font-semibold mb-2">Update Quran</h3>
+            <p class="text-sm opacity-90">Catat halaman yang sudah dibaca</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
 
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			// Add click handlers for prayer checkboxes
-			const prayerCheckboxes = document.querySelectorAll('button[class*="border-2"]');
-			prayerCheckboxes.forEach(checkbox => {
-				checkbox.addEventListener('click', () => {
-					checkbox.classList.toggle('bg-green-600');
-					checkbox.classList.toggle('border-green-600');
-					checkbox.classList.toggle('text-white');
-					
-					const icon = checkbox.querySelector('svg');
-					if (icon) {
-						icon.classList.toggle('hidden');
-					} else {
-						checkbox.innerHTML = `
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Add click handlers for prayer checkboxes
+      const prayerCheckboxes = document.querySelectorAll(
+        'button[class*="border-2"]'
+      );
+      prayerCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener("click", () => {
+          checkbox.classList.toggle("bg-primary");
+          checkbox.classList.toggle("border-primary");
+          checkbox.classList.toggle("text-white");
+
+          const icon = checkbox.querySelector("svg");
+          if (icon) {
+            icon.classList.toggle("hidden");
+          } else {
+            checkbox.innerHTML = `
 							<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
 								<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
 							</svg>
 						`;
-					}
-				});
-			});
+          }
+        });
+      });
 
-			// Add click handlers for quick action buttons
-			const quickActions = document.querySelectorAll('button[class*="bg-green-600"], button[class*="bg-blue-600"], button[class*="bg-purple-600"]');
-			quickActions.forEach(button => {
-				button.addEventListener('click', () => {
-					// Add a simple animation
-					button.style.transform = 'scale(0.95)';
-					setTimeout(() => {
-						button.style.transform = 'scale(1)';
-					}, 150);
-				});
-			});
-		});
-	</script>
+      // Add click handlers for quick action buttons
+      const quickActions = document.querySelectorAll(
+        'button[class*="bg-primary"], button[class*="bg-primary"], button[class*="bg-primary"]'
+      );
+      quickActions.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Add a simple animation
+          (button as HTMLElement).style.transform = "scale(0.95)";
+          setTimeout(() => {
+            (button as HTMLElement).style.transform = "scale(1)";
+          }, 150);
+        });
+      });
+    });
+  </script>
 </MainLayout>

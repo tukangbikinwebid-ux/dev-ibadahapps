@@ -1,262 +1,561 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import MainLayout from "../../layouts/MainLayout.astro";
 
 // Mock data untuk surat-surat Al-Qur'an
 const surahs = [
-	{ number: 1, name: "Al-Fatihah", arabic: "الفاتحة", verses: 7, revelation: "Mekah", meaning: "Pembukaan" },
-	{ number: 2, name: "Al-Baqarah", arabic: "البقرة", verses: 286, revelation: "Madinah", meaning: "Sapi Betina" },
-	{ number: 3, name: "Ali 'Imran", arabic: "آل عمران", verses: 200, revelation: "Madinah", meaning: "Keluarga Imran" },
-	{ number: 4, name: "An-Nisa", arabic: "النساء", verses: 176, revelation: "Madinah", meaning: "Wanita" },
-	{ number: 5, name: "Al-Maidah", arabic: "المائدة", verses: 120, revelation: "Madinah", meaning: "Hidangan" },
-	{ number: 6, name: "Al-An'am", arabic: "الأنعام", verses: 165, revelation: "Mekah", meaning: "Binatang Ternak" },
-	{ number: 7, name: "Al-A'raf", arabic: "الأعراف", verses: 206, revelation: "Mekah", meaning: "Tempat Tertinggi" },
-	{ number: 8, name: "Al-Anfal", arabic: "الأنفال", verses: 75, revelation: "Madinah", meaning: "Rampasan Perang" },
-	{ number: 9, name: "At-Taubah", arabic: "التوبة", verses: 129, revelation: "Madinah", meaning: "Pengampunan" },
-	{ number: 10, name: "Yunus", arabic: "يونس", verses: 109, revelation: "Mekah", meaning: "Yunus" },
-	{ number: 11, name: "Hud", arabic: "هود", verses: 123, revelation: "Mekah", meaning: "Hud" },
-	{ number: 12, name: "Yusuf", arabic: "يوسف", verses: 111, revelation: "Mekah", meaning: "Yusuf" },
-	{ number: 13, name: "Ar-Ra'd", arabic: "الرعد", verses: 43, revelation: "Madinah", meaning: "Guruh" },
-	{ number: 14, name: "Ibrahim", arabic: "إبراهيم", verses: 52, revelation: "Mekah", meaning: "Ibrahim" },
-	{ number: 15, name: "Al-Hijr", arabic: "الحجر", verses: 99, revelation: "Mekah", meaning: "Batu" },
-	{ number: 16, name: "An-Nahl", arabic: "النحل", verses: 128, revelation: "Mekah", meaning: "Lebah" },
-	{ number: 17, name: "Al-Isra", arabic: "الإسراء", verses: 111, revelation: "Mekah", meaning: "Perjalanan Malam" },
-	{ number: 18, name: "Al-Kahf", arabic: "الكهف", verses: 110, revelation: "Mekah", meaning: "Gua" },
-	{ number: 19, name: "Maryam", arabic: "مريم", verses: 98, revelation: "Mekah", meaning: "Maryam" },
-	{ number: 20, name: "Taha", arabic: "طه", verses: 135, revelation: "Mekah", meaning: "Taha" }
+  {
+    number: 1,
+    name: "Al-Fatihah",
+    arabic: "الفاتحة",
+    verses: 7,
+    revelation: "Mekah",
+    meaning: "Pembukaan",
+  },
+  {
+    number: 2,
+    name: "Al-Baqarah",
+    arabic: "البقرة",
+    verses: 286,
+    revelation: "Madinah",
+    meaning: "Sapi Betina",
+  },
+  {
+    number: 3,
+    name: "Ali 'Imran",
+    arabic: "آل عمران",
+    verses: 200,
+    revelation: "Madinah",
+    meaning: "Keluarga Imran",
+  },
+  {
+    number: 4,
+    name: "An-Nisa",
+    arabic: "النساء",
+    verses: 176,
+    revelation: "Madinah",
+    meaning: "Wanita",
+  },
+  {
+    number: 5,
+    name: "Al-Maidah",
+    arabic: "المائدة",
+    verses: 120,
+    revelation: "Madinah",
+    meaning: "Hidangan",
+  },
+  {
+    number: 6,
+    name: "Al-An'am",
+    arabic: "الأنعام",
+    verses: 165,
+    revelation: "Mekah",
+    meaning: "Binatang Ternak",
+  },
+  {
+    number: 7,
+    name: "Al-A'raf",
+    arabic: "الأعراف",
+    verses: 206,
+    revelation: "Mekah",
+    meaning: "Tempat Tertinggi",
+  },
+  {
+    number: 8,
+    name: "Al-Anfal",
+    arabic: "الأنفال",
+    verses: 75,
+    revelation: "Madinah",
+    meaning: "Rampasan Perang",
+  },
+  {
+    number: 9,
+    name: "At-Taubah",
+    arabic: "التوبة",
+    verses: 129,
+    revelation: "Madinah",
+    meaning: "Pengampunan",
+  },
+  {
+    number: 10,
+    name: "Yunus",
+    arabic: "يونس",
+    verses: 109,
+    revelation: "Mekah",
+    meaning: "Yunus",
+  },
+  {
+    number: 11,
+    name: "Hud",
+    arabic: "هود",
+    verses: 123,
+    revelation: "Mekah",
+    meaning: "Hud",
+  },
+  {
+    number: 12,
+    name: "Yusuf",
+    arabic: "يوسف",
+    verses: 111,
+    revelation: "Mekah",
+    meaning: "Yusuf",
+  },
+  {
+    number: 13,
+    name: "Ar-Ra'd",
+    arabic: "الرعد",
+    verses: 43,
+    revelation: "Madinah",
+    meaning: "Guruh",
+  },
+  {
+    number: 14,
+    name: "Ibrahim",
+    arabic: "إبراهيم",
+    verses: 52,
+    revelation: "Mekah",
+    meaning: "Ibrahim",
+  },
+  {
+    number: 15,
+    name: "Al-Hijr",
+    arabic: "الحجر",
+    verses: 99,
+    revelation: "Mekah",
+    meaning: "Batu",
+  },
+  {
+    number: 16,
+    name: "An-Nahl",
+    arabic: "النحل",
+    verses: 128,
+    revelation: "Mekah",
+    meaning: "Lebah",
+  },
+  {
+    number: 17,
+    name: "Al-Isra",
+    arabic: "الإسراء",
+    verses: 111,
+    revelation: "Mekah",
+    meaning: "Perjalanan Malam",
+  },
+  {
+    number: 18,
+    name: "Al-Kahf",
+    arabic: "الكهف",
+    verses: 110,
+    revelation: "Mekah",
+    meaning: "Gua",
+  },
+  {
+    number: 19,
+    name: "Maryam",
+    arabic: "مريم",
+    verses: 98,
+    revelation: "Mekah",
+    meaning: "Maryam",
+  },
+  {
+    number: 20,
+    name: "Taha",
+    arabic: "طه",
+    verses: 135,
+    revelation: "Mekah",
+    meaning: "Taha",
+  },
 ];
 
 // Mock data untuk ayat Al-Fatihah
 const alFatihah = {
-	number: 1,
-	name: "Al-Fatihah",
-	arabic: "الفاتحة",
-	verses: [
-		{ number: 1, arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", translation: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang." },
-		{ number: 2, arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", translation: "Segala puji bagi Allah, Tuhan seluruh alam," },
-		{ number: 3, arabic: "الرَّحْمَٰنِ الرَّحِيمِ", translation: "Yang Maha Pengasih, Maha Penyayang," },
-		{ number: 4, arabic: "مَالِكِ يَوْمِ الدِّينِ", translation: "Yang menguasai hari pembalasan." },
-		{ number: 5, arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", translation: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami meminta pertolongan." },
-		{ number: 6, arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", translation: "Tunjukilah kami jalan yang lurus," },
-		{ number: 7, arabic: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", translation: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepada mereka; bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat." }
-	]
+  number: 1,
+  name: "Al-Fatihah",
+  arabic: "الفاتحة",
+  verses: [
+    {
+      number: 1,
+      arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      translation:
+        "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang.",
+    },
+    {
+      number: 2,
+      arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      translation: "Segala puji bagi Allah, Tuhan seluruh alam,",
+    },
+    {
+      number: 3,
+      arabic: "الرَّحْمَٰنِ الرَّحِيمِ",
+      translation: "Yang Maha Pengasih, Maha Penyayang,",
+    },
+    {
+      number: 4,
+      arabic: "مَالِكِ يَوْمِ الدِّينِ",
+      translation: "Yang menguasai hari pembalasan.",
+    },
+    {
+      number: 5,
+      arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      translation:
+        "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami meminta pertolongan.",
+    },
+    {
+      number: 6,
+      arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      translation: "Tunjukilah kami jalan yang lurus,",
+    },
+    {
+      number: 7,
+      arabic:
+        "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      translation:
+        "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepada mereka; bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat.",
+    },
+  ],
 };
 ---
 
-<MainLayout title="Al-Qur'an & Terjemahan - Media Belajar dan Berkegiatan" currentLocale="id">
-	<!-- Header Section -->
-	<section class="bg-gradient-to-br from-emerald-600 via-emerald-700 to-teal-800 text-white py-12">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center">
-				<h1 class="text-4xl md:text-5xl font-bold mb-4">
-					Al-Qur'an & Terjemahan
-				</h1>
-				<p class="text-lg text-emerald-100">
-					114 Surat • 6,236 Ayat • Terjemahan Bahasa Indonesia
-				</p>
-			</div>
-		</div>
-	</section>
+<MainLayout
+  title="Al-Qur'an & Terjemahan - Media Belajar dan Berkegiatan"
+  currentLocale="id"
+>
+  <!-- Header Section -->
+  <section class="gradient-primary text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          Al-Qur'an & Terjemahan
+        </h1>
+        <p class="text-lg opacity-90">
+          114 Surat • 6,236 Ayat • Terjemahan Bahasa Indonesia
+        </p>
+      </div>
+    </div>
+  </section>
 
-	<!-- Daftar Surat Al-Qur'an -->
-	<section class="py-12 bg-white">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Daftar Surat Al-Qur'an</h2>
-				<p class="text-gray-600">114 surat dengan informasi lengkap</p>
-			</div>
+  <!-- Daftar Surat Al-Qur'an -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Daftar Surat Al-Qur'an
+        </h2>
+        <p class="text-gray-600">114 surat dengan informasi lengkap</p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-				{surahs.map((surah) => (
-					<div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-4 border border-emerald-100 hover:shadow-md transition-all duration-200 cursor-pointer">
-						<div class="flex items-center justify-between mb-2">
-							<span class="text-2xl font-bold text-emerald-600">{surah.number}</span>
-							<span class="text-xs bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">{surah.revelation}</span>
-						</div>
-						<h3 class="font-semibold text-gray-900 mb-1">{surah.name}</h3>
-						<p class="text-lg text-emerald-700 mb-2" dir="rtl">{surah.arabic}</p>
-						<p class="text-sm text-gray-600 mb-1">{surah.meaning}</p>
-						<p class="text-xs text-gray-500">{surah.verses} ayat</p>
-					</div>
-				))}
-			</div>
-		</div>
-	</section>
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+      >
+        {
+          surahs.map((surah) => (
+            <div class="bg-gradient-to-br gradient-subtle rounded-xl p-4 border border-accent hover:shadow-md transition-all duration-200 cursor-pointer">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl font-bold text-primary">
+                  {surah.number}
+                </span>
+                <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                  {surah.revelation}
+                </span>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-1">{surah.name}</h3>
+              <p class="text-lg text-primary mb-2" dir="rtl">
+                {surah.arabic}
+              </p>
+              <p class="text-sm text-gray-600 mb-1">{surah.meaning}</p>
+              <p class="text-xs text-gray-500">{surah.verses} ayat</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-	<!-- Surat Al-Fatihah Lengkap -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Surat {alFatihah.name}</h2>
-				<p class="text-gray-600">Surat Pembukaan - {alFatihah.verses.length} ayat</p>
-			</div>
+  <!-- Surat Al-Fatihah Lengkap -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Surat {alFatihah.name}
+        </h2>
+        <p class="text-gray-600">
+          Surat Pembukaan - {alFatihah.verses.length} ayat
+        </p>
+      </div>
 
-			<div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-				<!-- Header Surat -->
-				<div class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-6">
-					<div class="flex items-center justify-between">
-						<div>
-							<h3 class="text-2xl font-bold">{alFatihah.name}</h3>
-							<p class="text-emerald-100">Surat ke-{alFatihah.number} • {alFatihah.verses.length} ayat</p>
-						</div>
-						<div class="text-right">
-							<p class="text-3xl font-arabic" dir="rtl">{alFatihah.arabic}</p>
-						</div>
-					</div>
-				</div>
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <!-- Header Surat -->
+        <div class="bg-gradient-to-r gradient-primary text-white p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-2xl font-bold">{alFatihah.name}</h3>
+              <p class="opacity-90">
+                Surat ke-{alFatihah.number} • {alFatihah.verses.length} ayat
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-3xl font-arabic" dir="rtl">{alFatihah.arabic}</p>
+            </div>
+          </div>
+        </div>
 
-				<!-- Ayat-ayat -->
-				<div class="p-6">
-					{alFatihah.verses.map((verse) => (
-						<div class="mb-6 p-4 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl border border-emerald-100">
-							<div class="flex items-start justify-between mb-3">
-								<span class="bg-emerald-600 text-white text-sm font-bold px-3 py-1 rounded-full">{verse.number}</span>
-								<button class="text-emerald-600 hover:text-emerald-700">
-									<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-										<path d="M8 5v14l11-7z" />
-									</svg>
-								</button>
-							</div>
-							<p class="text-2xl font-arabic text-right leading-relaxed mb-4" dir="rtl">{verse.arabic}</p>
-							<p class="text-gray-700 leading-relaxed">{verse.translation}</p>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	</section>
+        <!-- Ayat-ayat -->
+        <div class="p-6">
+          {
+            alFatihah.verses.map((verse) => (
+              <div class="mb-6 p-4 bg-gradient-to-r gradient-subtle rounded-xl border border-accent">
+                <div class="flex items-start justify-between mb-3">
+                  <span class="bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+                    {verse.number}
+                  </span>
+                  <button class="text-primary hover:opacity-80">
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                </div>
+                <p
+                  class="text-2xl font-arabic text-right leading-relaxed mb-4"
+                  dir="rtl"
+                >
+                  {verse.arabic}
+                </p>
+                <p class="text-gray-700 leading-relaxed">{verse.translation}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Qari dan Audio -->
-	<section class="py-12 bg-white">
-		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Qari dan Audio</h2>
-				<p class="text-gray-600">Dengarkan bacaan Al-Qur'an dari qari-qari terkenal</p>
-			</div>
+  <!-- Qari dan Audio -->
+  <section class="py-12 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Qari dan Audio</h2>
+        <p class="text-gray-600">
+          Dengarkan bacaan Al-Qur'an dari qari-qari terkenal
+        </p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-				<div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border border-emerald-100 text-center">
-					<div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-						<svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-						</svg>
-					</div>
-					<h3 class="font-semibold text-gray-900 mb-2">Mishary Alafasy</h3>
-					<p class="text-sm text-gray-600 mb-4">Qari Internasional</p>
-					<button class="bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-emerald-700 transition-colors">
-						<svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 24 24">
-							<path d="M8 5v14l11-7z" />
-						</svg>
-						Play
-					</button>
-				</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent text-center"
+        >
+          <div
+            class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Mishary Alafasy</h3>
+          <p class="text-sm text-gray-600 mb-4">Qari Internasional</p>
+          <button
+            class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-colors"
+          >
+            <svg
+              class="w-4 h-4 inline mr-1"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            Play
+          </button>
+        </div>
 
-				<div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100 text-center">
-					<div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-						<svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-						</svg>
-					</div>
-					<h3 class="font-semibold text-gray-900 mb-2">Abdul Rahman Al-Sudais</h3>
-					<p class="text-sm text-gray-600 mb-4">Imam Masjidil Haram</p>
-					<button class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-700 transition-colors">
-						<svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 24 24">
-							<path d="M8 5v14l11-7z" />
-						</svg>
-						Play
-					</button>
-				</div>
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent text-center"
+        >
+          <div
+            class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">
+            Abdul Rahman Al-Sudais
+          </h3>
+          <p class="text-sm text-gray-600 mb-4">Imam Masjidil Haram</p>
+          <button
+            class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-colors"
+          >
+            <svg
+              class="w-4 h-4 inline mr-1"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            Play
+          </button>
+        </div>
 
-				<div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-6 border border-purple-100 text-center">
-					<div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-						<svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-						</svg>
-					</div>
-					<h3 class="font-semibold text-gray-900 mb-2">Saad Al-Ghamdi</h3>
-					<p class="text-sm text-gray-600 mb-4">Qari Terkenal</p>
-					<button class="bg-purple-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-purple-700 transition-colors">
-						<svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 24 24">
-							<path d="M8 5v14l11-7z" />
-						</svg>
-						Play
-					</button>
-				</div>
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent text-center"
+        >
+          <div
+            class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Saad Al-Ghamdi</h3>
+          <p class="text-sm text-gray-600 mb-4">Qari Terkenal</p>
+          <button
+            class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-colors"
+          >
+            <svg
+              class="w-4 h-4 inline mr-1"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            Play
+          </button>
+        </div>
 
-				<div class="bg-gradient-to-br from-amber-50 to-yellow-50 rounded-xl p-6 border border-amber-100 text-center">
-					<div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-						<svg class="w-8 h-8 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-						</svg>
-					</div>
-					<h3 class="font-semibold text-gray-900 mb-2">Maher Al-Muaiqly</h3>
-					<p class="text-sm text-gray-600 mb-4">Imam Masjidil Haram</p>
-					<button class="bg-amber-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-amber-700 transition-colors">
-						<svg class="w-4 h-4 inline mr-1" fill="currentColor" viewBox="0 0 24 24">
-							<path d="M8 5v14l11-7z" />
-						</svg>
-						Play
-					</button>
-				</div>
-			</div>
-		</div>
-	</section>
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent text-center"
+        >
+          <div
+            class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-gray-900 mb-2">Maher Al-Muaiqly</h3>
+          <p class="text-sm text-gray-600 mb-4">Imam Masjidil Haram</p>
+          <button
+            class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-colors"
+          >
+            <svg
+              class="w-4 h-4 inline mr-1"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            Play
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Informasi Tambahan -->
-	<section class="py-12 bg-gray-50">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Informasi Al-Qur'an</h2>
-				<p class="text-gray-600">Panduan dan tips untuk membaca Al-Qur'an</p>
-			</div>
+  <!-- Informasi Tambahan -->
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          Informasi Al-Qur'an
+        </h2>
+        <p class="text-gray-600">Panduan dan tips untuk membaca Al-Qur'an</p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-gray-900 mb-4">Tips Membaca Al-Qur'an</h3>
-					<ul class="space-y-2 text-gray-600">
-						<li class="flex items-start">
-							<span class="text-emerald-500 mr-2">•</span>
-							<span>Bacalah dengan tartil (perlahan dan jelas)</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-emerald-500 mr-2">•</span>
-							<span>Dengarkan audio untuk melatih pengucapan</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-emerald-500 mr-2">•</span>
-							<span>Pahami terjemahan untuk memahami makna</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-emerald-500 mr-2">•</span>
-							<span>Bacalah dengan hati yang khusyuk</span>
-						</li>
-					</ul>
-				</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            Tips Membaca Al-Qur'an
+          </h3>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Bacalah dengan tartil (perlahan dan jelas)</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Dengarkan audio untuk melatih pengucapan</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Pahami terjemahan untuk memahami makna</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Bacalah dengan hati yang khusyuk</span>
+            </li>
+          </ul>
+        </div>
 
-				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-gray-900 mb-4">Keutamaan Membaca Al-Qur'an</h3>
-					<div class="space-y-4">
-						<div class="p-4 bg-emerald-50 rounded-lg">
-							<p class="text-sm text-gray-700 italic">
-								"Bacalah Al-Qur'an, sesungguhnya ia akan datang pada hari kiamat sebagai pemberi syafaat bagi pembacanya."
-							</p>
-							<p class="text-xs text-gray-500 mt-2">HR. Muslim</p>
-						</div>
-						<div class="p-4 bg-blue-50 rounded-lg">
-							<p class="text-sm text-gray-700 italic">
-								"Barangsiapa membaca satu huruf dari Al-Qur'an, maka baginya satu kebaikan, dan satu kebaikan akan dilipatgandakan menjadi sepuluh."
-							</p>
-							<p class="text-xs text-gray-500 mt-2">HR. Tirmidzi</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            Keutamaan Membaca Al-Qur'an
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                "Bacalah Al-Qur'an, sesungguhnya ia akan datang pada hari kiamat
+                sebagai pemberi syafaat bagi pembacanya."
+              </p>
+              <p class="text-xs text-gray-500 mt-2">HR. Muslim</p>
+            </div>
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                "Barangsiapa membaca satu huruf dari Al-Qur'an, maka baginya
+                satu kebaikan, dan satu kebaikan akan dilipatgandakan menjadi
+                sepuluh."
+              </p>
+              <p class="text-xs text-gray-500 mt-2">HR. Tirmidzi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<style>
-		@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap');
-		.font-arabic {
-			font-family: 'Noto Naskh Arabic', serif;
-		}
-	</style>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
+    .font-arabic {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+  </style>
 </MainLayout>
