@@ -2,6 +2,7 @@
 
 :root {
   --font-sans: "Comfortaa", sans-serif;
+  --font-arabic: "Tajawal", sans-serif;
 
   /* AWQAF-inspired Color Scheme - Accurate Colors */
   /* Primary Colors */
@@ -63,6 +64,7 @@
 
 @theme {
   --font-sans: var(--font-sans);
+  --font-arabic: var(--font-arabic);
 
   /* Custom color variables for Tailwind */
   --color-foreground: var(--color-foreground);

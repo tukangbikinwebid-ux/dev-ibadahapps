@@ -16,27 +16,41 @@ const { currentLocale = "id" } = Astro.props;
     <div class="flex justify-between items-center h-16">
       <!-- Logo -->
       <div class="flex items-center gap-2">
-        <img src="/ibadahapp-logo.png" alt="Ibadah App" class="w-10 h-10" />
-        <a href="/" class="text-xl font-extrabold text-primary"> Ibadah App </a>
+        <img
+          src="/ibadahapp-logo.png"
+          alt="Ibadah App"
+          class="w-10 h-10 border border-accent-subtle rounded-full"
+        />
+        <a href="/" class="text-2xl font-bold text-primary font-arabic">
+          Ibadah App
+        </a>
       </div>
 
       <!-- Navigation -->
       <nav class="hidden md:flex space-x-8">
         <a
           href="/"
-          class="text-secondary hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+          class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          Beranda
+          <span class="relative z-10">Beranda</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+          >
+          </div>
+          <div
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+          >
+          </div>
         </a>
 
         <!-- Features Dropdown -->
         <div class="relative group">
           <button
-            class="text-secondary hover:text-primary px-3 py-2 text-sm font-medium transition-colors flex items-center"
+            class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 flex items-center overflow-hidden"
           >
-            Fitur
+            <span class="relative z-10">Fitur</span>
             <svg
-              class="w-4 h-4 ml-1"
+              class="w-4 h-4 ml-1 relative z-10 transition-transform duration-300 group-hover:rotate-180"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -47,6 +61,14 @@ const { currentLocale = "id" } = Astro.props;
                 stroke-width="2"
                 d="M19 9l-7 7-7-7"></path>
             </svg>
+            <div
+              class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+            >
+            </div>
+            <div
+              class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+            >
+            </div>
           </button>
 
           <!-- Dropdown Menu -->
@@ -56,10 +78,10 @@ const { currentLocale = "id" } = Astro.props;
             <div class="grid grid-cols-1 gap-1">
               <a
                 href="/features/prayer-time"
-                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-all duration-300 group/item relative overflow-hidden"
               >
                 <div
-                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3"
+                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3 group-hover/item:scale-110 transition-transform duration-300"
                 >
                   <svg
                     class="w-4 h-4 text-primary"
@@ -74,20 +96,30 @@ const { currentLocale = "id" } = Astro.props;
                       d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="font-medium">Jadwal Sholat & Qibla</div>
-                  <div class="text-xs text-foreground/60">
+                <div class="relative z-10">
+                  <div
+                    class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
+                  >
+                    Jadwal Sholat & Qibla
+                  </div>
+                  <div
+                    class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
+                  >
                     Waktu sholat akurat dan kompas Qibla
                   </div>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left"
+                >
                 </div>
               </a>
 
               <a
                 href="/features/quran"
-                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-all duration-300 group/item relative overflow-hidden"
               >
                 <div
-                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3"
+                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3 group-hover/item:scale-110 transition-transform duration-300"
                 >
                   <svg
                     class="w-4 h-4 text-primary"
@@ -103,20 +135,30 @@ const { currentLocale = "id" } = Astro.props;
                     ></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="font-medium">Al-Qur'an & Terjemahan</div>
-                  <div class="text-xs text-foreground/60">
+                <div class="relative z-10">
+                  <div
+                    class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
+                  >
+                    Al-Qur'an & Terjemahan
+                  </div>
+                  <div
+                    class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
+                  >
                     Baca Al-Qur'an dengan audio berkualitas
                   </div>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left"
+                >
                 </div>
               </a>
 
               <a
                 href="/features/hadith-doa"
-                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-all duration-300 group/item relative overflow-hidden"
               >
                 <div
-                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3"
+                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3 group-hover/item:scale-110 transition-transform duration-300"
                 >
                   <svg
                     class="w-4 h-4 text-primary"
@@ -132,20 +174,30 @@ const { currentLocale = "id" } = Astro.props;
                     ></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="font-medium">Hadits & Doa Harian</div>
-                  <div class="text-xs text-foreground/60">
+                <div class="relative z-10">
+                  <div
+                    class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
+                  >
+                    Hadits & Doa Harian
+                  </div>
+                  <div
+                    class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
+                  >
                     Hadits dan doa untuk memperkuat iman
                   </div>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left"
+                >
                 </div>
               </a>
 
               <a
                 href="/features/asmaul-husna"
-                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-all duration-300 group/item relative overflow-hidden"
               >
                 <div
-                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3"
+                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3 group-hover/item:scale-110 transition-transform duration-300"
                 >
                   <svg
                     class="w-4 h-4 text-primary"
@@ -161,20 +213,30 @@ const { currentLocale = "id" } = Astro.props;
                     ></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="font-medium">Asmaul Husna</div>
-                  <div class="text-xs text-foreground/60">
+                <div class="relative z-10">
+                  <div
+                    class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
+                  >
+                    Asmaul Husna
+                  </div>
+                  <div
+                    class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
+                  >
                     99 nama Allah yang indah
                   </div>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left"
+                >
                 </div>
               </a>
 
               <a
                 href="/features/utility"
-                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-all duration-300 group/item relative overflow-hidden"
               >
                 <div
-                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3"
+                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3 group-hover/item:scale-110 transition-transform duration-300"
                 >
                   <svg
                     class="w-4 h-4 text-primary"
@@ -190,20 +252,30 @@ const { currentLocale = "id" } = Astro.props;
                     ></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="font-medium">Kajian, Halal & Masjid</div>
-                  <div class="text-xs text-foreground/60">
+                <div class="relative z-10">
+                  <div
+                    class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
+                  >
+                    Kajian, Halal & Masjid
+                  </div>
+                  <div
+                    class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
+                  >
                     Temukan kajian, resto halal, dan masjid
                   </div>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left"
+                >
                 </div>
               </a>
 
               <a
                 href="/features/prayer-tracker"
-                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-colors"
+                class="flex items-center px-4 py-3 text-sm text-secondary hover:bg-accent-subtle hover:text-primary transition-all duration-300 group/item relative overflow-hidden"
               >
                 <div
-                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3"
+                  class="w-8 h-8 bg-accent-subtle rounded-lg flex items-center justify-center mr-3 group-hover/item:scale-110 transition-transform duration-300"
                 >
                   <svg
                     class="w-4 h-4 text-primary"
@@ -219,11 +291,21 @@ const { currentLocale = "id" } = Astro.props;
                     ></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="font-medium">Prayer Tracker</div>
-                  <div class="text-xs text-foreground/60">
+                <div class="relative z-10">
+                  <div
+                    class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
+                  >
+                    Prayer Tracker
+                  </div>
+                  <div
+                    class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
+                  >
                     Pantau dan catat ibadah harian
                   </div>
+                </div>
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/item:scale-x-100 transition-transform duration-300 origin-left"
+                >
                 </div>
               </a>
             </div>
@@ -232,10 +314,10 @@ const { currentLocale = "id" } = Astro.props;
             <div class="border-t border-accent/20 mt-2 pt-2">
               <a
                 href="/features"
-                class="flex items-center px-4 py-2 text-sm font-medium text-primary hover:bg-accent-subtle transition-colors"
+                class="flex items-center px-4 py-2 text-sm font-semibold text-primary hover:bg-accent-subtle transition-all duration-300 group/viewall relative overflow-hidden"
               >
                 <svg
-                  class="w-4 h-4 mr-2"
+                  class="w-4 h-4 mr-2 group-hover/viewall:translate-x-1 transition-transform duration-300"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -246,7 +328,14 @@ const { currentLocale = "id" } = Astro.props;
                     stroke-width="2"
                     d="M9 5l7 7-7 7"></path>
                 </svg>
-                Lihat Semua Fitur
+                <span
+                  class="group-hover/viewall:translate-x-1 transition-transform duration-300"
+                  >Lihat Semua Fitur</span
+                >
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/viewall:scale-x-100 transition-transform duration-300 origin-left"
+                >
+                </div>
               </a>
             </div>
           </div>
@@ -254,27 +343,59 @@ const { currentLocale = "id" } = Astro.props;
 
         <a
           href="/blog"
-          class="text-secondary hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+          class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          Blog
+          <span class="relative z-10">Blog</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+          >
+          </div>
+          <div
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+          >
+          </div>
         </a>
         <a
           href="/about"
-          class="text-secondary hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+          class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          Tentang Kami
+          <span class="relative z-10">Tentang Kami</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+          >
+          </div>
+          <div
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+          >
+          </div>
         </a>
         <a
           href="/donate"
-          class="text-secondary hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+          class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          Donasi
+          <span class="relative z-10">Donasi</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+          >
+          </div>
+          <div
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+          >
+          </div>
         </a>
         <a
           href="/contact"
-          class="text-secondary hover:text-primary px-3 py-2 text-sm font-medium transition-colors"
+          class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          Kontak
+          <span class="relative z-10">Kontak</span>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+          >
+          </div>
+          <div
+            class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
+          >
+          </div>
         </a>
       </nav>
 
