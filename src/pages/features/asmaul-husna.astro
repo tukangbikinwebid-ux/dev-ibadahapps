@@ -1,300 +1,690 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
+import MainLayout from "../../layouts/MainLayout.astro";
 
 // Mock data untuk 99 Asmaul Husna
 const asmaulHusna = [
-	{ number: 1, arabic: "الرحمن", transliteration: "Ar-Rahman", meaning: "Yang Maha Pengasih", category: "Kasih Sayang" },
-	{ number: 2, arabic: "الرحيم", transliteration: "Ar-Rahim", meaning: "Yang Maha Penyayang", category: "Kasih Sayang" },
-	{ number: 3, arabic: "الملك", transliteration: "Al-Malik", meaning: "Yang Maha Merajai/Memerintah", category: "Kekuasaan" },
-	{ number: 4, arabic: "القدوس", transliteration: "Al-Quddus", meaning: "Yang Maha Suci", category: "Kesucian" },
-	{ number: 5, arabic: "السلام", transliteration: "As-Salam", meaning: "Yang Maha Memberi Kesejahteraan", category: "Perlindungan" },
-	{ number: 6, arabic: "المؤمن", transliteration: "Al-Mu'min", meaning: "Yang Maha Memberi Keamanan", category: "Perlindungan" },
-	{ number: 7, arabic: "المهيمن", transliteration: "Al-Muhaimin", meaning: "Yang Maha Memelihara", category: "Perlindungan" },
-	{ number: 8, arabic: "العزيز", transliteration: "Al-Aziz", meaning: "Yang Maha Perkasa", category: "Kekuasaan" },
-	{ number: 9, arabic: "الجبار", transliteration: "Al-Jabbar", meaning: "Yang Maha Kuasa", category: "Kekuasaan" },
-	{ number: 10, arabic: "المتكبر", transliteration: "Al-Mutakabbir", meaning: "Yang Maha Megah", category: "Kekuasaan" },
-	{ number: 11, arabic: "الخالق", transliteration: "Al-Khaliq", meaning: "Yang Maha Pencipta", category: "Kebijaksanaan" },
-	{ number: 12, arabic: "البارئ", transliteration: "Al-Bari", meaning: "Yang Maha Mengadakan", category: "Kebijaksanaan" },
-	{ number: 13, arabic: "المصور", transliteration: "Al-Musawwir", meaning: "Yang Maha Membentuk", category: "Kebijaksanaan" },
-	{ number: 14, arabic: "الغفار", transliteration: "Al-Ghaffar", meaning: "Yang Maha Pengampun", category: "Kasih Sayang" },
-	{ number: 15, arabic: "القهار", transliteration: "Al-Qahhar", meaning: "Yang Maha Memaksa", category: "Kekuasaan" },
-	{ number: 16, arabic: "الوهاب", transliteration: "Al-Wahhab", meaning: "Yang Maha Pemberi", category: "Kasih Sayang" },
-	{ number: 17, arabic: "الرزاق", transliteration: "Ar-Razzaq", meaning: "Yang Maha Pemberi Rezeki", category: "Kasih Sayang" },
-	{ number: 18, arabic: "الفتاح", transliteration: "Al-Fattah", meaning: "Yang Maha Pembuka", category: "Kebijaksanaan" },
-	{ number: 19, arabic: "العليم", transliteration: "Al-Alim", meaning: "Yang Maha Mengetahui", category: "Kebijaksanaan" },
-	{ number: 20, arabic: "القابض", transliteration: "Al-Qabid", meaning: "Yang Maha Menyempitkan", category: "Kekuasaan" },
-	{ number: 21, arabic: "الباسط", transliteration: "Al-Basit", meaning: "Yang Maha Melapangkan", category: "Kekuasaan" },
-	{ number: 22, arabic: "الخافض", transliteration: "Al-Khafid", meaning: "Yang Maha Merendahkan", category: "Kekuasaan" },
-	{ number: 23, arabic: "الرافع", transliteration: "Ar-Rafi", meaning: "Yang Maha Meninggikan", category: "Kekuasaan" },
-	{ number: 24, arabic: "المعز", transliteration: "Al-Mu'izz", meaning: "Yang Maha Memuliakan", category: "Kekuasaan" },
-	{ number: 25, arabic: "المذل", transliteration: "Al-Mudhill", meaning: "Yang Maha Menghinakan", category: "Kekuasaan" },
-	{ number: 26, arabic: "السميع", transliteration: "As-Sami", meaning: "Yang Maha Mendengar", category: "Kebijaksanaan" },
-	{ number: 27, arabic: "البصير", transliteration: "Al-Basir", meaning: "Yang Maha Melihat", category: "Kebijaksanaan" },
-	{ number: 28, arabic: "الحكم", transliteration: "Al-Hakam", meaning: "Yang Maha Menetapkan", category: "Kebijaksanaan" },
-	{ number: 29, arabic: "العدل", transliteration: "Al-Adl", meaning: "Yang Maha Adil", category: "Kebijaksanaan" },
-	{ number: 30, arabic: "اللطيف", transliteration: "Al-Latif", meaning: "Yang Maha Lembut", category: "Kasih Sayang" },
-	{ number: 31, arabic: "الخبير", transliteration: "Al-Khabir", meaning: "Yang Maha Mengetahui", category: "Kebijaksanaan" },
-	{ number: 32, arabic: "الحليم", transliteration: "Al-Halim", meaning: "Yang Maha Penyantun", category: "Kasih Sayang" },
-	{ number: 33, arabic: "العظيم", transliteration: "Al-Azim", meaning: "Yang Maha Agung", category: "Kekuasaan" },
-	{ number: 34, arabic: "الغفور", transliteration: "Al-Ghafur", meaning: "Yang Maha Pengampun", category: "Kasih Sayang" },
-	{ number: 35, arabic: "الشكور", transliteration: "Ash-Shakur", meaning: "Yang Maha Mensyukuri", category: "Kasih Sayang" },
-	{ number: 36, arabic: "العلي", transliteration: "Al-Ali", meaning: "Yang Maha Tinggi", category: "Kekuasaan" },
-	{ number: 37, arabic: "الكبير", transliteration: "Al-Kabir", meaning: "Yang Maha Besar", category: "Kekuasaan" },
-	{ number: 38, arabic: "الحفيظ", transliteration: "Al-Hafiz", meaning: "Yang Maha Memelihara", category: "Perlindungan" },
-	{ number: 39, arabic: "المقيت", transliteration: "Al-Muqit", meaning: "Yang Maha Pemberi Kecukupan", category: "Kasih Sayang" },
-	{ number: 40, arabic: "الحسيب", transliteration: "Al-Hasib", meaning: "Yang Maha Membuat Perhitungan", category: "Kebijaksanaan" },
-	{ number: 41, arabic: "الجليل", transliteration: "Al-Jalil", meaning: "Yang Maha Mulia", category: "Kekuasaan" },
-	{ number: 42, arabic: "الكريم", transliteration: "Al-Karim", meaning: "Yang Maha Mulia", category: "Kasih Sayang" },
-	{ number: 43, arabic: "الرقيب", transliteration: "Ar-Raqib", meaning: "Yang Maha Mengawasi", category: "Kebijaksanaan" },
-	{ number: 44, arabic: "المجيب", transliteration: "Al-Mujib", meaning: "Yang Maha Mengabulkan", category: "Kasih Sayang" },
-	{ number: 45, arabic: "الواسع", transliteration: "Al-Wasi", meaning: "Yang Maha Luas", category: "Kekuasaan" },
-	{ number: 46, arabic: "الحكيم", transliteration: "Al-Hakim", meaning: "Yang Maha Bijaksana", category: "Kebijaksanaan" },
-	{ number: 47, arabic: "الودود", transliteration: "Al-Wadud", meaning: "Yang Maha Mencintai", category: "Kasih Sayang" },
-	{ number: 48, arabic: "المجيد", transliteration: "Al-Majid", meaning: "Yang Maha Mulia", category: "Kekuasaan" },
-	{ number: 49, arabic: "الباعث", transliteration: "Al-Ba'ith", meaning: "Yang Maha Membangkitkan", category: "Kekuasaan" },
-	{ number: 50, arabic: "الشهيد", transliteration: "Ash-Shahid", meaning: "Yang Maha Menyaksikan", category: "Kebijaksanaan" }
+  {
+    number: 1,
+    arabic: "الرحمن",
+    transliteration: "Ar-Rahman",
+    meaning: "Yang Maha Pengasih",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 2,
+    arabic: "الرحيم",
+    transliteration: "Ar-Rahim",
+    meaning: "Yang Maha Penyayang",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 3,
+    arabic: "الملك",
+    transliteration: "Al-Malik",
+    meaning: "Yang Maha Merajai/Memerintah",
+    category: "Kekuasaan",
+  },
+  {
+    number: 4,
+    arabic: "القدوس",
+    transliteration: "Al-Quddus",
+    meaning: "Yang Maha Suci",
+    category: "Kesucian",
+  },
+  {
+    number: 5,
+    arabic: "السلام",
+    transliteration: "As-Salam",
+    meaning: "Yang Maha Memberi Kesejahteraan",
+    category: "Perlindungan",
+  },
+  {
+    number: 6,
+    arabic: "المؤمن",
+    transliteration: "Al-Mu'min",
+    meaning: "Yang Maha Memberi Keamanan",
+    category: "Perlindungan",
+  },
+  {
+    number: 7,
+    arabic: "المهيمن",
+    transliteration: "Al-Muhaimin",
+    meaning: "Yang Maha Memelihara",
+    category: "Perlindungan",
+  },
+  {
+    number: 8,
+    arabic: "العزيز",
+    transliteration: "Al-Aziz",
+    meaning: "Yang Maha Perkasa",
+    category: "Kekuasaan",
+  },
+  {
+    number: 9,
+    arabic: "الجبار",
+    transliteration: "Al-Jabbar",
+    meaning: "Yang Maha Kuasa",
+    category: "Kekuasaan",
+  },
+  {
+    number: 10,
+    arabic: "المتكبر",
+    transliteration: "Al-Mutakabbir",
+    meaning: "Yang Maha Megah",
+    category: "Kekuasaan",
+  },
+  {
+    number: 11,
+    arabic: "الخالق",
+    transliteration: "Al-Khaliq",
+    meaning: "Yang Maha Pencipta",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 12,
+    arabic: "البارئ",
+    transliteration: "Al-Bari",
+    meaning: "Yang Maha Mengadakan",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 13,
+    arabic: "المصور",
+    transliteration: "Al-Musawwir",
+    meaning: "Yang Maha Membentuk",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 14,
+    arabic: "الغفار",
+    transliteration: "Al-Ghaffar",
+    meaning: "Yang Maha Pengampun",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 15,
+    arabic: "القهار",
+    transliteration: "Al-Qahhar",
+    meaning: "Yang Maha Memaksa",
+    category: "Kekuasaan",
+  },
+  {
+    number: 16,
+    arabic: "الوهاب",
+    transliteration: "Al-Wahhab",
+    meaning: "Yang Maha Pemberi",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 17,
+    arabic: "الرزاق",
+    transliteration: "Ar-Razzaq",
+    meaning: "Yang Maha Pemberi Rezeki",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 18,
+    arabic: "الفتاح",
+    transliteration: "Al-Fattah",
+    meaning: "Yang Maha Pembuka",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 19,
+    arabic: "العليم",
+    transliteration: "Al-Alim",
+    meaning: "Yang Maha Mengetahui",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 20,
+    arabic: "القابض",
+    transliteration: "Al-Qabid",
+    meaning: "Yang Maha Menyempitkan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 21,
+    arabic: "الباسط",
+    transliteration: "Al-Basit",
+    meaning: "Yang Maha Melapangkan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 22,
+    arabic: "الخافض",
+    transliteration: "Al-Khafid",
+    meaning: "Yang Maha Merendahkan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 23,
+    arabic: "الرافع",
+    transliteration: "Ar-Rafi",
+    meaning: "Yang Maha Meninggikan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 24,
+    arabic: "المعز",
+    transliteration: "Al-Mu'izz",
+    meaning: "Yang Maha Memuliakan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 25,
+    arabic: "المذل",
+    transliteration: "Al-Mudhill",
+    meaning: "Yang Maha Menghinakan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 26,
+    arabic: "السميع",
+    transliteration: "As-Sami",
+    meaning: "Yang Maha Mendengar",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 27,
+    arabic: "البصير",
+    transliteration: "Al-Basir",
+    meaning: "Yang Maha Melihat",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 28,
+    arabic: "الحكم",
+    transliteration: "Al-Hakam",
+    meaning: "Yang Maha Menetapkan",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 29,
+    arabic: "العدل",
+    transliteration: "Al-Adl",
+    meaning: "Yang Maha Adil",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 30,
+    arabic: "اللطيف",
+    transliteration: "Al-Latif",
+    meaning: "Yang Maha Lembut",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 31,
+    arabic: "الخبير",
+    transliteration: "Al-Khabir",
+    meaning: "Yang Maha Mengetahui",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 32,
+    arabic: "الحليم",
+    transliteration: "Al-Halim",
+    meaning: "Yang Maha Penyantun",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 33,
+    arabic: "العظيم",
+    transliteration: "Al-Azim",
+    meaning: "Yang Maha Agung",
+    category: "Kekuasaan",
+  },
+  {
+    number: 34,
+    arabic: "الغفور",
+    transliteration: "Al-Ghafur",
+    meaning: "Yang Maha Pengampun",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 35,
+    arabic: "الشكور",
+    transliteration: "Ash-Shakur",
+    meaning: "Yang Maha Mensyukuri",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 36,
+    arabic: "العلي",
+    transliteration: "Al-Ali",
+    meaning: "Yang Maha Tinggi",
+    category: "Kekuasaan",
+  },
+  {
+    number: 37,
+    arabic: "الكبير",
+    transliteration: "Al-Kabir",
+    meaning: "Yang Maha Besar",
+    category: "Kekuasaan",
+  },
+  {
+    number: 38,
+    arabic: "الحفيظ",
+    transliteration: "Al-Hafiz",
+    meaning: "Yang Maha Memelihara",
+    category: "Perlindungan",
+  },
+  {
+    number: 39,
+    arabic: "المقيت",
+    transliteration: "Al-Muqit",
+    meaning: "Yang Maha Pemberi Kecukupan",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 40,
+    arabic: "الحسيب",
+    transliteration: "Al-Hasib",
+    meaning: "Yang Maha Membuat Perhitungan",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 41,
+    arabic: "الجليل",
+    transliteration: "Al-Jalil",
+    meaning: "Yang Maha Mulia",
+    category: "Kekuasaan",
+  },
+  {
+    number: 42,
+    arabic: "الكريم",
+    transliteration: "Al-Karim",
+    meaning: "Yang Maha Mulia",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 43,
+    arabic: "الرقيب",
+    transliteration: "Ar-Raqib",
+    meaning: "Yang Maha Mengawasi",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 44,
+    arabic: "المجيب",
+    transliteration: "Al-Mujib",
+    meaning: "Yang Maha Mengabulkan",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 45,
+    arabic: "الواسع",
+    transliteration: "Al-Wasi",
+    meaning: "Yang Maha Luas",
+    category: "Kekuasaan",
+  },
+  {
+    number: 46,
+    arabic: "الحكيم",
+    transliteration: "Al-Hakim",
+    meaning: "Yang Maha Bijaksana",
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 47,
+    arabic: "الودود",
+    transliteration: "Al-Wadud",
+    meaning: "Yang Maha Mencintai",
+    category: "Kasih Sayang",
+  },
+  {
+    number: 48,
+    arabic: "المجيد",
+    transliteration: "Al-Majid",
+    meaning: "Yang Maha Mulia",
+    category: "Kekuasaan",
+  },
+  {
+    number: 49,
+    arabic: "الباعث",
+    transliteration: "Al-Ba'ith",
+    meaning: "Yang Maha Membangkitkan",
+    category: "Kekuasaan",
+  },
+  {
+    number: 50,
+    arabic: "الشهيد",
+    transliteration: "Ash-Shahid",
+    meaning: "Yang Maha Menyaksikan",
+    category: "Kebijaksanaan",
+  },
 ];
 
 // Kategori untuk filter
 const categories = [
-	{ name: "Semua", value: "all" },
-	{ name: "Kasih Sayang", value: "Kasih Sayang" },
-	{ name: "Kekuasaan", value: "Kekuasaan" },
-	{ name: "Kebijaksanaan", value: "Kebijaksanaan" },
-	{ name: "Perlindungan", value: "Perlindungan" },
-	{ name: "Kesucian", value: "Kesucian" }
+  { name: "Semua", value: "all" },
+  { name: "Kasih Sayang", value: "Kasih Sayang" },
+  { name: "Kekuasaan", value: "Kekuasaan" },
+  { name: "Kebijaksanaan", value: "Kebijaksanaan" },
+  { name: "Perlindungan", value: "Perlindungan" },
+  { name: "Kesucian", value: "Kesucian" },
 ];
 ---
 
-<MainLayout title="Asmaul Husna - Media Belajar dan Berkegiatan" currentLocale="id">
-	<!-- Header Section -->
-	<section class="gradient-primary text-white py-12">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center">
-				<h1 class="text-4xl md:text-5xl font-bold mb-4">
-					Asmaul Husna
-				</h1>
-				<p class="text-lg" style="color: var(--color-accent-100);">
-					99 Nama Allah yang Indah • Dengan Makna dan Keutamaannya
-				</p>
-			</div>
-		</div>
-	</section>
+<MainLayout
+  title="Asmaul Husna - Media Belajar dan Berkegiatan"
+  currentLocale="id"
+>
+  <!-- Header Section -->
+  <section class="gradient-primary text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">Asmaul Husna</h1>
+        <p class="text-lg" style="color: var(--color-accent-100);">
+          99 Nama Allah yang Indah • Dengan Makna dan Keutamaannya
+        </p>
+      </div>
+    </div>
+  </section>
 
-	<!-- Filter Kategori -->
-	<section class="py-8 bg-white border-b">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="flex flex-wrap justify-center gap-2">
-				{categories.map((category) => (
-					<button 
-						class="px-4 py-2 rounded-full text-sm font-medium transition-colors"
-						class:list={[
-							category.value === "all" 
-								? "bg-primary text-white" 
-								: "bg-secondary text-foreground hover:bg-accent-subtle hover:text-primary"
-						]}
-						data-category={category.value}
-					>
-						{category.name}
-					</button>
-				))}
-			</div>
-		</div>
-	</section>
+  <!-- Filter Kategori -->
+  <section class="py-8 bg-white border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-2">
+        {
+          categories.map((category) => (
+            <button
+              class="px-4 py-2 rounded-full text-sm font-medium transition-colors"
+              class:list={[
+                category.value === "all"
+                  ? "bg-primary text-white"
+                  : "bg-secondary text-foreground hover:bg-accent-subtle hover:text-primary",
+              ]}
+              data-category={category.value}
+            >
+              {category.name}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-	<!-- Daftar Asmaul Husna -->
-	<section class="py-12 bg-secondary">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-foreground mb-2">99 Asmaul Husna</h2>
-				<p class="text-secondary">Nama-nama Allah yang indah dengan makna dan keutamaannya</p>
-			</div>
+  <!-- Daftar Asmaul Husna -->
+  <section class="py-12 bg-secondary">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-foreground mb-2">99 Asmaul Husna</h2>
+        <p class="text-secondary">
+          Nama-nama Allah yang indah dengan makna dan keutamaannya
+        </p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="asmaul-husna-grid">
-				{asmaulHusna.map((name) => (
-					<div 
-						class="bg-white rounded-xl p-4 border border-accent-subtle hover:shadow-md transition-all duration-200 cursor-pointer"
-						data-category={name.category}
-					>
-						<div class="flex items-center justify-between mb-3">
-							<span class="text-2xl font-bold text-primary">{name.number}</span>
-							<span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">{name.category}</span>
-						</div>
-						<p class="text-3xl font-arabic text-primary mb-2 text-center" dir="rtl">{name.arabic}</p>
-						<h3 class="text-lg font-semibold text-foreground mb-1 text-center">{name.transliteration}</h3>
-						<p class="text-sm text-secondary text-center">{name.meaning}</p>
-						<div class="mt-3 flex justify-center">
-							<button class="text-primary hover:text-accent-dark">
-								<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-									<path d="M8 5v14l11-7z" />
-								</svg>
-							</button>
-						</div>
-					</div>
-				))}
-			</div>
-		</div>
-	</section>
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+        id="asmaul-husna-grid"
+      >
+        {
+          asmaulHusna.slice(0, 20).map((name) => (
+            <div
+              class="bg-white rounded-xl p-4 border border-accent-subtle hover:shadow-md transition-all duration-200 cursor-pointer"
+              data-category={name.category}
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl font-bold text-primary">
+                  {name.number}
+                </span>
+                <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                  {name.category}
+                </span>
+              </div>
+              <p
+                class="text-3xl font-arabic text-primary mb-2 text-center"
+                dir="rtl"
+              >
+                {name.arabic}
+              </p>
+              <h3 class="text-lg font-semibold text-foreground mb-1 text-center">
+                {name.transliteration}
+              </h3>
+              <p class="text-sm text-secondary text-center">{name.meaning}</p>
+              <div class="mt-3 flex justify-center">
+                <button class="text-primary hover:text-accent-dark">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-	<!-- Keutamaan Asmaul Husna -->
-	<section class="py-12 bg-white">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-gray-900 mb-2">Keutamaan Asmaul Husna</h2>
-				<p class="text-gray-600">Hadits dan dalil tentang keutamaan mempelajari Asmaul Husna</p>
-			</div>
+  <!-- Keutamaan Asmaul Husna -->
+  <section class="py-12 bg-background">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-foreground mb-2">
+          Keutamaan Asmaul Husna
+        </h2>
+        <p class="text-secondary">
+          Hadits dan dalil tentang keutamaan mempelajari Asmaul Husna
+        </p>
+      </div>
 
-			<div class="space-y-6">
-				<div class="gradient-subtle rounded-xl p-6 border border-accent-subtle">
-					<div class="flex items-start">
-						<div class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-							<svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-lg font-semibold text-foreground mb-2">Hadits Utama</h3>
-							<p class="text-secondary italic mb-2">
-								"Allah memiliki 99 nama, seratus kurang satu. Barangsiapa menghafalnya akan masuk surga."
-							</p>
-							<p class="text-sm" style="color: var(--color-foreground-tertiary);">HR. Bukhari dan Muslim</p>
-						</div>
-					</div>
-				</div>
+      <div class="space-y-6">
+        <div class="gradient-subtle rounded-xl p-6 border border-accent/20">
+          <div class="flex items-start">
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-foreground mb-2">
+                Hadits Utama
+              </h3>
+              <p class="text-secondary italic mb-2">
+                "Allah memiliki 99 nama, seratus kurang satu. Barangsiapa
+                menghafalnya akan masuk surga."
+              </p>
+              <p class="text-sm text-foreground/60">HR. Bukhari dan Muslim</p>
+            </div>
+          </div>
+        </div>
 
-				<div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 border border-green-100">
-					<div class="flex items-start">
-						<div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-							<svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-lg font-semibold text-foreground mb-2">Keutamaan Membaca</h3>
-							<p class="text-secondary italic mb-2">
-								"Barangsiapa yang membaca 'Ya Rahman, Ya Rahim' sebanyak 100 kali setelah sholat subuh, maka Allah akan mengampuni dosa-dosanya meskipun sebanyak buih di lautan."
-							</p>
-							<p class="text-sm" style="color: var(--color-foreground-tertiary);">HR. Tirmidzi</p>
-						</div>
-					</div>
-				</div>
+        <div class="gradient-subtle rounded-xl p-6 border border-accent/20">
+          <div class="flex items-start">
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-foreground mb-2">
+                Keutamaan Membaca
+              </h3>
+              <p class="text-secondary italic mb-2">
+                "Barangsiapa yang membaca 'Ya Rahman, Ya Rahim' sebanyak 100
+                kali setelah sholat subuh, maka Allah akan mengampuni
+                dosa-dosanya meskipun sebanyak buih di lautan."
+              </p>
+              <p class="text-sm text-foreground/60">HR. Tirmidzi</p>
+            </div>
+          </div>
+        </div>
 
-				<div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-100">
-					<div class="flex items-start">
-						<div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
-							<svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-							</svg>
-						</div>
-						<div>
-							<h3 class="text-lg font-semibold text-foreground mb-2">Manfaat Spiritual</h3>
-							<p class="text-secondary mb-2">
-								Mempelajari Asmaul Husna membantu kita:
-							</p>
-							<ul class="text-secondary text-sm space-y-1">
-								<li>• Mendekatkan diri kepada Allah</li>
-								<li>• Memahami sifat-sifat Allah</li>
-								<li>• Memperkuat keimanan dan ketakwaan</li>
-								<li>• Mendapatkan pahala yang besar</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+        <div class="gradient-subtle rounded-xl p-6 border border-accent/20">
+          <div class="flex items-start">
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mr-4 flex-shrink-0"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-foreground mb-2">
+                Manfaat Spiritual
+              </h3>
+              <p class="text-secondary mb-2">
+                Mempelajari Asmaul Husna membantu kita:
+              </p>
+              <ul class="text-secondary text-sm space-y-1">
+                <li>• Mendekatkan diri kepada Allah</li>
+                <li>• Memahami sifat-sifat Allah</li>
+                <li>• Memperkuat keimanan dan ketakwaan</li>
+                <li>• Mendapatkan pahala yang besar</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<!-- Tips Menghafal -->
-	<section class="py-12 bg-secondary">
-		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-			<div class="text-center mb-8">
-				<h2 class="text-3xl font-bold text-foreground mb-2">Tips Menghafal Asmaul Husna</h2>
-				<p class="text-secondary">Cara efektif untuk menghafal dan memahami Asmaul Husna</p>
-			</div>
+  <!-- Tips Menghafal -->
+  <section class="py-12 bg-secondary">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-foreground mb-2">
+          Tips Menghafal Asmaul Husna
+        </h2>
+        <p class="text-secondary">
+          Cara efektif untuk menghafal dan memahami Asmaul Husna
+        </p>
+      </div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-foreground mb-4">Metode Menghafal</h3>
-					<ul class="space-y-2 text-secondary">
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Hafalkan 5-10 nama setiap hari</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Ulangi nama yang sudah dihafal setiap hari</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Pahami makna setiap nama</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Gunakan dalam doa sehari-hari</span>
-						</li>
-					</ul>
-				</div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-foreground mb-4">
+            Metode Menghafal
+          </h3>
+          <ul class="space-y-2 text-secondary">
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Hafalkan 5-10 nama setiap hari</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Ulangi nama yang sudah dihafal setiap hari</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Pahami makna setiap nama</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Gunakan dalam doa sehari-hari</span>
+            </li>
+          </ul>
+        </div>
 
-				<div class="bg-white rounded-xl p-6 shadow-sm">
-					<h3 class="text-xl font-semibold text-foreground mb-4">Praktik Harian</h3>
-					<ul class="space-y-2 text-secondary">
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Bacalah Asmaul Husna setelah sholat</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Gunakan nama Allah dalam berdoa</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Refleksikan makna nama-nama tersebut</span>
-						</li>
-						<li class="flex items-start">
-							<span class="text-primary mr-2">•</span>
-							<span>Ajarkan kepada keluarga dan teman</span>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</div>
-	</section>
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-foreground mb-4">
+            Praktik Harian
+          </h3>
+          <ul class="space-y-2 text-secondary">
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Bacalah Asmaul Husna setelah sholat</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Gunakan nama Allah dalam berdoa</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Refleksikan makna nama-nama tersebut</span>
+            </li>
+            <li class="flex items-start">
+              <span class="text-primary mr-2">•</span>
+              <span>Ajarkan kepada keluarga dan teman</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
-	<script>
-		document.addEventListener('DOMContentLoaded', () => {
-			const filterButtons = document.querySelectorAll('[data-category]');
-			const nameCards = document.querySelectorAll('#asmaul-husna-grid > div');
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll("[data-category]");
+      const nameCards = document.querySelectorAll("#asmaul-husna-grid > div");
 
-			filterButtons.forEach(button => {
-				button.addEventListener('click', () => {
-					const selectedCategory = button.getAttribute('data-category');
-					
-					// Update button styles
-					filterButtons.forEach(btn => {
-						btn.classList.remove('bg-primary', 'text-white');
-						btn.classList.add('bg-secondary', 'text-foreground', 'hover:bg-accent-subtle', 'hover:text-primary');
-					});
-					button.classList.remove('bg-secondary', 'text-foreground', 'hover:bg-accent-subtle', 'hover:text-primary');
-					button.classList.add('bg-primary', 'text-white');
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selectedCategory = button.getAttribute("data-category");
 
-					// Filter cards
-					nameCards.forEach(card => {
-						const cardCategory = card.getAttribute('data-category');
-						if (selectedCategory === 'all' || cardCategory === selectedCategory) {
-							(card as HTMLElement).style.display = 'block';
-						} else {
-							(card as HTMLElement).style.display = 'none';
-						}
-					});
-				});
-			});
-		});
-	</script>
+          // Update button styles
+          filterButtons.forEach((btn) => {
+            btn.classList.remove("bg-primary", "text-white");
+            btn.classList.add(
+              "bg-secondary",
+              "text-foreground",
+              "hover:bg-accent-subtle",
+              "hover:text-primary"
+            );
+          });
+          button.classList.remove(
+            "bg-secondary",
+            "text-foreground",
+            "hover:bg-accent-subtle",
+            "hover:text-primary"
+          );
+          button.classList.add("bg-primary", "text-white");
 
-	<style>
-		@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap');
-		.font-arabic {
-			font-family: 'Noto Naskh Arabic', serif;
-		}
-	</style>
+          // Filter cards
+          nameCards.forEach((card) => {
+            const cardCategory = card.getAttribute("data-category");
+            if (
+              selectedCategory === "all" ||
+              cardCategory === selectedCategory
+            ) {
+              (card as HTMLElement).style.display = "block";
+            } else {
+              (card as HTMLElement).style.display = "none";
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
+    .font-arabic {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+  </style>
 </MainLayout>

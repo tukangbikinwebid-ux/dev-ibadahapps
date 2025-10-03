@@ -4,38 +4,30 @@ import MainLayout from "../layouts/MainLayout.astro";
 // Mock data untuk tim
 const teamMembers = [
   {
-    name: "Dr. Ahmad Al-Hafiz",
+    name: "Ust. Syafiq Riza Basalamah",
     role: "Founder & CEO",
     description:
       "Ahli dalam bidang Fiqh dan Hadits dengan pengalaman 15 tahun dalam pendidikan Islam",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=face",
     specialization: "Fiqh & Hadits",
   },
   {
-    name: "Ustadzah Fatimah Zahra",
+    name: "Ust. Abdul Hakim bin Amir Abdat",
     role: "Head of Content",
     description:
       "Spesialis konten Islami dan penulis buku-buku keislaman yang bestseller",
-    image:
-      "https://plus.unsplash.com/premium_photo-1679064458881-76904cf6d1aa?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     specialization: "Konten Islami",
   },
   {
-    name: "Ustadz Abdullah Al-Qurashi",
+    name: "Ust. Yazid bin Abdul Qadir Jawas",
     role: "Head of Technology",
     description:
       "Pengembang aplikasi dengan fokus pada teknologi untuk umat Islam",
-    image:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&crop=face",
     specialization: "Teknologi Islam",
   },
   {
-    name: "Ustadzah Aisyah Al-Muhadditsah",
+    name: "Ust. Anas Burhanuddin",
     role: "Head of Education",
     description: "Pakar pendidikan Islam dan pengembangan kurikulum keislaman",
-    image:
-      "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&crop=face",
     specialization: "Pendidikan Islam",
   },
 ];
@@ -265,12 +257,20 @@ const values = [
         {
           teamMembers.map((member) => (
             <div class="bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 text-center">
-              <div class="w-24 h-24 bg-gradient-to-br from-accent-subtle to-accent-subtle rounded-full mx-auto mb-4 flex items-center justify-center">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  class="w-20 h-20 rounded-full object-cover"
-                />
+              <div class="w-24 h-24 bg-primary/10 rounded-full mx-auto mb-4 flex items-center justify-center">
+                <svg
+                  class="w-12 h-12 text-primary"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
               </div>
               <h3 class="text-lg font-semibold text-foreground mb-1">
                 {member.name}
@@ -291,34 +291,32 @@ const values = [
   <section class="py-20 bg-background">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <h2 class="text-4xl font-bold text-foreground mb-4">Cerita Kami</h2>
+        <h2 class="text-4xl font-bold text-foreground mb-4">
+          Cerita IbadahApp
+        </h2>
         <p class="text-xl text-secondary">
-          Perjalanan yang membawa kami hingga hari ini
+          Menuntun dengan Ilmu, Menguatkan dengan Hidayah
         </p>
       </div>
       <div class="prose prose-lg max-w-none text-secondary leading-relaxed">
         <p class="text-lg mb-6">
-          Media Belajar dan Berkegiatan lahir dari keprihatinan kami terhadap
-          kebutuhan umat Islam akan platform digital yang dapat memudahkan
-          mereka dalam belajar dan beribadah. Di era digital ini, teknologi
-          seharusnya menjadi alat yang memperkuat keimanan, bukan sebaliknya.
+          IbadahApp lahir dari keresahan akan kebutuhan umat terhadap bimbingan
+          Islam yang murni, mudah diakses, dan terpercaya. Di tengah derasnya
+          arus informasi digital, kami ingin menghadirkan cahaya—sebuah aplikasi
+          yang memandu Muslim, mualaf, hingga pencari kebenaran untuk mengenal
+          Islam sebagaimana diajarkan oleh Rasulullah Shallallahu ‘alaihi wa
+          sallam dan para sahabat beliau.
         </p>
         <p class="mb-6">
-          Kami memulai perjalanan ini dengan visi sederhana: menciptakan
-          aplikasi yang memudahkan umat Islam untuk melaksanakan ibadah
-          sehari-hari, dari sholat hingga membaca Al-Qur'an, dari mempelajari
-          hadits hingga menghafal Asmaul Husna.
-        </p>
-        <p class="mb-6">
-          Setiap fitur yang kami kembangkan didasarkan pada kebutuhan riil umat
-          Islam dan dirancang dengan standar keilmuan yang tinggi. Kami bekerja
-          sama dengan para ulama dan ahli di bidangnya untuk memastikan
-          keakuratan dan keaslian konten yang kami sajikan.
+          Kami percaya, Islam adalah rahmat bagi seluruh alam. Karena itu,
+          IbadahApp dirancang tidak hanya untuk mereka yang lahir sebagai
+          Muslim, tetapi juga bagi siapa pun yang ingin belajar dan memahami
+          Islam dari sumber yang sahih dan lurus.
         </p>
         <p>
-          Hari ini, kami bangga telah melayani puluhan ribu pengguna yang
-          mempercayai platform kami untuk mendukung perjalanan spiritual mereka.
-          Ini adalah amanah yang kami jaga dengan sebaik-baiknya.
+          Dengan fitur-fitur edukatif, interaktif, dan berlandaskan manhaj salaf
+          (jalan para sahabat), IbadahApp menjadi teman belajar yang amanah dan
+          ilmiah dalam perjalanan spiritual Anda.
         </p>
       </div>
     </div>
