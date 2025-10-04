@@ -6,7 +6,7 @@ const kajianData = [
   {
     id: 1,
     title: "Fiqh Sholat Lengkap",
-    speaker: "Ustadz Abdul Somad",
+    speaker: "Ust. Syafiq Riza Basalamah",
     duration: "1h 30m",
     category: "Fiqh",
     description:
@@ -17,7 +17,7 @@ const kajianData = [
   {
     id: 2,
     title: "Sirah Nabawiyah",
-    speaker: "Ustadz Adi Hidayat",
+    speaker: "Ust. Abdul Hakim bin Amir Abdat",
     duration: "2h 15m",
     category: "Sejarah",
     description:
@@ -28,7 +28,7 @@ const kajianData = [
   {
     id: 3,
     title: "Tafsir Al-Qur'an Juz 1",
-    speaker: "Ustadz Hanan Attaki",
+    speaker: "Ust. Yazid bin Abdul Qadir Jawas",
     duration: "1h 45m",
     category: "Tafsir",
     description: "Penjelasan mendalam tentang makna dan hikmah dalam Al-Qur'an",
@@ -38,12 +38,55 @@ const kajianData = [
   {
     id: 4,
     title: "Akhlak Muslim",
-    speaker: "Ustadz Khalid Basalamah",
+    speaker: "Ust. Anas Burhanuddin",
     duration: "1h 20m",
     category: "Akhlak",
     description: "Panduan membentuk akhlak yang mulia sesuai ajaran Islam",
     rating: 4.9,
     views: "156K",
+  },
+  {
+    id: 5,
+    title: "Fiqh Puasa & Zakat",
+    speaker: "Ust. Syafiq Riza Basalamah",
+    duration: "1h 55m",
+    category: "Fiqh",
+    description:
+      "Pembahasan mendalam tentang hukum puasa dan zakat dalam Islam",
+    rating: 4.8,
+    views: "112K",
+  },
+  {
+    id: 6,
+    title: "Hadits Arbain Nawawi",
+    speaker: "Ust. Abdul Hakim bin Amir Abdat",
+    duration: "2h 30m",
+    category: "Hadits",
+    description:
+      "Penjelasan 40 hadits pilihan Imam Nawawi dengan sanad yang shahih",
+    rating: 4.9,
+    views: "134K",
+  },
+  {
+    id: 7,
+    title: "Tafsir Al-Qur'an Juz 2",
+    speaker: "Ust. Yazid bin Abdul Qadir Jawas",
+    duration: "1h 50m",
+    category: "Tafsir",
+    description: "Kajian tafsir Al-Qur'an juz kedua dengan pendekatan salaf",
+    rating: 4.6,
+    views: "78K",
+  },
+  {
+    id: 8,
+    title: "Aqidah Ahlus Sunnah",
+    speaker: "Ust. Anas Burhanuddin",
+    duration: "2h 10m",
+    category: "Aqidah",
+    description:
+      "Pembahasan aqidah yang benar sesuai manhaj Ahlus Sunnah wal Jama'ah",
+    rating: 4.9,
+    views: "167K",
   },
 ];
 
@@ -146,6 +189,21 @@ const categories = [
   { name: "Resto Halal", value: "resto" },
   { name: "Masjid", value: "masjid" },
 ];
+
+// Data speaker untuk filter kajian
+const speakers = [
+  { name: "Semua Ustadz", value: "all" },
+  { name: "Ust. Syafiq Riza Basalamah", value: "Ust. Syafiq Riza Basalamah" },
+  {
+    name: "Ust. Abdul Hakim bin Amir Abdat",
+    value: "Ust. Abdul Hakim bin Amir Abdat",
+  },
+  {
+    name: "Ust. Yazid bin Abdul Qadir Jawas",
+    value: "Ust. Yazid bin Abdul Qadir Jawas",
+  },
+  { name: "Ust. Anas Burhanuddin", value: "Ust. Anas Burhanuddin" },
+];
 ---
 
 <MainLayout
@@ -196,12 +254,44 @@ const categories = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-8">
         <h2 class="text-3xl font-bold text-gray-900 mb-2">Kajian Audio</h2>
-        <p class="text-gray-600">
+        <p class="text-gray-600 mb-6">
           Dengarkan kajian dari ustadz-ustadz terpercaya
         </p>
+
+        <!-- Speaker Filter Dropdown -->
+        <div class="flex justify-center">
+          <div class="relative">
+            <select
+              id="speaker-filter"
+              class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm"
+            >
+              {
+                speakers.map((speaker) => (
+                  <option value={speaker.value}>{speaker.name}</option>
+                ))
+              }
+            </select>
+            <div
+              class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+            >
+              <svg
+                class="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="kajian-grid">
         {
           kajianData.map((kajian) => (
             <div class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200">
@@ -512,7 +602,169 @@ const categories = [
     document.addEventListener("DOMContentLoaded", () => {
       const tabButtons = document.querySelectorAll("[data-tab]");
       const tabContents = document.querySelectorAll('[id^="tab-"]');
+      const speakerFilter = document.getElementById("speaker-filter");
+      const kajianGrid = document.getElementById("kajian-grid");
 
+      // Kajian data (same as server-side data)
+      const kajianData = [
+        {
+          id: 1,
+          title: "Fiqh Sholat Lengkap",
+          speaker: "Ust. Syafiq Riza Basalamah",
+          duration: "1h 30m",
+          category: "Fiqh",
+          description:
+            "Pembahasan lengkap tentang tata cara sholat yang benar sesuai sunnah Rasulullah SAW",
+          rating: 4.9,
+          views: "125K",
+        },
+        {
+          id: 2,
+          title: "Sirah Nabawiyah",
+          speaker: "Ust. Abdul Hakim bin Amir Abdat",
+          duration: "2h 15m",
+          category: "Sejarah",
+          description:
+            "Kisah perjalanan hidup Rasulullah SAW dari kelahiran hingga wafat",
+          rating: 4.8,
+          views: "98K",
+        },
+        {
+          id: 3,
+          title: "Tafsir Al-Qur'an Juz 1",
+          speaker: "Ust. Yazid bin Abdul Qadir Jawas",
+          duration: "1h 45m",
+          category: "Tafsir",
+          description:
+            "Penjelasan mendalam tentang makna dan hikmah dalam Al-Qur'an",
+          rating: 4.7,
+          views: "87K",
+        },
+        {
+          id: 4,
+          title: "Akhlak Muslim",
+          speaker: "Ust. Anas Burhanuddin",
+          duration: "1h 20m",
+          category: "Akhlak",
+          description:
+            "Panduan membentuk akhlak yang mulia sesuai ajaran Islam",
+          rating: 4.9,
+          views: "156K",
+        },
+        {
+          id: 5,
+          title: "Fiqh Puasa & Zakat",
+          speaker: "Ust. Syafiq Riza Basalamah",
+          duration: "1h 55m",
+          category: "Fiqh",
+          description:
+            "Pembahasan mendalam tentang hukum puasa dan zakat dalam Islam",
+          rating: 4.8,
+          views: "112K",
+        },
+        {
+          id: 6,
+          title: "Hadits Arbain Nawawi",
+          speaker: "Ust. Abdul Hakim bin Amir Abdat",
+          duration: "2h 30m",
+          category: "Hadits",
+          description:
+            "Penjelasan 40 hadits pilihan Imam Nawawi dengan sanad yang shahih",
+          rating: 4.9,
+          views: "134K",
+        },
+        {
+          id: 7,
+          title: "Tafsir Al-Qur'an Juz 2",
+          speaker: "Ust. Yazid bin Abdul Qadir Jawas",
+          duration: "1h 50m",
+          category: "Tafsir",
+          description:
+            "Kajian tafsir Al-Qur'an juz kedua dengan pendekatan salaf",
+          rating: 4.6,
+          views: "78K",
+        },
+        {
+          id: 8,
+          title: "Aqidah Ahlus Sunnah",
+          speaker: "Ust. Anas Burhanuddin",
+          duration: "2h 10m",
+          category: "Aqidah",
+          description:
+            "Pembahasan aqidah yang benar sesuai manhaj Ahlus Sunnah wal Jama'ah",
+          rating: 4.9,
+          views: "167K",
+        },
+      ];
+
+      // Function to render kajian cards
+      function renderKajianCards(data: any[]) {
+        if (!kajianGrid) return;
+
+        kajianGrid.innerHTML = data
+          .map(
+            (kajian: any) => `
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  ${kajian.title}
+                </h3>
+                <p class="text-sm text-gray-600 mb-2">
+                  Oleh: ${kajian.speaker}
+                </p>
+                <p class="text-sm text-gray-500 mb-3">${kajian.description}</p>
+              </div>
+              <button class="text-primary hover:opacity-80 ml-4">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-4">
+                <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                  ${kajian.category}
+                </span>
+                <span class="text-sm text-gray-500">${kajian.duration}</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <div class="flex items-center">
+                  <svg
+                    class="w-4 h-4 text-yellow-400"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                  <span class="text-sm text-gray-600 ml-1">
+                    ${kajian.rating}
+                  </span>
+                </div>
+                <span class="text-sm text-gray-500">
+                  ${kajian.views} views
+                </span>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      // Function to filter kajian by speaker
+      function filterKajianBySpeaker(speaker: string) {
+        if (speaker === "all") {
+          renderKajianCards(kajianData);
+        } else {
+          const filteredData = kajianData.filter(
+            (kajian) => kajian.speaker === speaker
+          );
+          renderKajianCards(filteredData);
+        }
+      }
+
+      // Tab switching functionality
       tabButtons.forEach((button) => {
         button.addEventListener("click", () => {
           const tabId = button.getAttribute("data-tab");
@@ -535,6 +787,19 @@ const categories = [
           });
         });
       });
+
+      // Speaker filter functionality
+      if (speakerFilter) {
+        speakerFilter.addEventListener("change", (e) => {
+          const target = e.target as HTMLSelectElement;
+          if (target) {
+            filterKajianBySpeaker(target.value);
+          }
+        });
+      }
+
+      // Initialize with all kajian
+      renderKajianCards(kajianData);
     });
   </script>
 </MainLayout>
