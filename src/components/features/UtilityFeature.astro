@@ -1,12 +1,4 @@
 ---
-// UtilityFeature component dengan tabs untuk kajian, resto halal, dan masjid
-export interface Props {
-  activeTab?: "kajian" | "halal" | "masjid";
-}
-
-const { activeTab = "kajian" } = Astro.props;
-
-// Mock data untuk setiap tab
 const kajianData = [
   {
     title: "Tafsir Al-Qur'an Juz 1",
@@ -103,6 +95,7 @@ const masjidData = [
 
 <div
   class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100"
+  id="utility-feature"
 >
   <!-- Header -->
   <div class="gradient-primary px-6 py-4">
@@ -134,7 +127,7 @@ const masjidData = [
             stroke-linecap="round"
             stroke-linejoin="round"
             stroke-width="2"
-            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            d="M15 11a3 3 0 11-6 0 3 3 0z"></path>
         </svg>
       </div>
     </div>
@@ -144,384 +137,138 @@ const masjidData = [
   <div class="border-b border-gray-200">
     <nav class="flex">
       <button
-        class={`flex-1 px-6 py-4 text-sm font-medium transition-colors ${
-          activeTab === "kajian"
-            ? "text-primary border-b-2 border-primary bg-accent-subtle"
-            : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
-        }`}
+        data-tab="kajian"
+        class="tab-btn flex-1 px-6 py-4 text-sm font-medium transition-colors text-primary border-b-2 border-primary bg-accent-subtle"
       >
-        <div class="flex items-center justify-center space-x-2">
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-            ></path>
-          </svg>
-          <span>Kajian</span>
-        </div>
+        Kajian
       </button>
-
       <button
-        class={`flex-1 px-6 py-4 text-sm font-medium transition-colors ${
-          activeTab === "halal"
-            ? "text-primary border-b-2 border-primary bg-accent-subtle"
-            : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
-        }`}
+        data-tab="halal"
+        class="tab-btn flex-1 px-6 py-4 text-sm font-medium transition-colors text-gray-500 hover:text-gray-700 hover:bg-gray-50"
       >
-        <div class="flex items-center justify-center space-x-2">
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"
-            ></path>
-          </svg>
-          <span>Resto Halal</span>
-        </div>
+        Resto Halal
       </button>
-
       <button
-        class={`flex-1 px-6 py-4 text-sm font-medium transition-colors ${
-          activeTab === "masjid"
-            ? "text-primary border-b-2 border-primary bg-accent-subtle"
-            : "text-gray-500 hover:text-gray-700 hover:bg-gray-50"
-        }`}
+        data-tab="masjid"
+        class="tab-btn flex-1 px-6 py-4 text-sm font-medium transition-colors text-gray-500 hover:text-gray-700 hover:bg-gray-50"
       >
-        <div class="flex items-center justify-center space-x-2">
-          <svg
-            class="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-            ></path>
-          </svg>
-          <span>Masjid</span>
-        </div>
+        Masjid
       </button>
     </nav>
   </div>
 
   <!-- Tab Content -->
   <div class="p-6">
-    {
-      activeTab === "kajian" && (
-        <div class="space-y-4">
-          <div class="flex items-center justify-between mb-4">
-            <h4 class="text-lg font-semibold text-gray-800">Kajian Terbaru</h4>
-            <span class="text-sm text-gray-500">4 kajian tersedia</span>
+    <div class="tab-content" id="kajian-tab">
+      <h4 class="text-lg font-semibold text-gray-800 mb-4">Kajian Terbaru</h4>
+      {
+        kajianData.map((kajian) => (
+          <div class="gradient-subtle rounded-lg p-4 border border-accent mb-3">
+            <h5 class="font-semibold text-gray-800 mb-1">{kajian.title}</h5>
+            <p class="text-sm text-gray-600">{kajian.speaker}</p>
+            <p class="text-xs text-gray-500">
+              {kajian.duration} • {kajian.category} • {kajian.listeners}{" "}
+              pendengar
+            </p>
           </div>
+        ))
+      }
+    </div>
 
-          {kajianData.map((kajian, index) => (
-            <div class="gradient-subtle rounded-lg p-4 border border-accent hover:shadow-md transition-shadow">
-              <div class="flex items-start space-x-4">
-                <div class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg
-                    class="w-6 h-6 text-primary"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-                    />
-                  </svg>
-                </div>
-
-                <div class="flex-1">
-                  <h5 class="font-semibold text-gray-800 mb-1">
-                    {kajian.title}
-                  </h5>
-                  <p class="text-sm text-gray-600 mb-2">{kajian.speaker}</p>
-
-                  <div class="flex items-center space-x-4 text-xs text-gray-500">
-                    <span class="flex items-center">
-                      <svg
-                        class="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                        />
-                      </svg>
-                      {kajian.duration}
-                    </span>
-                    <span class="bg-accent-subtle text-primary px-2 py-1 rounded-full">
-                      {kajian.category}
-                    </span>
-                    <span class="flex items-center">
-                      <svg
-                        class="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                        />
-                      </svg>
-                      {kajian.listeners}
-                    </span>
-                  </div>
-                </div>
-
-                <button class="p-2 text-primary hover:bg-accent-subtle rounded-lg transition-colors">
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )
-    }
-
-    {
-      activeTab === "halal" && (
-        <div class="space-y-4">
-          <div class="flex items-center justify-between mb-4">
-            <h4 class="text-lg font-semibold text-gray-800">
-              Restoran Halal Terdekat
-            </h4>
-            <span class="text-sm text-gray-500">4 restoran tersedia</span>
+    <div class="tab-content hidden" id="halal-tab">
+      <h4 class="text-lg font-semibold text-gray-800 mb-4">
+        Restoran Halal Terdekat
+      </h4>
+      {
+        halalData.map((resto) => (
+          <div class="gradient-subtle rounded-lg p-4 border border-accent mb-3">
+            <h5 class="font-semibold text-gray-800 mb-1">{resto.name}</h5>
+            <p class="text-sm text-gray-600">{resto.address}</p>
+            <p class="text-xs text-gray-500">
+              ⭐ {resto.rating} • {resto.category} • {resto.distance}
+            </p>
           </div>
+        ))
+      }
+    </div>
 
-          {halalData.map((resto, index) => (
-            <div class="gradient-subtle rounded-lg p-4 border border-accent hover:shadow-md transition-shadow">
-              <div class="flex items-start space-x-4">
-                <div class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg
-                    class="w-6 h-6 text-primary"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"
-                    />
-                  </svg>
-                </div>
-
-                <div class="flex-1">
-                  <h5 class="font-semibold text-gray-800 mb-1">{resto.name}</h5>
-                  <p class="text-sm text-gray-600 mb-2">{resto.address}</p>
-
-                  <div class="flex items-center space-x-4 text-xs text-gray-500">
-                    <span class="flex items-center">
-                      <svg
-                        class="w-3 h-3 mr-1 text-yellow-500"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                      {resto.rating}
-                    </span>
-                    <span class="bg-accent-subtle text-primary px-2 py-1 rounded-full">
-                      {resto.category}
-                    </span>
-                    <span class="flex items-center">
-                      <svg
-                        class="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                        />
-                      </svg>
-                      {resto.distance}
-                    </span>
-                  </div>
-                </div>
-
-                <button class="p-2 text-primary hover:bg-accent-subtle rounded-lg transition-colors">
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                  </svg>
-                </button>
-              </div>
+    <div class="tab-content hidden" id="masjid-tab">
+      <h4 class="text-lg font-semibold text-gray-800 mb-4">Masjid Terdekat</h4>
+      {
+        masjidData.map((masjid) => (
+          <div class="gradient-subtle rounded-lg p-4 border border-accent mb-3">
+            <h5 class="font-semibold text-gray-800 mb-1">{masjid.name}</h5>
+            <p class="text-sm text-gray-600">{masjid.address}</p>
+            <p class="text-xs text-gray-500 mb-1">
+              {masjid.distance} • Kapasitas {masjid.capacity}
+            </p>
+            <div class="flex flex-wrap gap-1">
+              {masjid.facilities.map((f) => (
+                <span class="bg-accent-subtle text-primary px-2 py-1 rounded-full text-xs">
+                  {f}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
-      )
-    }
-
-    {
-      activeTab === "masjid" && (
-        <div class="space-y-4">
-          <div class="flex items-center justify-between mb-4">
-            <h4 class="text-lg font-semibold text-gray-800">Masjid Terdekat</h4>
-            <span class="text-sm text-gray-500">4 masjid tersedia</span>
           </div>
-
-          {masjidData.map((masjid, index) => (
-            <div class="gradient-subtle rounded-lg p-4 border border-accent hover:shadow-md transition-shadow">
-              <div class="flex items-start space-x-4">
-                <div class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center flex-shrink-0">
-                  <svg
-                    class="w-6 h-6 text-primary"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                    />
-                  </svg>
-                </div>
-
-                <div class="flex-1">
-                  <h5 class="font-semibold text-gray-800 mb-1">
-                    {masjid.name}
-                  </h5>
-                  <p class="text-sm text-gray-600 mb-2">{masjid.address}</p>
-
-                  <div class="flex items-center space-x-4 text-xs text-gray-500 mb-2">
-                    <span class="flex items-center">
-                      <svg
-                        class="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                        />
-                      </svg>
-                      {masjid.distance}
-                    </span>
-                    <span class="flex items-center">
-                      <svg
-                        class="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-                        />
-                      </svg>
-                      {masjid.capacity} jamaah
-                    </span>
-                  </div>
-
-                  <div class="flex flex-wrap gap-1">
-                    {masjid.facilities.map((facility) => (
-                      <span class="bg-accent-subtle text-primary px-2 py-1 rounded-full text-xs">
-                        {facility}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <button class="p-2 text-primary hover:bg-accent-subtle rounded-lg transition-colors">
-                  <svg
-                    class="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      )
-    }
-  </div>
-
-  <!-- Footer Info -->
-  <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
-    <div class="flex items-center justify-between text-sm text-gray-600">
-      <div class="flex items-center space-x-2">
-        <svg
-          class="w-4 h-4"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-          ></path>
-        </svg>
-        <span>Data diperbarui setiap hari</span>
-      </div>
-      <button class="text-primary hover:opacity-80 font-medium">
-        Lihat Semua →
-      </button>
+        ))
+      }
     </div>
   </div>
+
+  <!-- Footer -->
+  <div
+    class="bg-gray-50 px-6 py-4 border-t border-gray-200 text-sm text-gray-600 flex justify-between"
+  >
+    <span>Data diperbarui setiap hari</span>
+    <button class="text-primary font-medium hover:opacity-80">
+      Lihat Semua →
+    </button>
+  </div>
 </div>
+
+<script>
+  const container = document.getElementById("utility-feature");
+  if (container) {
+    const tabButtons = container.querySelectorAll(".tab-btn");
+    const tabContents = container.querySelectorAll(".tab-content");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tab = (btn as HTMLElement).dataset.tab;
+
+        // reset semua button
+        tabButtons.forEach((b) =>
+          b.classList.remove(
+            "text-primary",
+            "border-primary",
+            "border-b-2",
+            "bg-accent-subtle"
+          )
+        );
+        tabButtons.forEach((b) =>
+          b.classList.add(
+            "text-gray-500",
+            "hover:text-gray-700",
+            "hover:bg-gray-50"
+          )
+        );
+
+        // aktifkan tombol yang diklik
+        btn.classList.remove("text-gray-500");
+        btn.classList.add(
+          "text-primary",
+          "border-b-2",
+          "border-primary",
+          "bg-accent-subtle"
+        );
+
+        // tampilkan konten yang sesuai
+        tabContents.forEach((c) => c.classList.add("hidden"));
+        const activeTab = document.getElementById(`${tab}-tab`);
+        if (activeTab) {
+          activeTab.classList.remove("hidden");
+        }
+      });
+    });
+  }
+</script>

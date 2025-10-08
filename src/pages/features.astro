@@ -23,7 +23,7 @@ import UtilityFeature from "../components/features/UtilityFeature.astro";
       <section id="prayer-time">
         <div class="text-center mb-8">
           <h2 class="text-3xl font-bold text-foreground mb-4">
-            Jadwal Sholat & Qibla
+            Prayer Time & Qibla
           </h2>
           <p class="text-lg text-secondary">
             Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah
@@ -154,6 +154,477 @@ import UtilityFeature from "../components/features/UtilityFeature.astro";
                 <div class="text-sm text-secondary">Konsistensi</div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tanya Ustadz Fetaure -->
+      <section id="tanya-ustadz">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">Tanya Ustadz</h2>
+          <p class="text-lg text-secondary">
+            Ajukan pertanyaan seputar Islam dan keagamaan, dapatkan jawaban dari
+            ustadz yang ahli di bidangnya.
+          </p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20 max-w-2xl mx-auto"
+        >
+          <form class="space-y-6">
+            <div>
+              <label
+                for="question"
+                class="block text-left font-semibold text-foreground mb-2"
+              >
+                Pertanyaan Anda
+              </label>
+              <textarea
+                id="question"
+                name="question"
+                rows="4"
+                class="w-full p-3 rounded-lg border border-accent/20 bg-white text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
+                placeholder="Tulis pertanyaan tentang topik Islam atau keagamaan..."
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3 px-6 rounded-lg bg-accent text-white font-bold hover:bg-accent/90 transition"
+            >
+              Kirim Pertanyaan
+            </button>
+          </form>
+          <div class="mt-8">
+            <h3 class="text-xl font-bold text-foreground mb-4">
+              Contoh Jawaban Ustadz
+            </h3>
+            <div
+              class="bg-white p-4 rounded-lg border border-accent/20 text-left"
+            >
+              <div class="font-semibold text-accent mb-2">
+                Q: Bagaimana cara menjaga konsistensi sholat lima waktu?
+              </div>
+              <div class="text-secondary mb-2">
+                A: Menjaga konsistensi sholat lima waktu dapat dimulai dengan
+                membiasakan diri untuk sholat tepat waktu, memperkuat niat, dan
+                mencari lingkungan yang mendukung ibadah. Anda juga bisa
+                menggunakan fitur Prayer Tracker untuk memantau ibadah harian
+                Anda.
+              </div>
+              <div class="text-xs text-right text-secondary">
+                — Ustadz Ahmad
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tajwid Feature -->
+      <section id="tajwid">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">Tajwid</h2>
+          <p class="text-lg text-secondary">
+            Pelajari ilmu tajwid untuk membaca Al-Qur'an dengan benar
+          </p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20 max-w-3xl mx-auto"
+        >
+          <div class="text-center">
+            <div
+              class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <svg
+                class="w-10 h-10 text-accent"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-foreground mb-4">
+              Pelajari Ilmu Tajwid
+            </h3>
+            <p class="text-secondary mb-6">
+              Fitur Tajwid membantu Anda mempelajari aturan bacaan Al-Qur'an
+              dengan cara yang interaktif dan mudah dipahami. Dengan panduan
+              audio dan visual, Anda dapat meningkatkan kemampuan membaca
+              Al-Qur'an sesuai dengan kaidah tajwid yang benar.
+            </p>
+          </div>
+          <!-- Contoh-contoh Tajwid -->
+          <div class="mt-10">
+            <h4 class="text-xl font-bold text-foreground mb-6">
+              Contoh Tajwid
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div
+                class="bg-white p-4 rounded-lg border border-accent/20 text-center"
+              >
+                <div class="text-3xl font-bold mb-2 text-accent">
+                  مِنْ عَمَلٍ
+                </div>
+                <div class="font-semibold text-foreground mb-1">
+                  Idgham Bighunnah
+                </div>
+                <div class="text-secondary text-sm">
+                  Cara baca: Huruf nun sukun bertemu huruf 'ع', dibaca dengan
+                  dengung dan melebur.
+                </div>
+              </div>
+              <div
+                class="bg-white p-4 rounded-lg border border-accent/20 text-center"
+              >
+                <div class="text-3xl font-bold mb-2 text-accent">
+                  يَسْتَغْفِرُونَ
+                </div>
+                <div class="font-semibold text-foreground mb-1">Izhar</div>
+                <div class="text-secondary text-sm">
+                  Cara baca: Nun sukun bertemu huruf ghain, dibaca jelas tanpa
+                  dengung.
+                </div>
+              </div>
+              <div
+                class="bg-white p-4 rounded-lg border border-accent/20 text-center"
+              >
+                <div class="text-3xl font-bold mb-2 text-accent">
+                  مَنْ يَعْمَلْ
+                </div>
+                <div class="font-semibold text-foreground mb-1">Iqlab</div>
+                <div class="text-secondary text-sm">
+                  Cara baca: Nun sukun bertemu huruf ba, dibaca dengan mengganti
+                  nun menjadi mim dan didengungkan.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 text-center">
+              <a
+                href="#"
+                class="inline-block py-3 px-6 rounded-lg bg-accent text-white font-bold hover:bg-accent/90 transition"
+              >
+                Mulai Belajar Tajwid
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kalender Hijriyah Feature -->
+      <section id="kalender-hijriyah">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Kalender Hijriyah
+          </h2>
+          <p class="text-lg text-secondary">
+            Pantau tanggal penting dalam kalender Islam
+          </p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20 max-w-3xl mx-auto"
+        >
+          <div class="text-center">
+            <div
+              class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <svg
+                class="w-10 h-10 text-accent"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-foreground mb-4">
+              Kalender Hijriyah Lengkap
+            </h3>
+            <p class="text-secondary mb-6">
+              Fitur Kalender Hijriyah menyediakan informasi lengkap tentang
+              tanggal-tanggal penting dalam kalender Islam, seperti bulan
+              Ramadan, Idul Fitri, dan Idul Adha. Dengan tampilan yang mudah
+              dipahami, Anda dapat dengan mudah merencanakan kegiatan keagamaan
+              Anda.
+            </p>
+          </div>
+          <!-- Kalender Hijriyah Preview -->
+          <div class="mt-8">
+            <div class="bg-white rounded-lg border border-accent/20 p-6">
+              <div class="flex justify-between items-center mb-4">
+                <div class="text-lg font-bold text-accent">
+                  Dzulhijjah 1445 H
+                </div>
+                <div class="text-secondary text-sm">Juli 2024</div>
+              </div>
+              <div class="grid grid-cols-7 gap-2 text-center text-sm">
+                <div class="font-semibold text-foreground">Min</div>
+                <div class="font-semibold text-foreground">Sen</div>
+                <div class="font-semibold text-foreground">Sel</div>
+                <div class="font-semibold text-foreground">Rab</div>
+                <div class="font-semibold text-foreground">Kam</div>
+                <div class="font-semibold text-foreground">Jum</div>
+                <div class="font-semibold text-foreground">Sab</div>
+                <!-- Example dates, adjust as needed -->
+                <div class="text-secondary"></div>
+                <div class="text-secondary"></div>
+                <div class="text-secondary"></div>
+                <div class="text-secondary"></div>
+                <div class="text-secondary"></div>
+                <div class="text-secondary"></div>
+                <div class="text-secondary">1</div>
+                <div>2</div>
+                <div>3</div>
+                <div>4</div>
+                <div>5</div>
+                <div>6</div>
+                <div>7</div>
+                <div>8</div>
+                <div>9</div>
+                <div>
+                  10
+                  <span
+                    class="block text-xs bg-accent text-white rounded px-1 mt-1"
+                    >Idul Adha</span
+                  >
+                </div>
+                <div>11</div>
+                <div>12</div>
+                <div>13</div>
+                <div>14</div>
+                <div>15</div>
+                <div>16</div>
+                <div>17</div>
+                <div>18</div>
+                <div>19</div>
+                <div>20</div>
+                <div>21</div>
+                <div>22</div>
+                <div>23</div>
+                <div>24</div>
+                <div>25</div>
+                <div>26</div>
+                <div>27</div>
+                <div>28</div>
+                <div>
+                  29
+                  <span
+                    class="block text-xs bg-accent text-white rounded px-1 mt-1"
+                    >Awal Muharram</span
+                  >
+                </div>
+                <div>30</div>
+              </div>
+              <div class="mt-4 text-left text-xs text-secondary">
+                <span
+                  class="inline-block bg-accent text-white rounded px-2 py-1 mr-2"
+                  >Idul Adha</span
+                >
+                <span
+                  class="inline-block bg-accent text-white rounded px-2 py-1 mr-2"
+                  >Awal Muharram</span
+                >
+                <span
+                  class="inline-block bg-accent/70 text-white rounded px-2 py-1"
+                  >Hari Besar Islam</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ebook Feature -->
+      <section id="ebook">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">Ebook Islam</h2>
+          <p class="text-lg text-secondary">
+            Koleksi ebook Islami untuk menambah wawasan
+          </p>
+        </div>
+        <div
+          class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20"
+        >
+          <div class="text-center">
+            <div
+              class="w-20 h-20 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6"
+            >
+              <svg
+                class="w-10 h-10 text-accent"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 20h9M12 4h9m-9 8h9M4 6h.01M4 10h.01M4 14h.01M4 18h.01M4 22h.01"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-foreground mb-4">
+              Koleksi Ebook Islami
+            </h3>
+            <p class="text-secondary mb-6">
+              Fitur Ebook Islam menyediakan berbagai koleksi ebook Islami yang
+              dapat diunduh dan dibaca secara offline. Dengan topik yang
+              beragam, mulai dari sejarah Islam hingga panduan ibadah, Anda
+              dapat menambah wawasan dan pengetahuan keislaman kapan saja dan di
+              mana saja.
+            </p>
+            <!-- Preview Ebook Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <!-- Ebook 1 -->
+              <div
+                class="bg-white rounded-lg shadow border border-accent/20 overflow-hidden flex flex-col items-center p-5"
+              >
+                <div
+                  class="w-full h-32 flex items-center justify-center mb-3 rounded-lg bg-gradient-to-tr from-primary/20 to-accent/10"
+                >
+                  <svg
+                    class="w-12 h-12 text-primary"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 20h9M12 4h9m-9 8h9M4 6h.01M4 10h.01M4 14h.01M4 18h.01M4 22h.01"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="w-full flex-1 flex flex-col justify-between">
+                  <h4 class="font-bold text-base text-foreground mb-1">
+                    Sejarah Islam
+                  </h4>
+                  <p class="text-secondary text-sm mb-2 leading-relaxed">
+                    Menelusuri perjalanan sejarah Islam dari masa Nabi hingga
+                    era modern.
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs mt-2">
+                    <span
+                      class="inline-block bg-primary text-white rounded px-2 py-1 font-semibold"
+                      >Penulis: Dr. Yusuf Hadi</span
+                    >
+                    <span
+                      class="inline-block bg-primary/80 text-white rounded px-2 py-1"
+                      >Halaman: 210</span
+                    >
+                    <span
+                      class="inline-block bg-accent/80 text-white rounded px-2 py-1"
+                      >Terbit: 2022</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Ebook 2 -->
+              <div
+                class="bg-white rounded-lg shadow border border-accent/20 overflow-hidden flex flex-col items-center p-5"
+              >
+                <div
+                  class="w-full h-32 flex items-center justify-center mb-3 rounded-lg bg-gradient-to-tr from-primary/20 to-accent/10"
+                >
+                  <svg
+                    class="w-12 h-12 text-primary"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 20h9M12 4h9m-9 8h9M4 6h.01M4 10h.01M4 14h.01M4 18h.01M4 22h.01"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="w-full flex-1 flex flex-col justify-between">
+                  <h4 class="font-bold text-base text-foreground mb-1">
+                    Panduan Sholat Lengkap
+                  </h4>
+                  <p class="text-secondary text-sm mb-2 leading-relaxed">
+                    Panduan praktis tata cara sholat beserta doa dan bacaan yang
+                    benar.
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs mt-2">
+                    <span
+                      class="inline-block bg-primary text-white rounded px-2 py-1 font-semibold"
+                      >Penulis: Ust. Ahmad Fauzi</span
+                    >
+                    <span
+                      class="inline-block bg-accent/80 text-white rounded px-2 py-1"
+                      >Halaman: 120</span
+                    >
+                    <span
+                      class="inline-block bg-accent/80 text-white rounded px-2 py-1"
+                      >Terbit: 2021</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Ebook 3 -->
+              <div
+                class="bg-white rounded-lg shadow border border-accent/20 overflow-hidden flex flex-col items-center p-5"
+              >
+                <div
+                  class="w-full h-32 flex items-center justify-center mb-3 rounded-lg bg-gradient-to-tr from-primary/20 to-accent/10"
+                >
+                  <svg
+                    class="w-12 h-12 text-primary"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 20h9M12 4h9m-9 8h9M4 6h.01M4 10h.01M4 14h.01M4 18h.01M4 22h.01"
+                    ></path>
+                  </svg>
+                </div>
+                <div class="w-full flex-1 flex flex-col justify-between">
+                  <h4 class="font-bold text-base text-foreground mb-1">
+                    Akhlak Seorang Muslim
+                  </h4>
+                  <p class="text-secondary text-sm mb-2 leading-relaxed">
+                    Membahas nilai-nilai akhlak mulia yang harus dimiliki
+                    seorang muslim.
+                  </p>
+                  <div class="flex flex-wrap gap-2 text-xs mt-2">
+                    <span
+                      class="inline-block bg-primary text-white rounded px-2 py-1 font-semibold"
+                      >Penulis: Siti Nuraini</span
+                    >
+                    <span
+                      class="inline-block bg-accent/80 text-white rounded px-2 py-1"
+                      >Halaman: 98</span
+                    >
+                    <span
+                      class="inline-block bg-accent/80 text-white rounded px-2 py-1"
+                      >Terbit: 2023</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <a
+              href="#"
+              class="inline-block py-3 px-6 rounded-lg bg-accent text-white font-bold hover:bg-accent/90 transition"
+            >
+              Jelajahi Koleksi Ebook
+            </a>
           </div>
         </div>
       </section>
