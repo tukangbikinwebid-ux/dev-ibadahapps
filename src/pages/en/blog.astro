@@ -1,128 +1,32 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 
-// Mock data untuk blog posts
-const blogPosts = [
-  {
-    id: 1,
-    title: "Keutamaan Sholat Berjamaah di Masjid",
-    excerpt:
-      "Sholat berjamaah di masjid memiliki keutamaan yang sangat besar dalam Islam. Mari kita pelajari bersama hikmah dan manfaatnya.",
-    author: "Ustadz Ahmad Al-Hafiz",
-    date: "15 Januari 2024",
-    category: "Fiqh",
-    readTime: "5 min read",
-    image:
-      "https://images.unsplash.com/photo-1574246604907-db69e30ddb97?q=80&w=673&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "Panduan Lengkap Puasa Sunnah dalam Islam",
-    excerpt:
-      "Puasa sunnah adalah amalan yang sangat dianjurkan dalam Islam. Pelajari jenis-jenis puasa sunnah dan keutamaannya.",
-    author: "Ustadzah Fatimah Zahra",
-    date: "12 Januari 2024",
-    category: "Ibadah",
-    readTime: "7 min read",
-    image:
-      "https://plus.unsplash.com/premium_photo-1676925875911-7f46961f8193?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    featured: false,
-  },
-  {
-    id: 3,
-    title: "Memahami Makna Asmaul Husna dalam Kehidupan",
-    excerpt:
-      "Asmaul Husna bukan hanya nama-nama indah Allah, tetapi juga panduan hidup untuk setiap muslim.",
-    author: "Dr. Muhammad Al-Qurashi",
-    date: "10 Januari 2024",
-    category: "Aqidah",
-    readTime: "6 min read",
-    image:
-      "https://plus.unsplash.com/premium_photo-1677966008797-e60660b8f597?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    featured: false,
-  },
-  {
-    id: 4,
-    title: "Tips Menghafal Al-Qur'an untuk Pemula",
-    excerpt:
-      "Menghafal Al-Qur'an adalah impian setiap muslim. Berikut tips dan metode yang efektif untuk memulai hafalan.",
-    author: "Ustadz Abdullah Al-Hafiz",
-    date: "8 Januari 2024",
-    category: "Al-Qur'an",
-    readTime: "8 min read",
-    image:
-      "https://plus.unsplash.com/premium_photo-1676208755408-be55232d52ac?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    featured: false,
-  },
-  {
-    id: 5,
-    title: "Kisah Inspiratif Para Sahabat Nabi",
-    excerpt:
-      "Mari kita belajar dari kisah-kisah inspiratif para sahabat Nabi yang penuh dengan hikmah dan pelajaran berharga.",
-    author: "Ustadz Umar Al-Faruq",
-    date: "5 Januari 2024",
-    category: "Sejarah",
-    readTime: "9 min read",
-    image:
-      "https://images.unsplash.com/photo-1600814832809-579119f47045?q=80&w=731&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    featured: false,
-  },
-  {
-    id: 6,
-    title: "Panduan Zakat Fitrah dan Zakat Mal",
-    excerpt:
-      "Zakat adalah rukun Islam yang wajib dipahami dan diamalkan. Pelajari panduan lengkap zakat fitrah dan zakat mal.",
-    author: "Ustadzah Aisyah Al-Muhadditsah",
-    date: "3 Januari 2024",
-    category: "Fiqh",
-    readTime: "6 min read",
-    image:
-      "https://images.unsplash.com/photo-1590076215667-875d4ef2d7de?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    featured: false,
-  },
-];
+const API_BASE = "https://cms.ibadahapps.com/api/v1/public";
 
-// Kategori blog
-const categories = [
-  { name: "Semua", value: "all", count: blogPosts.length },
-  {
-    name: "Fiqh",
-    value: "Fiqh",
-    count: blogPosts.filter((post) => post.category === "Fiqh").length,
-  },
-  {
-    name: "Ibadah",
-    value: "Ibadah",
-    count: blogPosts.filter((post) => post.category === "Ibadah").length,
-  },
-  {
-    name: "Aqidah",
-    value: "Aqidah",
-    count: blogPosts.filter((post) => post.category === "Aqidah").length,
-  },
-  {
-    name: "Al-Qur'an",
-    value: "Al-Qur'an",
-    count: blogPosts.filter((post) => post.category === "Al-Qur'an").length,
-  },
-  {
-    name: "Sejarah",
-    value: "Sejarah",
-    count: blogPosts.filter((post) => post.category === "Sejarah").length,
-  },
-];
+const page = Number(Astro.url.searchParams.get("page") ?? 1);
+const categoryId = Astro.url.searchParams.get("category_id") ?? "";
 
-// Featured post
-const featuredPost = blogPosts.find((post) => post.featured);
-// Regular posts
-const regularPosts = blogPosts.filter((post) => !post.featured);
+const articleUrl = `${API_BASE}/article?paginate=10&page=${page}${categoryId ? `&category_id=${categoryId}` : ""}`;
+const categoryUrl = `${API_BASE}/article/categories?paginate=10&page=1`;
 
-// Ensure featuredPost exists
-if (!featuredPost) {
-  throw new Error("No featured post found");
+const [articleRes, categoryRes] = await Promise.all([
+  fetch(articleUrl),
+  fetch(categoryUrl),
+]);
+
+if (!articleRes.ok || !categoryRes.ok) {
+  throw new Error("Failed to fetch blog data");
 }
+
+const articleJson = await articleRes.json();
+const categoryJson = await categoryRes.json();
+
+const articles = articleJson.data.data;
+const pagination = articleJson.data;
+
+const categories = categoryJson.data.data;
 ---
+
 
 <MainLayout title="Blog - Media Belajar dan Berkegiatan" currentLocale="id">
   <!-- Header Section -->
@@ -218,111 +122,88 @@ if (!featuredPost) {
 
   <!-- Category Filter -->
   <section class="py-8 bg-secondary border-b">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-wrap justify-center gap-2">
-        {
-          categories.map((category) => (
-            <button
-              class="px-4 py-2 rounded-full text-sm font-medium transition-colors"
-              class:list={[
-                category.value === "all"
-                  ? "bg-primary text-white"
-                  : "bg-white text-foreground hover:bg-primary/10 hover:text-primary border border-accent/20",
-              ]}
-              data-category={category.value}
-            >
-              {category.name} ({category.count})
-            </button>
-          ))
-        }
-      </div>
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-2">
+      <a
+        href="/blog"
+        class="px-4 py-2 rounded-full text-sm font-medium bg-primary text-white"
+      >
+        All
+      </a>
+
+      {
+        categories.map((cat) => (
+          <a
+            href={`/blog?category_id=${cat.id}`}
+            class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-accent/20 hover:bg-primary/10"
+          >
+            {cat.name}
+          </a>
+        ))
+      }
     </div>
   </section>
+
 
   <!-- Blog Posts Grid -->
   <section class="py-16 bg-secondary">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold text-foreground mb-2">Artikel Terbaru</h2>
-        <p class="text-secondary">
-          Kumpulan artikel terbaru untuk menambah wawasan keislaman Anda
-        </p>
-      </div>
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        articles.map((post) => (
+          <article class="bg-white rounded-xl shadow border border-accent/20 overflow-hidden">
+            <img
+              src={post.image}
+              alt={post.title}
+              class="w-full h-48 object-cover"
+            />
 
-      <div
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        id="blog-grid"
-      >
-        {
-          regularPosts.map((post) => (
-            <article
-              class="bg-white rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden border border-accent/20"
-              data-category={post.category}
-            >
-              <div class="relative">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  class="w-full h-48 object-cover"
-                />
-                <div class="absolute top-4 left-4">
-                  <span class="bg-white/90 text-foreground text-xs font-medium px-2 py-1 rounded-full">
-                    {post.category}
-                  </span>
-                </div>
-              </div>
-              <div class="p-6">
-                <div class="flex items-center mb-3">
-                  <span class="text-sm text-secondary">{post.readTime}</span>
-                  <span class="mx-2 text-foreground/30">•</span>
-                  <span class="text-sm text-secondary">{post.date}</span>
-                </div>
-                <h3 class="text-xl font-bold text-foreground mb-3 leading-tight">
-                  <a
-                    href={`/blog/${post.id}`}
-                    class="hover:text-primary transition-colors"
-                  >
-                    {post.title}
-                  </a>
-                </h3>
-                <p class="text-secondary mb-4 leading-relaxed">
-                  {post.excerpt}
-                </p>
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center">
-                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center mr-3">
-                      <svg
-                        class="w-4 h-4 text-secondary"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          stroke-width="2"
-                          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                        />
-                      </svg>
-                    </div>
-                    <span class="text-sm font-medium text-foreground">
-                      {post.author}
-                    </span>
-                  </div>
-                  <a
-                    href={`/blog/${post.id}`}
-                    class="text-primary hover:text-primary/80 font-medium text-sm"
-                  >
-                    Baca →
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
+            <div class="p-6">
+              <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                {post.category.name}
+              </span>
+
+              <h3 class="text-xl font-bold mt-3 mb-2">
+                <a href={`/blog/${post.slug}`} class="hover:text-primary">
+                  {post.title}
+                </a>
+              </h3>
+
+              <p class="text-secondary text-sm line-clamp-3">
+                {post.content.replace(/<[^>]+>/g, "").slice(0, 120)}...
+              </p>
+
+              <p class="text-xs text-secondary mt-4">
+                {new Date(post.published_at).toLocaleDateString("id-ID")}
+              </p>
+            </div>
+          </article>
+        ))
+      }
     </div>
   </section>
+  <section class="py-12 flex justify-center gap-2">
+    {
+      pagination.links.map((link) =>
+        link.url ? (
+          <a
+            href={`/blog?page=${link.page}${categoryId ? `&category_id=${categoryId}` : ""}`}
+            class={`px-4 py-2 rounded-lg border ${
+              link.active
+                ? "bg-primary text-white"
+                : "bg-white hover:bg-primary/10"
+            }`}
+            set:html={link.label}
+          />
+        ) : (
+          <span
+            class="px-4 py-2 text-secondary border rounded-lg opacity-50"
+            set:html={link.label}
+          />
+        )
+      )
+    }
+  </section>
+
+
 
   <!-- Newsletter Subscription -->
   <section class="py-16 gradient-primary text-white">

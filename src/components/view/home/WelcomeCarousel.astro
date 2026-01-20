@@ -1,603 +1,117 @@
 ---
-// Welcome Carousel Component for IbadahApp
-// Features testimonials from important Islamic figures
+/* ===========================
+   FETCH TESTIMONIS (SSR)
+=========================== */
+const locale = "id"; // bisa ganti dari props / global
+const res = await fetch(
+  "https://cms.ibadahapps.com/api/v1/public/testimonis?paginate=10&page=1"
+);
+const json = await res.json();
+const testimonies = json.data?.data ?? [];
+
+/* ===========================
+   HELPERS
+=========================== */
+function getMessage(testimoni) {
+  const translation = testimoni.translations?.find(
+    (t) => t.locale === locale && t.message
+  );
+  return translation?.message || testimoni.message || "";
+}
+
+function getInitials(name = "") {
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase();
+}
 ---
 
-<div
-  class="welcome-carousel-container py-20 bg-gradient-to-br from-accent-subtle via-background to-accent-subtle relative overflow-hidden"
->
-  <!-- Islamic Background Pattern -->
-  <div class="absolute inset-0 opacity-5">
-    <!-- Mosque Silhouettes -->
-    <div class="absolute top-10 left-10 w-32 h-32">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <path
-          d="M50 10 L60 20 L70 20 L70 30 L30 30 L30 20 L40 20 Z"
-          fill="currentColor"></path>
-        <path
-          d="M50 10 L40 20 L30 20 L30 30 L70 30 L70 20 L60 20 Z"
-          fill="currentColor"></path>
-        <rect x="35" y="30" width="30" height="40" fill="currentColor"></rect>
-        <rect
-          x="40"
-          y="35"
-          width="20"
-          height="30"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1"></rect>
-        <circle cx="50" cy="50" r="3" fill="currentColor"></circle>
-      </svg>
-    </div>
-    <div class="absolute top-32 right-20 w-24 h-24">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <path
-          d="M50 10 L60 20 L70 20 L70 30 L30 30 L30 20 L40 20 Z"
-          fill="currentColor"></path>
-        <path
-          d="M50 10 L40 20 L30 20 L30 30 L70 30 L70 20 L60 20 Z"
-          fill="currentColor"></path>
-        <rect x="35" y="30" width="30" height="40" fill="currentColor"></rect>
-        <rect
-          x="40"
-          y="35"
-          width="20"
-          height="30"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1"></rect>
-        <circle cx="50" cy="50" r="3" fill="currentColor"></circle>
-      </svg>
-    </div>
+<div class="welcome-carousel-container py-20 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 relative">
 
-    <!-- Lantern Patterns -->
-    <div class="absolute bottom-20 left-1/4 w-20 h-20">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <rect x="40" y="20" width="20" height="60" fill="currentColor"></rect>
-        <rect
-          x="35"
-          y="25"
-          width="30"
-          height="50"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"></rect>
-        <rect
-          x="42"
-          y="30"
-          width="16"
-          height="40"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1"></rect>
-        <circle cx="50" cy="50" r="2" fill="currentColor"></circle>
-        <path
-          d="M45 15 L50 10 L55 15"
-          stroke="currentColor"
-          stroke-width="2"
-          fill="none"></path>
-      </svg>
-    </div>
-    <div class="absolute bottom-32 right-1/3 w-16 h-16">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <rect x="40" y="20" width="20" height="60" fill="currentColor"></rect>
-        <rect
-          x="35"
-          y="25"
-          width="30"
-          height="50"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"></rect>
-        <rect
-          x="42"
-          y="30"
-          width="16"
-          height="40"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1"></rect>
-        <circle cx="50" cy="50" r="2" fill="currentColor"></circle>
-        <path
-          d="M45 15 L50 10 L55 15"
-          stroke="currentColor"
-          stroke-width="2"
-          fill="none"></path>
-      </svg>
-    </div>
-
-    <!-- Crescent Moon Patterns -->
-    <div class="absolute top-1/2 left-1/3 w-12 h-12">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <path
-          d="M30 50 A20 20 0 1 1 70 50 A15 15 0 1 0 30 50"
-          fill="currentColor"></path>
-      </svg>
-    </div>
-    <div class="absolute top-1/3 right-1/4 w-8 h-8">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <path
-          d="M30 50 A20 20 0 1 1 70 50 A15 15 0 1 0 30 50"
-          fill="currentColor"></path>
-      </svg>
-    </div>
-
-    <!-- Geometric Islamic Patterns -->
-    <div class="absolute top-1/4 left-1/2 w-14 h-14">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <polygon points="50,10 70,30 50,50 30,30" fill="currentColor"></polygon>
-        <polygon points="50,50 70,70 50,90 30,70" fill="currentColor"></polygon>
-        <polygon points="10,50 30,30 50,50 30,70" fill="currentColor"></polygon>
-        <polygon points="90,50 70,30 50,50 70,70" fill="currentColor"></polygon>
-      </svg>
-    </div>
-
-    <!-- Star Patterns -->
-    <div class="absolute bottom-1/4 left-1/6 w-10 h-10">
-      <svg viewBox="0 0 100 100" class="w-full h-full text-accent">
-        <polygon
-          points="50,10 60,40 90,40 70,60 80,90 50,70 20,90 30,60 10,40 40,40"
-          fill="currentColor"></polygon>
-      </svg>
-    </div>
-  </div>
-
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-    <!-- Section Header -->
+    <!-- HEADER -->
     <div class="text-center mb-16">
       <div
         class="inline-flex items-center px-4 py-2 bg-accent/10 rounded-full text-accent text-sm font-medium mb-6"
       >
-        <svg
-          class="w-4 h-4 mr-2"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-          ></path>
-        </svg>
-        Sambutan Tokoh
+        Sambutan Pengguna
       </div>
-      <h2 class="text-4xl md:text-5xl font-bold text-foreground mb-6">
-        Dukungan dari <span class="text-accent">Tokoh Terkemuka</span>
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        Apa Kata Mereka tentang <span class="text-accent">IbadahApp</span>
       </h2>
-      <p class="text-xl text-secondary max-w-3xl mx-auto leading-relaxed">
-        Dukungan dan apresiasi mereka terhadap IbadahApp
+      <p class="text-xl text-secondary max-w-3xl mx-auto">
+        Testimoni nyata dari pengguna di berbagai belahan dunia
       </p>
     </div>
 
-    <!-- Carousel Container -->
-    <div class="relative">
-      <!-- Carousel Wrapper -->
-      <div class="carousel-wrapper overflow-hidden rounded-3xl">
-        <div
-          class="carousel-track flex transition-transform duration-500 ease-in-out"
-          id="carousel-track"
-        >
-          <!-- Testimonial 1 -->
-          <div class="carousel-slide w-full flex-shrink-0" data-slide="0">
+    <!-- CAROUSEL -->
+    <div class="overflow-hidden rounded-3xl">
+      <div
+        id="carousel-track"
+        class="flex transition-transform duration-500 ease-in-out"
+      >
+        {testimonies.map((t, index) => (
+          <div class="w-full flex-shrink-0">
             <div
-              class="bg-gradient-to-br from-white via-accent-subtle to-white rounded-3xl p-6 md:p-10 shadow-2xl border border-accent/20 min-h-[600px] flex flex-col h-full"
+              class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-accent/20 min-h-[560px] flex flex-col"
             >
-              <!-- Quote Icon -->
-              <div class="flex justify-center mb-8">
-                <div
-                  class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center"
+              <!-- QUOTE -->
+              <div class="text-center mb-6">
+                <svg
+                  class="w-10 h-10 mx-auto text-accent/40"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
                 >
-                  <svg
-                    class="w-6 h-6 text-accent"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"
-                    ></path>
-                  </svg>
-                </div>
+                  <path
+                    d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"
+                  />
+                </svg>
               </div>
 
-              <!-- Testimonial Content -->
-              <blockquote
-                class="text-center mb-8 flex-grow flex flex-col justify-center"
-              >
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed mb-4 italic"
-                >
-                  "Assalamu'alaikum Warahmatullahi Wabarakatuh,
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Dalam konteks perkembangan teknologi informasi yang sangat
-                  pesat, kehadiran IbadahApp merupakan angin segar bagi umat
-                  Islam Indonesia. Aplikasi ini berhasil mengintegrasikan
-                  kebutuhan spiritual dengan kemudahan teknologi modern.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Sebagai seorang yang berkecimpung dalam dunia dakwah dan
-                  pendidikan Islam, saya melihat IbadahApp sebagai alat yang
-                  sangat efektif untuk mendekatkan umat kepada ajaran Islam yang
-                  benar. Fitur-fitur seperti hadits harian, doa-doa, dan Asmaul
-                  Husna akan sangat membantu dalam proses pembelajaran dan
-                  pengamalan ajaran Islam.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Saya mendukung penuh pengembangan IbadahApp dan berharap
-                  aplikasi ini dapat menjadi sarana yang memperkuat ukhuwah
-                  Islamiyah di kalangan penggunanya. Semoga Allah SWT memberkahi
-                  setiap langkah pengembangan aplikasi ini.
-                </p>
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed italic"
-                >
-                  Wassalamu'alaikum Warahmatullahi Wabarakatuh."
-                </p>
-              </blockquote>
+              <!-- MESSAGE -->
+              <div class="prose prose-sm max-w-none text-secondary text-center flex-grow">
+                <div set:html={getMessage(t)} />
+              </div>
 
-              <!-- Author Info -->
-              <div class="text-center">
-                <div
-                  class="w-20 h-20 bg-gradient-to-br from-accent to-accent-dark rounded-full mx-auto mb-4 flex items-center justify-center"
-                >
-                  <span class="text-2xl font-bold text-white">MS</span>
-                </div>
-                <h4 class="text-lg font-bold text-foreground mb-2">
-                  Dr. Muhammad Soleh, Lc., M.A.
-                </h4>
-                <p class="text-accent font-medium mb-1 text-sm">
-                  Ketua Dewan Syariah
-                </p>
-                <p class="text-secondary text-xs">
-                  Majelis Ulama Indonesia & Dosen Pascasarjana UIN Syarif
-                  Hidayatullah
-                </p>
+              <!-- AUTHOR -->
+              <div class="mt-8 text-center">
+                {t.image ? (
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    class="w-20 h-20 rounded-full mx-auto mb-4 object-cover"
+                  />
+                ) : (
+                  <div
+                    class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center bg-accent text-white text-xl font-bold"
+                  >
+                    {getInitials(t.name)}
+                  </div>
+                )}
+
+                <h4 class="font-bold text-lg">{t.name}</h4>
+                <p class="text-sm text-secondary">{t.institution}</p>
               </div>
             </div>
           </div>
+        ))}
+      </div>
+    </div>
 
-          <!-- Testimonial 1 -->
-          <div class="carousel-slide w-full flex-shrink-0" data-slide="0">
-            <div
-              class="bg-gradient-to-br from-white via-accent-subtle to-white rounded-3xl p-6 md:p-10 shadow-2xl border border-accent/20 min-h-[600px] flex flex-col h-full"
-            >
-              <!-- Quote Icon -->
-              <div class="flex justify-center mb-8">
-                <div
-                  class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center"
-                >
-                  <svg
-                    class="w-6 h-6 text-accent"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"
-                    ></path>
-                  </svg>
-                </div>
-              </div>
+    <!-- CONTROLS -->
+    <div class="flex justify-center items-center mt-8 space-x-4">
+      <button id="prev" class="nav-btn">‹</button>
 
-              <!-- Testimonial Content -->
-              <blockquote
-                class="text-center mb-8 flex-grow flex flex-col justify-center"
-              >
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed mb-4 italic"
-                >
-                  "Assalamu'alaikum Warahmatullahi Wabarakatuh,
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Alhamdulillah, di era digital ini kita menyaksikan kemajuan
-                  luar biasa dalam cara umat Islam belajar, berinteraksi, dan
-                  meningkatkan kualitas ibadahnya. Pada kesempatan bermakna ini,
-                  saya menyambut dengan sukacita kehadiran IbadahApp — sebuah
-                  platform Islami yang menggabungkan teknologi modern dengan
-                  nilai-nilai pendidikan dan ibadah.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  IbadahApp hadir dengan fitur-fitur yang sangat relevan bagi
-                  kehidupan spiritual masa kini: jadwal sholat akurat, kompas
-                  kiblat, Al‑Qur'an digital beserta audio dan terjemahan, hadits
-                  harian, doa-doa, dan juga ruang komunitas untuk berbagi ilmu.
-                  Dengan demikian, aplikasi ini tidak hanya memudahkan
-                  pelaksanaan ibadah, tetapi juga memperkaya pemahaman keislaman
-                  tiap penggunanya.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Saya berharap IbadahApp menjadi jembatan yang menguatkan iman,
-                  membina karakter saleh, dan menjalin ukhuwah antar sesama
-                  pengguna. Semoga aplikasi ini terus berkembang, disambut
-                  antusias oleh masyarakat, dan memberi manfaat yang luas bagi
-                  umat Islam di Indonesia maupun dunia.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Mari kita bersama-sama mendukung dan menggunakan IbadahApp
-                  sebagai sarana untuk meningkatkan kualitas ibadah dan
-                  kecintaan kepada Allah SWT. Semoga setiap langkah aplikasi ini
-                  diberkahi, dan semoga setiap pengguna senantiasa istiqamah
-                  dalam perjalanan keimanan.
-                </p>
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed italic"
-                >
-                  Wassalamu'alaikum Warahmatullahi Wabarakatuh."
-                </p>
-              </blockquote>
-
-              <!-- Author Info -->
-              <div class="text-center">
-                <div
-                  class="w-20 h-20 bg-gradient-to-br from-accent to-accent-dark rounded-full mx-auto mb-4 flex items-center justify-center"
-                >
-                  <span class="text-2xl font-bold text-white">EB</span>
-                </div>
-                <h4 class="text-lg font-bold text-foreground mb-2">
-                  Ir. Erni Basri, S.T., M.ENG., IPM, ASEAN Eng.
-                </h4>
-                <p class="text-accent font-medium mb-1 text-sm">
-                  Direktur Keselamatan Perkeretaapian
-                </p>
-                <p class="text-secondary text-xs">
-                  Kepala Balai Teknik Perkeretaapian Bandung 2024 & Dosen STTD
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 2 -->
-          <div class="carousel-slide w-full flex-shrink-0" data-slide="1">
-            <div
-              class="bg-gradient-to-br from-white via-accent-subtle to-white rounded-3xl p-6 md:p-10 shadow-2xl border border-accent/20 min-h-[600px] flex flex-col h-full"
-            >
-              <!-- Quote Icon -->
-              <div class="flex justify-center mb-8">
-                <div
-                  class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center"
-                >
-                  <svg
-                    class="w-6 h-6 text-accent"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"
-                    ></path>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Testimonial Content -->
-              <blockquote
-                class="text-center mb-8 flex-grow flex flex-col justify-center"
-              >
-                <p
-                  class="text-lg md:text-xl text-foreground leading-relaxed mb-6 italic"
-                >
-                  Assalamu’alaikum Warahmatullahi Wabarakatuh,
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Segala puji bagi Allah SWT yang telah memberikan kita nikmat
-                  iman, Islam, dan teknologi sebagai sarana untuk mendekatkan
-                  diri kepada-Nya. Dengan penuh rasa syukur, saya menyambut
-                  kehadiran IbadahApp sebagai inovasi digital yang memberi warna
-                  baru dalam perjalanan ibadah umat Islam.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Di tengah kesibukan dan tantangan zaman, IbadahApp hadir
-                  sebagai teman setia dalam menjaga rutinitas ibadah,
-                  memperdalam ilmu, dan mempererat ukhuwah. Fitur-fitur yang
-                  dihadirkan—mulai dari pengingat sholat, Al-Qur'an digital,
-                  hingga komunitas pembelajar—adalah wujud nyata dari kemajuan
-                  teknologi yang digunakan untuk kebaikan.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Saya mengajak seluruh masyarakat, khususnya generasi muda,
-                  untuk memanfaatkan IbadahApp sebagai sarana untuk lebih dekat
-                  dengan Allah SWT. Karena di era ini, tidak cukup hanya pintar
-                  secara intelektual, tetapi juga harus kuat secara spiritual.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Semoga IbadahApp menjadi wasilah kebaikan, dan terus
-                  berkembang menjadi salah satu pionir aplikasi Islami yang
-                  terpercaya dan membawa manfaat luas.
-                </p>
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed italic"
-                >
-                  Wassalamu'alaikum Warahmatullahi Wabarakatuh."
-                </p>
-              </blockquote>
-
-              <!-- Author Info -->
-              <div class="text-center">
-                <div
-                  class="w-20 h-20 bg-gradient-to-br from-accent to-accent-dark rounded-full mx-auto mb-4 flex items-center justify-center"
-                >
-                  <span class="text-2xl font-bold text-white">US</span>
-                </div>
-                <h4 class="text-lg font-bold text-foreground mb-2">
-                  Prof. Dr. Eng. Usep Surahman, S.T., M.T.
-                </h4>
-                <p class="text-accent font-medium mb-1 text-sm">
-                  Warga Negara Indonesia
-                </p>
-                <p class="text-secondary text-xs">
-                  Guru Besar Arsitektur Universitas Pendidikan Indonesia
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonial 3 -->
-          <div class="carousel-slide w-full flex-shrink-0" data-slide="2">
-            <div
-              class="bg-gradient-to-br from-white via-accent-subtle to-white rounded-3xl p-6 md:p-10 shadow-2xl border border-accent/20 min-h-[600px] flex flex-col h-full"
-            >
-              <!-- Quote Icon -->
-              <div class="flex justify-center mb-8">
-                <div
-                  class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center"
-                >
-                  <svg
-                    class="w-6 h-6 text-accent"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"
-                    ></path>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Testimonial Content -->
-              <blockquote
-                class="text-center mb-8 flex-grow flex flex-col justify-center"
-              >
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed mb-4 italic"
-                >
-                  "Assalamu'alaikum Warahmatullahi Wabarakatuh,
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Alhamdulillah, dengan izin Allah SWT, kami menghadirkan
-                  IbadahApp sebagai bentuk komitmen kami untuk membantu umat
-                  Islam menjalani ibadah dengan lebih mudah, terarah, dan
-                  bermakna di era digital ini.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  IbadahApp bukan sekadar aplikasi, tetapi sebuah ekosistem yang
-                  kami rancang untuk menemani perjalanan spiritual umat—di mana
-                  pun dan kapan pun. Kami percaya bahwa teknologi harus memberi
-                  manfaat dan membawa kebaikan.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Kami berterima kasih atas semua dukungan dan masukan yang
-                  telah kami terima. Insya Allah, kami akan terus berinovasi,
-                  mendengar kebutuhan pengguna, dan menjaga nilai-nilai syar'i
-                  dalam setiap pengembangan.
-                </p>
-                <p
-                  class="text-sm md:text-base text-secondary leading-relaxed mb-3"
-                >
-                  Mari bersama menjadikan teknologi sebagai sarana mendekat
-                  kepada Allah, dan semoga IbadahApp menjadi bagian dari
-                  kebaikan dalam kehidupan kita semua.
-                </p>
-                <p
-                  class="text-base md:text-lg text-foreground leading-relaxed italic"
-                >
-                  Wassalamu'alaikum Warahmatullahi Wabarakatuh."
-                </p>
-              </blockquote>
-
-              <!-- Author Info -->
-              <div class="text-center">
-                <div
-                  class="w-20 h-20 bg-gradient-to-br from-accent to-accent-dark rounded-full mx-auto mb-4 flex items-center justify-center"
-                >
-                  <span class="text-2xl font-bold text-white">FM</span>
-                </div>
-                <h4 class="text-lg font-bold text-foreground mb-2">
-                  Fayka Kania Muthmainnah
-                </h4>
-                <p class="text-accent font-medium mb-1 text-sm">
-                  Warga Negara Indonesia
-                </p>
-                <p class="text-secondary text-xs">
-                  Pendiri IbadahApp & Mahasiswi Informatika Universitas Siber
-                  Asia
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="flex space-x-2">
+        {testimonies.map((_, i) => (
+          <span class="dot" data-dot={i}></span>
+        ))}
       </div>
 
-      <!-- Navigation Controls -->
-      <div class="flex justify-center items-center mt-8 space-x-4">
-        <!-- Previous Button -->
-        <button
-          class="carousel-prev w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center hover:bg-accent-dark transition-all duration-200 shadow-lg hover:shadow-xl"
-          id="carousel-prev"
-        >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-
-        <!-- Dots Indicator -->
-        <div class="flex space-x-2">
-          <button
-            class="carousel-dot w-3 h-3 bg-accent rounded-full transition-all duration-200"
-            data-slide="0"></button>
-          <button
-            class="carousel-dot w-3 h-3 bg-accent/30 rounded-full transition-all duration-200"
-            data-slide="1"></button>
-          <button
-            class="carousel-dot w-3 h-3 bg-accent/30 rounded-full transition-all duration-200"
-            data-slide="2"></button>
-        </div>
-
-        <!-- Next Button -->
-        <button
-          class="carousel-next w-12 h-12 bg-accent text-white rounded-full flex items-center justify-center hover:bg-accent-dark transition-all duration-200 shadow-lg hover:shadow-xl"
-          id="carousel-next"
-        >
-          <svg
-            class="w-6 h-6"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"></path>
-          </svg>
-        </button>
-      </div>
+      <button id="next" class="nav-btn">›</button>
     </div>
   </div>
 </div>
@@ -606,176 +120,67 @@
   .welcome-carousel-container {
     background: linear-gradient(
       135deg,
-      var(--color-accent-subtle) 0%,
-      var(--color-background) 50%,
-      var(--color-accent-subtle) 100%
+      var(--color-accent-subtle),
+      var(--color-background),
+      var(--color-accent-subtle)
     );
   }
 
-  .carousel-wrapper {
-    position: relative;
+  .nav-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
   }
 
-  .carousel-track {
-    display: flex;
-    transition: transform 0.5s ease-in-out;
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
   }
 
-  .carousel-slide {
-    min-height: 600px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .carousel-dot.active {
-    background-color: var(--color-accent);
-    transform: scale(1.2);
-  }
-
-  .carousel-dot:hover {
-    background-color: var(--color-accent);
-    transform: scale(1.1);
-  }
-
-  /* Responsive adjustments */
-  @media (max-width: 768px) {
-    .carousel-slide {
-      min-height: 600px;
-    }
-  }
-
-  /* Animation for smooth transitions */
-  .carousel-slide {
-    animation: fadeIn 0.5s ease-in-out;
-  }
-
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  .dot.active {
+    background: var(--color-accent);
   }
 </style>
 
 <script>
-  interface WelcomeCarouselInterface {
-    currentSlide: number;
-    totalSlides: number;
-    track: HTMLElement | null;
-    dots: NodeListOf<Element>;
-    prevBtn: HTMLElement | null;
-    nextBtn: HTMLElement | null;
-    isTransitioning: boolean;
+  const track = document.getElementById("carousel-track");
+  const dots = document.querySelectorAll(".dot");
+  const prev = document.getElementById("prev");
+  const next = document.getElementById("next");
+  let index = 0;
+  const total = dots.length;
+
+  function update() {
+    track.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, i) =>
+      d.classList.toggle("active", i === index)
+    );
   }
 
-  class WelcomeCarousel implements WelcomeCarouselInterface {
-    currentSlide: number;
-    totalSlides: number;
-    track: HTMLElement | null;
-    dots: NodeListOf<Element>;
-    prevBtn: HTMLElement | null;
-    nextBtn: HTMLElement | null;
-    isTransitioning: boolean;
+  next.onclick = () => {
+    index = (index + 1) % total;
+    update();
+  };
 
-    constructor() {
-      this.currentSlide = 0;
-      this.totalSlides = 3;
-      this.track = document.getElementById("carousel-track");
-      this.dots = document.querySelectorAll(".carousel-dot");
-      this.prevBtn = document.getElementById("carousel-prev");
-      this.nextBtn = document.getElementById("carousel-next");
-      this.isTransitioning = false;
+  prev.onclick = () => {
+    index = (index - 1 + total) % total;
+    update();
+  };
 
-      this.init();
-    }
+  dots.forEach((d) =>
+    d.addEventListener("click", () => {
+      index = Number(d.dataset.dot);
+      update();
+    })
+  );
 
-    init(): void {
-      // Set initial position
-      this.updateCarousel();
-
-      // Event listeners
-      this.prevBtn?.addEventListener("click", () => this.prevSlide());
-      this.nextBtn?.addEventListener("click", () => this.nextSlide());
-
-      // Dot navigation
-      this.dots.forEach((dot: Element, index: number) => {
-        dot.addEventListener("click", () => this.goToSlide(index));
-      });
-
-      // Auto-play (optional)
-      this.startAutoPlay();
-    }
-
-    updateCarousel(): void {
-      if (!this.track) return;
-
-      const translateX = -this.currentSlide * 100;
-      this.track.style.transform = `translateX(${translateX}%)`;
-
-      // Update dots
-      this.dots.forEach((dot: Element, index: number) => {
-        if (index === this.currentSlide) {
-          dot.classList.add("active");
-          dot.classList.remove("bg-accent/30");
-          dot.classList.add("bg-accent");
-        } else {
-          dot.classList.remove("active");
-          dot.classList.remove("bg-accent");
-          dot.classList.add("bg-accent/30");
-        }
-      });
-    }
-
-    nextSlide(): void {
-      if (this.isTransitioning) return;
-
-      this.isTransitioning = true;
-      this.currentSlide = (this.currentSlide + 1) % this.totalSlides;
-      this.updateCarousel();
-
-      setTimeout(() => {
-        this.isTransitioning = false;
-      }, 500);
-    }
-
-    prevSlide(): void {
-      if (this.isTransitioning) return;
-
-      this.isTransitioning = true;
-      this.currentSlide =
-        (this.currentSlide - 1 + this.totalSlides) % this.totalSlides;
-      this.updateCarousel();
-
-      setTimeout(() => {
-        this.isTransitioning = false;
-      }, 500);
-    }
-
-    goToSlide(index: number): void {
-      if (this.isTransitioning) return;
-
-      this.isTransitioning = true;
-      this.currentSlide = index;
-      this.updateCarousel();
-
-      setTimeout(() => {
-        this.isTransitioning = false;
-      }, 500);
-    }
-
-    startAutoPlay(): void {
-      setInterval(() => {
-        this.nextSlide();
-      }, 10000); // Change slide every 10 seconds
-    }
-  }
-
-  // Initialize carousel when DOM is loaded
-  document.addEventListener("DOMContentLoaded", () => {
-    new WelcomeCarousel();
-  });
+  setInterval(next.onclick, 10000);
+  update();
 </script>
