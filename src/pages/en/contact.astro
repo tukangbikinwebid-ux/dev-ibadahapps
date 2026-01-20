@@ -1,0 +1,271 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+// Mock contact data
+const contactInfo = [
+  {
+    title: "Email",
+    description: "Send us your questions or suggestions",
+    value: "info@mediaislami.com",
+    icon: "email",
+    action: "mailto:info@mediaislami.com",
+  },
+  {
+    title: "WhatsApp",
+    description: "Chat directly with our team",
+    value: "+62 815 2994 0369",
+    icon: "whatsapp",
+    action: "https://wa.me/6281529940369",
+  },
+  {
+    title: "Telegram",
+    description: "Join our community",
+    value: "@MediaIslami",
+    icon: "telegram",
+    action: "https://t.me/MediaIslami",
+  },
+  {
+    title: "Instagram",
+    description: "Follow our latest updates",
+    value: "@mediaislami",
+    icon: "instagram",
+    action: "https://instagram.com/mediaislami",
+  },
+];
+
+// Mock FAQ data
+const faqs = [
+  {
+    question: "How do I use the application?",
+    answer:
+      "Our application is designed with a user-friendly interface. You can download it from the Play Store or App Store, then register using your email or phone number.",
+  },
+  {
+    question: "Is this application free?",
+    answer:
+      "Yes, our application is free to use. However, we also offer premium features for an enhanced experience.",
+  },
+  {
+    question: "How can I report a bug or issue?",
+    answer:
+      "You can report bugs or issues via our support email or through the in-app feedback feature. Our team will respond within 24 hours.",
+  },
+  {
+    question: "Is my data secure?",
+    answer:
+      "We take user data security very seriously. All data is encrypted and stored using high security standards.",
+  },
+];
+
+// Mock operating hours
+const operatingHours = [
+  { day: "Monday - Friday", hours: "08:00 AM - 05:00 PM (WIB)" },
+  { day: "Saturday", hours: "08:00 AM - 12:00 PM (WIB)" },
+  { day: "Sunday", hours: "Closed" },
+];
+---
+
+<MainLayout title="Contact - Islamic Learning Platform" currentLocale="en">
+  <!-- Hero Section -->
+  <section class="gradient-primary text-white py-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        <span class="text-white/90">Contact</span> Us
+      </h1>
+      <p class="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto">
+        We are ready to help and listen to your questions or suggestions
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Form & Info -->
+  <section class="py-20 bg-background">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <!-- Contact Form -->
+        <div>
+          <h2 class="text-3xl font-bold text-foreground mb-6">
+            Send a Message
+          </h2>
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-sm font-medium text-secondary mb-2">
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  class="w-full px-4 py-3 border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary"
+                  placeholder="Enter your first name"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-secondary mb-2">
+                  Last Name
+                </label>
+                <input
+                  type="text"
+                  class="w-full px-4 py-3 border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary"
+                  placeholder="Enter your last name"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-secondary mb-2">
+                Email
+              </label>
+              <input
+                type="email"
+                class="w-full px-4 py-3 border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary"
+                placeholder="Enter your email"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-secondary mb-2">
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                class="w-full px-4 py-3 border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary"
+                placeholder="Enter your phone number"
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-secondary mb-2">
+                Subject
+              </label>
+              <select
+                class="w-full px-4 py-3 border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary"
+              >
+                <option value="">Select a subject</option>
+                <option value="support">Technical Support</option>
+                <option value="feature">Feature Suggestion</option>
+                <option value="bug">Bug Report</option>
+                <option value="partnership">Partnership</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-secondary mb-2">
+                Message
+              </label>
+              <textarea
+                rows="6"
+                class="w-full px-4 py-3 border border-accent/20 rounded-lg focus:ring-2 focus:ring-primary"
+                placeholder="Write your message here..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-primary/90 transition"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h2 class="text-3xl font-bold text-foreground mb-6">
+            Contact Information
+          </h2>
+          <div class="space-y-6">
+            {
+              contactInfo.map((contact) => (
+                <div class="p-6 bg-gradient-to-r from-accent-subtle to-accent-subtle rounded-xl border border-accent/20">
+                  <h3 class="text-lg font-semibold mb-2">{contact.title}</h3>
+                  <p class="text-secondary mb-2">{contact.description}</p>
+                  <a
+                    href={contact.action}
+                    class="text-primary font-medium hover:underline"
+                  >
+                    {contact.value}
+                  </a>
+                </div>
+              ))
+            }
+          </div>
+
+          <!-- Operating Hours (Hidden) -->
+          <div class="mt-8 p-6 bg-secondary rounded-xl hidden">
+            <h3 class="text-lg font-semibold mb-4">Operating Hours</h3>
+            {
+              operatingHours.map((schedule) => (
+                <div class="flex justify-between">
+                  <span>{schedule.day}</span>
+                  <span class="font-medium">{schedule.hours}</span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-20 bg-secondary">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl font-bold mb-4">
+        Frequently Asked Questions
+      </h2>
+      <p class="text-xl text-secondary mb-12">
+        Find answers to commonly asked questions
+      </p>
+
+      <div class="space-y-6 text-left">
+        {
+          faqs.map((faq) => (
+            <div class="bg-background p-6 rounded-xl border border-accent/20">
+              <h3 class="text-lg font-semibold mb-2">{faq.question}</h3>
+              <p class="text-secondary">{faq.answer}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 gradient-primary text-white text-center">
+    <h2 class="text-4xl font-bold mb-6">
+      Need Further Assistance?
+    </h2>
+    <p class="text-xl text-white/80 mb-8">
+      Our support team is ready to help you. Feel free to reach out anytime.
+    </p>
+    <div class="flex justify-center gap-4">
+      <a
+        href="https://wa.me/6281529940369"
+        class="bg-white text-primary px-8 py-4 rounded-xl font-semibold"
+      >
+        Chat on WhatsApp
+      </a>
+      <a
+        href="mailto:info@mediaislami.com"
+        class="border-2 border-white px-8 py-4 rounded-xl font-semibold"
+      >
+        Send Email
+      </a>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.querySelector("form");
+      if (!form) return;
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        alert(
+          "Thank you! Your message has been sent. We will respond within 24 hours."
+        );
+      });
+    });
+  </script>
+</MainLayout>

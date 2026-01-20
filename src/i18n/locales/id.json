@@ -9,24 +9,33 @@
     "blog": "Blog",
     "about": "Tentang Kami",
     "donate": "Donasi",
-    "contact": "Kontak"
+    "contact": "Kontak",
+    "viewAllFeatures": "Lihat Semua Fitur",
+    "utility": {
+      "title": "Kajian, Halal & Masjid",
+      "description": "Temukan kajian, resto halal, dan masjid"
+    },
+    "mobile": {
+      "features": "Fitur",
+      "pages": "Halaman"
+    }
   },
   "features": {
     "prayerTime": {
-      "title": "Jadwal Sholat & Qibla",
-      "description": "Jadwal sholat yang akurat dan kompas Qibla untuk membantu ibadah Anda"
+      "title": "Prayer Time & Qibla",
+      "description": "Waktu sholat akurat dan kompas Qibla"
     },
     "quran": {
       "title": "Al-Qur'an & Terjemahan",
-      "description": "Baca Al-Qur'an dengan terjemahan dan audio yang berkualitas"
+      "description": "Baca Al-Qur'an dengan audio berkualitas"
     },
     "hadith": {
       "title": "Hadits & Doa Harian",
-      "description": "Hadits dan doa harian untuk menambah keimanan"
+      "description": "Hadits dan doa untuk memperkuat iman"
     },
     "asmaulHusna": {
       "title": "Asmaul Husna",
-      "description": "Pelajari 99 nama Allah yang indah"
+      "description": "99 nama Allah yang indah"
     },
     "kajian": {
       "title": "Kajian & Masjid",
@@ -34,7 +43,94 @@
     },
     "tracker": {
       "title": "Prayer Tracker",
-      "description": "Pantau dan catat ibadah harian Anda"
+      "description": "Pantau dan catat ibadah harian"
+    },
+    "utility": {
+      "title": "Kajian, Halal & Masjid",
+      "description": "Temukan tempat ibadah"
+    }
+  },
+  "home": {
+    "hero": {
+      "badge": "Aplikasi Islami Terlengkap",
+      "title": "IbadahApp",
+      "titleMobile": "Mobile",
+      "subtitle": "Aplikasi mobile Islami yang memudahkan ibadah harian Anda dengan fitur lengkap dan akurat.",
+      "description": "Jadwal sholat, Al-Qur'an, Asmaul Husna, dan berbagai fitur ibadah lainnya dalam satu aplikasi yang mudah digunakan.",
+      "appStore": "Download di App Store",
+      "playStore": "Download di Play Store",
+      "stats": {
+        "asmaulHusna": "Asmaul Husna",
+        "prayerTime": "Jadwal Sholat",
+        "barakah": "Barakah"
+      }
+    },
+    "welcome": {
+      "title": "Selamat Datang di",
+      "titleHighlight": "Masjid Digital",
+      "titleSuffix": "Kami",
+      "description": "Di era digital ini, kami menghadirkan ilmu dan ibadah Islam lebih dekat dengan Anda. Platform kami menggabungkan nilai-nilai Islam tradisional dengan teknologi modern untuk menciptakan pengalaman belajar yang menarik dan bermakna.",
+      "cards": {
+        "authentic": {
+          "title": "Ilmu yang Autentik",
+          "description": "Belajar dari sumber terpercaya dan ajaran Islam yang autentik"
+        },
+        "modern": {
+          "title": "Teknologi Modern",
+          "description": "Rasakan pembelajaran Islam dengan fitur digital terkini"
+        },
+        "community": {
+          "title": "Komunitas",
+          "description": "Berinteraksi dengan sesama muslim dan tumbuh bersama dalam iman"
+        }
+      }
+    },
+    "featuresPreview": {
+      "title": "Fitur",
+      "titleHighlight": "Unggulan",
+      "description": "Temukan berbagai alat komprehensif yang dirancang untuk meningkatkan perjalanan Islami dan ibadah harian Anda",
+      "prayerTime": {
+        "badge": "Fitur Utama",
+        "title": "Jadwal Sholat &",
+        "titleHighlight": "Kompas Qibla",
+        "description": "Jadwal sholat yang akurat berdasarkan lokasi Anda dengan kompas Qibla yang presisi untuk memandu arah sholat yang benar.",
+        "features": {
+          "realtime": "Update real-time berdasarkan lokasi GPS",
+          "qibla": "Kompas Qibla dengan akurasi tinggi",
+          "notification": "Notifikasi pengingat waktu sholat"
+        },
+        "button": "Lihat Detail Fitur"
+      },
+      "quran": {
+        "badge": "Fitur Unggulan",
+        "title": "Pembaca",
+        "titleHighlight": "Al-Qur'an",
+        "description": "Baca dan dengarkan Al-Qur'an dengan terjemahan yang akurat dan audio berkualitas tinggi dari berbagai qari terbaik.",
+        "features": {
+          "audio": "Audio HD dari qari terpilih",
+          "translation": "Terjemahan bahasa Indonesia",
+          "bookmark": "Bookmark dan catatan pribadi"
+        },
+        "button": "Lihat Detail Fitur"
+      },
+      "hadith": {
+        "badge": "Konten Harian",
+        "title": "Hadits &",
+        "titleHighlight": "Doa Harian",
+        "description": "Dapatkan hadits dan doa harian yang terpercaya untuk memperkuat keimanan dan mendekatkan diri kepada Allah SWT.",
+        "features": {
+          "daily": "Update konten harian otomatis",
+          "trusted": "Sumber hadits terpercaya",
+          "arabic": "Teks Arab dan terjemahan"
+        },
+        "button": "Lihat Detail Fitur"
+      }
+    },
+    "cta": {
+      "title": "Mulai Perjalanan Islami Anda Hari Ini",
+      "description": "Bergabunglah dengan ribuan muslim yang sudah menggunakan platform kami untuk meningkatkan pengalaman ibadah dan pembelajaran mereka.",
+      "explore": "Jelajahi Semua Fitur",
+      "contact": "Hubungi Kami"
     }
   }
 }

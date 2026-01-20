@@ -1,0 +1,189 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import PrayerTimeCard from "../../components/features/PrayerTimeCard.astro";
+import QuranFeatureCard from "../../components/features/QuranFeatureCard.astro";
+import DailyContentCard from "../../components/features/DailyContentCard.astro";
+import AsmaulHusnaGrid from "../../components/features/AsmaulHusnaGrid.astro";
+import UtilityFeature from "../../components/features/UtilityFeature.astro";
+---
+
+<MainLayout title="Features - Islamic Learning & Activities Platform">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl font-bold text-foreground mb-4">
+        Application Features
+      </h1>
+      <p class="text-xl text-secondary">
+        Explore all features available in our Islamic learning and lifestyle
+        application
+      </p>
+    </div>
+
+    <!-- Features Showcase -->
+    <div class="space-y-16">
+      <!-- Prayer Time & Qibla -->
+      <section id="prayer-time">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Prayer Time & Qibla
+          </h2>
+          <p class="text-lg text-secondary">
+            Accurate prayer times and a Qibla compass to support your worship
+          </p>
+        </div>
+        <PrayerTimeCard />
+      </section>
+
+      <!-- Quran Feature -->
+      <section id="quran">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Qur'an & Translation
+          </h2>
+          <p class="text-lg text-secondary">
+            Read the Qur'an with clear translations and high-quality audio
+          </p>
+        </div>
+        <QuranFeatureCard />
+      </section>
+
+      <!-- Daily Content -->
+      <section id="hadith">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Daily Hadith & Supplications
+          </h2>
+          <p class="text-lg text-secondary">
+            Daily hadith and prayers to strengthen your faith
+          </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <DailyContentCard
+            type="hadith"
+            title="Hadith of the Day"
+            content="Indeed, Allah does not look at your appearance or wealth, but He looks at your hearts and deeds."
+            source="Narrated by Muslim"
+            arabic="إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ"
+          />
+          <DailyContentCard
+            type="prayer"
+            title="Prayer of the Day"
+            content="Our Lord, grant us goodness in this world and goodness in the Hereafter, and protect us from the punishment of the Fire."
+            source="Al-Baqarah: 201"
+            arabic="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+          />
+        </div>
+      </section>
+
+      <!-- Asmaul Husna -->
+      <section id="asmaul-husna">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Asmaul Husna
+          </h2>
+          <p class="text-lg text-secondary">
+            Learn the 99 Beautiful Names of Allah
+          </p>
+        </div>
+        <AsmaulHusnaGrid showCount={6} />
+      </section>
+
+      <!-- Utility Features -->
+      <section id="utility">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Discover Near You
+          </h2>
+          <p class="text-lg text-secondary">
+            Islamic lectures, halal restaurants, and nearby mosques
+          </p>
+        </div>
+        <UtilityFeature activeTab="kajian" />
+      </section>
+
+      <!-- Prayer Tracker -->
+      <section id="tracker">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Prayer Tracker
+          </h2>
+          <p class="text-lg text-secondary">
+            Track and record your daily worship activities
+          </p>
+        </div>
+        <div class="bg-gradient-to-br from-accent/5 to-accent/10 rounded-2xl p-8 border border-accent/20">
+          <div class="text-center">
+            <h3 class="text-2xl font-bold text-foreground mb-4">
+              Monitor Your Daily Worship
+            </h3>
+            <p class="text-secondary mb-6 max-w-2xl mx-auto">
+              The Prayer Tracker helps you record and monitor your worship
+              consistency. With detailed statistics, you can track your
+              spiritual progress and stay motivated to improve.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ask a Scholar -->
+      <section id="tanya-ustadz">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Ask a Scholar
+          </h2>
+          <p class="text-lg text-secondary">
+            Ask questions about Islam and receive answers from qualified scholars
+          </p>
+        </div>
+      </section>
+
+      <!-- Tajwid -->
+      <section id="tajwid">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Tajwid
+          </h2>
+          <p class="text-lg text-secondary">
+            Learn the rules of Tajwid to recite the Qur'an correctly
+          </p>
+        </div>
+      </section>
+
+      <!-- Hijri Calendar -->
+      <section id="kalender-hijriyah">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Hijri Calendar
+          </h2>
+          <p class="text-lg text-secondary">
+            Track important dates in the Islamic calendar
+          </p>
+        </div>
+      </section>
+
+      <!-- Ebook -->
+      <section id="ebook">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Islamic Ebooks
+          </h2>
+          <p class="text-lg text-secondary">
+            A collection of Islamic ebooks to expand your knowledge
+          </p>
+        </div>
+      </section>
+
+      <!-- Additional Features -->
+      <section id="additional-features">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-foreground mb-4">
+            Additional Features
+          </h2>
+          <p class="text-lg text-secondary">
+            More complete tools to support your Islamic lifestyle
+          </p>
+        </div>
+      </section>
+    </div>
+  </div>
+</MainLayout>

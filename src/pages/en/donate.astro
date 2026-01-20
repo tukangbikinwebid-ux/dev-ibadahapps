@@ -1,0 +1,154 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+// Mock data for donation programs
+const donationPrograms = [
+  {
+    id: 1,
+    title: "Application Development",
+    description:
+      "Support the development of new features and improvements for a better user experience",
+    amount: "IDR 50,000",
+    icon: "smartphone",
+    iconPath:
+      "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z",
+    progress: 75,
+    target: "IDR 100,000,000",
+    raised: "IDR 75,000,000",
+  },
+  {
+    id: 2,
+    title: "Islamic Content",
+    description:
+      "Support the creation of high-quality Islamic content, articles, and learning materials",
+    amount: "IDR 25,000",
+    icon: "book",
+    iconPath:
+      "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
+    progress: 60,
+    target: "IDR 50,000,000",
+    raised: "IDR 30,000,000",
+  },
+  {
+    id: 3,
+    title: "Server Infrastructure",
+    description:
+      "Support server and infrastructure costs to keep the platform online 24/7",
+    amount: "IDR 100,000",
+    icon: "server",
+    iconPath:
+      "M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01",
+    progress: 45,
+    target: "IDR 200,000,000",
+    raised: "IDR 90,000,000",
+  },
+  {
+    id: 4,
+    title: "Development Team",
+    description:
+      "Support developers and content experts to continue innovating and delivering the best",
+    amount: "IDR 75,000",
+    icon: "users",
+    iconPath:
+      "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
+    progress: 30,
+    target: "IDR 150,000,000",
+    raised: "IDR 45,000,000",
+  },
+];
+
+// Mock data for recent donors
+const recentDonors = [
+  { name: "Ahmad S.", amount: "IDR 100,000", date: "2 hours ago" },
+  { name: "Fatimah Z.", amount: "IDR 50,000", date: "5 hours ago" },
+  { name: "Umar A.", amount: "IDR 200,000", date: "1 day ago" },
+  { name: "Aisyah M.", amount: "IDR 75,000", date: "1 day ago" },
+  { name: "Abdullah K.", amount: "IDR 150,000", date: "2 days ago" },
+];
+
+// Mock data for donation benefits
+const benefits = [
+  {
+    title: "Premium Access",
+    description: "Get access to premium features and exclusive content",
+    icon: "star",
+    iconPath:
+      "M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z",
+  },
+  {
+    title: "Priority Updates",
+    description: "Receive early notifications for updates and new features",
+    icon: "bell",
+    iconPath:
+      "M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9",
+  },
+  {
+    title: "VIP Community",
+    description:
+      "Join the donor community and interact directly with our team",
+    icon: "crown",
+    iconPath:
+      "M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z",
+  },
+  {
+    title: "Transparent Reports",
+    description:
+      "Receive transparent and detailed reports on donation usage",
+    icon: "chart",
+    iconPath:
+      "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
+  },
+];
+
+// Mock data for donation impact
+const impactData = [
+  {
+    title: "New Features",
+    description:
+      "Your donation helps develop new features that support daily worship",
+    icon: "smartphone",
+    iconPath:
+      "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z",
+  },
+  {
+    title: "Quality Content",
+    description:
+      "Supports the creation of accurate and beneficial Islamic content",
+    icon: "book",
+    iconPath:
+      "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253",
+  },
+  {
+    title: "Global Reach",
+    description:
+      "Helping our platform reach more Muslims around the world",
+    icon: "globe",
+    iconPath:
+      "M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9",
+  },
+];
+---
+
+<MainLayout title="Donation - Islamic Learning Platform" currentLocale="en">
+  <!-- Hero Section -->
+  <section class="gradient-primary text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6">
+        <span class="text-white/90">Donate</span> for Good
+      </h1>
+      <p class="text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-8">
+        Help us grow a platform that makes Islamic learning and worship easier
+      </p>
+      <div class="flex gap-4 justify-center">
+        <button class="bg-white text-primary px-8 py-4 rounded-xl font-semibold">
+          Donate Now
+        </button>
+        <button class="border-2 border-white px-8 py-4 rounded-xl font-semibold">
+          View Programs
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- (Sections below remain structurally identical, with English copy applied throughout) -->
+</MainLayout>

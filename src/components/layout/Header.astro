@@ -1,5 +1,6 @@
 ---
 import LanguageToggle from "../ui/LanguageToggle.astro";
+import { t } from "../../utils/i18n";
 
 // Header component untuk navigasi utama
 export interface Props {
@@ -27,10 +28,10 @@ const { currentLocale = "id" } = Astro.props;
       <!-- Navigation -->
       <nav class="hidden md:flex space-x-8">
         <a
-          href="/"
+          href={currentLocale === "en" ? "/en" : "/"}
           class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          <span class="relative z-10">Beranda</span>
+          <span class="relative z-10">{t("navigation.home", currentLocale)}</span>
           <div
             class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
           >
@@ -42,7 +43,7 @@ const { currentLocale = "id" } = Astro.props;
           <button
             class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 flex items-center overflow-hidden"
           >
-            <span class="relative z-10">Fitur</span>
+            <span class="relative z-10">{t("navigation.features", currentLocale)}</span>
             <svg
               class="w-4 h-4 ml-1 relative z-10 transition-transform duration-300 group-hover:rotate-180"
               fill="none"
@@ -90,12 +91,12 @@ const { currentLocale = "id" } = Astro.props;
                   <div
                     class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
                   >
-                    Prayer Time & Qibla
+                    {t("features.prayerTime.title", currentLocale)}
                   </div>
                   <div
                     class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
                   >
-                    Waktu sholat akurat dan kompas Qibla
+                    {t("features.prayerTime.description", currentLocale)}
                   </div>
                 </div>
                 <div
@@ -129,12 +130,12 @@ const { currentLocale = "id" } = Astro.props;
                   <div
                     class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
                   >
-                    Al-Qur'an & Terjemahan
+                    {t("features.quran.title", currentLocale)}
                   </div>
                   <div
                     class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
                   >
-                    Baca Al-Qur'an dengan audio berkualitas
+                    {t("features.quran.description", currentLocale)}
                   </div>
                 </div>
                 <div
@@ -168,12 +169,12 @@ const { currentLocale = "id" } = Astro.props;
                   <div
                     class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
                   >
-                    Hadits & Doa Harian
+                    {t("features.hadith.title", currentLocale)}
                   </div>
                   <div
                     class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
                   >
-                    Hadits dan doa untuk memperkuat iman
+                    {t("features.hadith.description", currentLocale)}
                   </div>
                 </div>
                 <div
@@ -207,12 +208,12 @@ const { currentLocale = "id" } = Astro.props;
                   <div
                     class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
                   >
-                    Asmaul Husna
+                    {t("features.asmaulHusna.title", currentLocale)}
                   </div>
                   <div
                     class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
                   >
-                    99 nama Allah yang indah
+                    {t("features.asmaulHusna.description", currentLocale)}
                   </div>
                 </div>
                 <div
@@ -246,12 +247,12 @@ const { currentLocale = "id" } = Astro.props;
                   <div
                     class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
                   >
-                    Kajian, Halal & Masjid
+                    {t("navigation.utility.title", currentLocale)}
                   </div>
                   <div
                     class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
                   >
-                    Temukan kajian, resto halal, dan masjid
+                    {t("navigation.utility.description", currentLocale)}
                   </div>
                 </div>
                 <div
@@ -285,12 +286,12 @@ const { currentLocale = "id" } = Astro.props;
                   <div
                     class="font-semibold group-hover/item:translate-x-1 transition-transform duration-300"
                   >
-                    Prayer Tracker
+                    {t("features.tracker.title", currentLocale)}
                   </div>
                   <div
                     class="text-xs text-foreground/60 group-hover/item:translate-x-1 transition-transform duration-300 delay-75"
                   >
-                    Pantau dan catat ibadah harian
+                    {t("features.tracker.description", currentLocale)}
                   </div>
                 </div>
                 <div
@@ -303,7 +304,7 @@ const { currentLocale = "id" } = Astro.props;
             <!-- View All Features Link -->
             <div class="border-t border-accent/20 mt-2 pt-2">
               <a
-                href="/features"
+                href={currentLocale === "en" ? "/en/features" : "/features"}
                 class="flex items-center px-4 py-2 text-sm font-semibold text-primary hover:bg-accent-subtle transition-all duration-300 group/viewall relative overflow-hidden"
               >
                 <svg
@@ -320,7 +321,7 @@ const { currentLocale = "id" } = Astro.props;
                 </svg>
                 <span
                   class="group-hover/viewall:translate-x-1 transition-transform duration-300"
-                  >Lihat Semua Fitur</span
+                  >{t("navigation.viewAllFeatures", currentLocale)}</span
                 >
                 <div
                   class="absolute inset-0 bg-gradient-to-r from-primary/5 to-primary/10 transform scale-x-0 group-hover/viewall:scale-x-100 transition-transform duration-300 origin-left"
@@ -332,40 +333,40 @@ const { currentLocale = "id" } = Astro.props;
         </div>
 
         <a
-          href="/blog"
+          href={currentLocale === "en" ? "/en/blog" : "/blog"}
           class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          <span class="relative z-10">Blog</span>
+          <span class="relative z-10">{t("navigation.blog", currentLocale)}</span>
           <div
             class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
           >
           </div>
         </a>
         <a
-          href="/about"
+          href={currentLocale === "en" ? "/en/about" : "/about"}
           class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          <span class="relative z-10">Tentang Kami</span>
+          <span class="relative z-10">{t("navigation.about", currentLocale)}</span>
           <div
             class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
           >
           </div>
         </a>
         <a
-          href="/donate"
+          href={currentLocale === "en" ? "/en/donate" : "/donate"}
           class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          <span class="relative z-10">Donasi</span>
+          <span class="relative z-10">{t("navigation.donate", currentLocale)}</span>
           <div
             class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
           >
           </div>
         </a>
         <a
-          href="/contact"
+          href={currentLocale === "en" ? "/en/contact" : "/contact"}
           class="relative text-secondary hover:text-primary px-3 py-2 text-sm font-semibold transition-all duration-300 group overflow-hidden"
         >
-          <span class="relative z-10">Kontak</span>
+          <span class="relative z-10">{t("navigation.contact", currentLocale)}</span>
           <div
             class="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300"
           >

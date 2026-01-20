@@ -9,24 +9,33 @@
     "blog": "Blog",
     "about": "About Us",
     "donate": "Donate",
-    "contact": "Contact"
+    "contact": "Contact",
+    "viewAllFeatures": "View All Features",
+    "utility": {
+      "title": "Lectures, Halal & Mosques",
+      "description": "Find lectures, halal restaurants, and mosques"
+    },
+    "mobile": {
+      "features": "Features",
+      "pages": "Pages"
+    }
   },
   "features": {
     "prayerTime": {
-      "title": "Prayer Times & Qibla",
-      "description": "Accurate prayer times and Qibla compass to assist your worship"
+      "title": "Prayer Time & Qibla",
+      "description": "Accurate prayer times and Qibla compass"
     },
     "quran": {
       "title": "Quran & Translation",
-      "description": "Read the Quran with quality translations and audio"
+      "description": "Read the Quran with quality audio"
     },
     "hadith": {
       "title": "Daily Hadith & Prayers",
-      "description": "Daily hadith and prayers to strengthen your faith"
+      "description": "Hadith and prayers to strengthen faith"
     },
     "asmaulHusna": {
       "title": "Asmaul Husna",
-      "description": "Learn the 99 beautiful names of Allah"
+      "description": "99 beautiful names of Allah"
     },
     "kajian": {
       "title": "Lectures & Mosques",
@@ -34,7 +43,94 @@
     },
     "tracker": {
       "title": "Prayer Tracker",
-      "description": "Track and record your daily worship"
+      "description": "Track and record daily worship"
+    },
+    "utility": {
+      "title": "Lectures, Halal & Mosques",
+      "description": "Find places of worship"
+    }
+  },
+  "home": {
+    "hero": {
+      "badge": "Complete Islamic App",
+      "title": "IbadahApp",
+      "titleMobile": "Mobile",
+      "subtitle": "An Islamic mobile app that makes your daily worship easier with complete and accurate features.",
+      "description": "Prayer times, Quran, Asmaul Husna, and various other worship features in one easy-to-use app.",
+      "appStore": "Download on App Store",
+      "playStore": "Download on Play Store",
+      "stats": {
+        "asmaulHusna": "Asmaul Husna",
+        "prayerTime": "Prayer Times",
+        "barakah": "Blessings"
+      }
+    },
+    "welcome": {
+      "title": "Welcome to Our",
+      "titleHighlight": "Digital Mosque",
+      "titleSuffix": "",
+      "description": "In this digital era, we bring Islamic knowledge and worship closer to you. Our platform combines traditional Islamic values with modern technology to create an engaging and meaningful learning experience.",
+      "cards": {
+        "authentic": {
+          "title": "Authentic Knowledge",
+          "description": "Learn from trusted sources and authentic Islamic teachings"
+        },
+        "modern": {
+          "title": "Modern Technology",
+          "description": "Experience Islamic learning with cutting-edge digital features"
+        },
+        "community": {
+          "title": "Community",
+          "description": "Connect with fellow Muslims and grow together in faith"
+        }
+      }
+    },
+    "featuresPreview": {
+      "title": "Featured",
+      "titleHighlight": "Features",
+      "description": "Discover comprehensive tools designed to enhance your Islamic journey and daily worship",
+      "prayerTime": {
+        "badge": "Main Feature",
+        "title": "Prayer Times &",
+        "titleHighlight": "Qibla Compass",
+        "description": "Accurate prayer times based on your location with a precise Qibla compass to guide you in the correct prayer direction.",
+        "features": {
+          "realtime": "Real-time updates based on GPS location",
+          "qibla": "High-accuracy Qibla compass",
+          "notification": "Prayer time reminder notifications"
+        },
+        "button": "View Feature Details"
+      },
+      "quran": {
+        "badge": "Featured Feature",
+        "title": "Quran",
+        "titleHighlight": "Reader",
+        "description": "Read and listen to the Quran with accurate translations and high-quality audio from the best reciters.",
+        "features": {
+          "audio": "HD audio from selected reciters",
+          "translation": "Indonesian translation",
+          "bookmark": "Bookmarks and personal notes"
+        },
+        "button": "View Feature Details"
+      },
+      "hadith": {
+        "badge": "Daily Content",
+        "title": "Daily Hadith &",
+        "titleHighlight": "Prayers",
+        "description": "Get trusted daily hadith and prayers to strengthen your faith and draw closer to Allah SWT.",
+        "features": {
+          "daily": "Automatic daily content updates",
+          "trusted": "Trusted hadith sources",
+          "arabic": "Arabic text and translation"
+        },
+        "button": "View Feature Details"
+      }
+    },
+    "cta": {
+      "title": "Start Your Islamic Journey Today",
+      "description": "Join thousands of Muslims who are already using our platform to enhance their worship and learning experience.",
+      "explore": "Explore All Features",
+      "contact": "Contact Us"
     }
   }
 }
