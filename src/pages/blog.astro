@@ -91,7 +91,9 @@ const categories = categoryJson.data.data;
               </h3>
 
               <p class="text-secondary text-sm line-clamp-3">
-                {post.content.replace(/<[^>]+>/g, "").slice(0, 120)}...
+                {typeof post.content === "string"
+                  ? post.content.replace(/<[^>]+>/g, "").slice(0, 120)
+                  : ""}
               </p>
 
               <p class="text-xs text-secondary mt-4">
