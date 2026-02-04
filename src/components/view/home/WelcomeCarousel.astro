@@ -1,13 +1,72 @@
 ---
 /* ===========================
+   DEFAULT DATA (FALLBACK)
+=========================== */
+const defaultTestimonies = [
+  {
+    id: "default-ferdy",
+    name: "Ferdy Hasan",
+    institution: "Artis, Pembawa Acara dan Penyiar Radio - Indonesia",
+    image: null, // Image null akan memicu generate inisial (FH)
+    message: `
+      <p>Bismillah</p>
+      <p>Assalamu’alaikum Warohmatullahi Wabarokatuh</p>
+      <br>
+      <p>Saya merasa sangat bangga karena di tengah lingkungan tempat kami tinggal, ada Fayka, anak muda, seorang mahasiswi yang telah berhasil menghadirkan sebuah aplikasi ibadah untuk umat Muslim, dengan sangat lengkap, modern, dan sangat relevan dengan kebutuhan kita di masa sekarang ini.</p>
+      <br>
+      <p>Melalui aplikasi ini, umat muslim dimudahkan untuk menjaga kedekatan dengan Allah SWT, mulai dari jadwal sholat, Al-Qur’an beserta terjemahannya, hingga pemantauan progres ibadah seperti sholat dan tilawah. Tersedia pula penunjuk arah kiblat, pembelajaran tajwid, kumpulan hadis shahih dan hadis harian, serta doa-doa dan dzikir pagi petang lengkap dengan Asmaul Husna.</p>
+      <br>
+      <p>Lebih dari itu, aplikasi ini juga menghadirkan banyak audio kajian Islam, informasi tempat makan halal, fitur sedekah dan wakaf, pencarian masjid dan musholla terdekat, kalender Hijriyah, tasbih digital, kalkulator zakat dan waris, hingga konsultasi dengan ustadz.</p>
+      <br>
+      <p>Ini bukan sekadar karya teknologi, melainkan wujud dakwah di era digital. Satu ikhtiar nyata anak muda dalam menghadirkan kemudahan beribadah bagi umat. Semoga langkah baik ini menjadi amal jariyah, menginspirasi generasi muda lainnya, dan membawa keberkahan bagi kita semua.</p>
+      <br>
+      <p>Wassalamu’alaikum warahmatullahi wabarakatuh.</p>
+    `,
+    translations: [
+      {
+        locale: "id",
+        message: `
+          <p>Bismillah</p>
+          <p>Assalamu’alaikum Warohmatullahi Wabarokatuh</p>
+          <br>
+          <p>Saya merasa sangat bangga karena di tengah lingkungan tempat kami tinggal, ada Fayka, anak muda, seorang mahasiswi yang telah berhasil menghadirkan sebuah aplikasi ibadah untuk umat Muslim, dengan sangat lengkap, modern, dan sangat relevan dengan kebutuhan kita di masa sekarang ini.</p>
+          <br>
+          <p>Melalui aplikasi ini, umat muslim dimudahkan untuk menjaga kedekatan dengan Allah SWT, mulai dari jadwal sholat, Al-Qur’an beserta terjemahannya, hingga pemantauan progres ibadah seperti sholat dan tilawah. Tersedia pula penunjuk arah kiblat, pembelajaran tajwid, kumpulan hadis shahih dan hadis harian, serta doa-doa dan dzikir pagi petang lengkap dengan Asmaul Husna.</p>
+          <br>
+          <p>Lebih dari itu, aplikasi ini juga menghadirkan banyak audio kajian Islam, informasi tempat makan halal, fitur sedekah dan wakaf, pencarian masjid dan musholla terdekat, kalender Hijriyah, tasbih digital, kalkulator zakat dan waris, hingga konsultasi dengan ustadz.</p>
+          <br>
+          <p>Ini bukan sekadar karya teknologi, melainkan wujud dakwah di era digital. Satu ikhtiar nyata anak muda dalam menghadirkan kemudahan beribadah bagi umat. Semoga langkah baik ini menjadi amal jariyah, menginspirasi generasi muda lainnya, dan membawa keberkahan bagi kita semua.</p>
+          <br>
+          <p>Wassalamu’alaikum warahmatullahi wabarakatuh.</p>
+        `
+      }
+    ]
+  }
+];
+
+/* ===========================
    FETCH TESTIMONIS (SSR)
 =========================== */
 const locale = "id"; // bisa ganti dari props / global
-const res = await fetch(
-  "https://cms.ibadahapps.com/api/v1/public/testimonis?paginate=10&page=1"
-);
-const json = await res.json();
-const testimonies = json.data?.data ?? [];
+let testimonies = [];
+
+try {
+  const res = await fetch(
+    "https://cms.ibadahapps.com/api/v1/public/testimonis?paginate=10&page=1"
+  );
+  
+  if (res.ok) {
+    const json = await res.json();
+    testimonies = json.data?.data ?? [];
+  }
+} catch (error) {
+  console.error("Gagal mengambil data testimoni:", error);
+}
+
+// LOGIKA PENTING: Jika data API kosong atau error, gunakan default (Ferdy Hasan)
+if (testimonies.length === 0) {
+  testimonies = defaultTestimonies;
+}
 
 /* ===========================
    HELPERS
@@ -32,7 +91,6 @@ function getInitials(name = "") {
 <div class="welcome-carousel-container py-20 relative overflow-hidden">
   <div class="max-w-7xl mx-auto px-4 relative">
 
-    <!-- HEADER -->
     <div class="text-center mb-16">
       <div
         class="inline-flex items-center px-4 py-2 bg-accent/10 rounded-full text-accent text-sm font-medium mb-6"
@@ -47,7 +105,6 @@ function getInitials(name = "") {
       </p>
     </div>
 
-    <!-- CAROUSEL -->
     <div class="overflow-hidden rounded-3xl">
       <div
         id="carousel-track"
@@ -58,7 +115,6 @@ function getInitials(name = "") {
             <div
               class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-accent/20 min-h-[560px] flex flex-col"
             >
-              <!-- QUOTE -->
               <div class="text-center mb-6">
                 <svg
                   class="w-10 h-10 mx-auto text-accent/40"
@@ -71,12 +127,10 @@ function getInitials(name = "") {
                 </svg>
               </div>
 
-              <!-- MESSAGE -->
               <div class="prose prose-sm max-w-none text-secondary text-center flex-grow">
                 <div set:html={getMessage(t)} />
               </div>
 
-              <!-- AUTHOR -->
               <div class="mt-8 text-center">
                 {t.image ? (
                   <img
@@ -101,7 +155,6 @@ function getInitials(name = "") {
       </div>
     </div>
 
-    <!-- CONTROLS -->
     <div class="flex justify-center items-center mt-8 space-x-4">
       <button id="prev" class="nav-btn">‹</button>
 
@@ -158,21 +211,26 @@ function getInitials(name = "") {
   const total = dots.length;
 
   function update() {
+    if (!track) return;
     track.style.transform = `translateX(-${index * 100}%)`;
     dots.forEach((d, i) =>
       d.classList.toggle("active", i === index)
     );
   }
 
-  next.onclick = () => {
-    index = (index + 1) % total;
-    update();
-  };
+  if (next) {
+    next.onclick = () => {
+      index = (index + 1) % total;
+      update();
+    };
+  }
 
-  prev.onclick = () => {
-    index = (index - 1 + total) % total;
-    update();
-  };
+  if (prev) {
+    prev.onclick = () => {
+      index = (index - 1 + total) % total;
+      update();
+    };
+  }
 
   dots.forEach((d) =>
     d.addEventListener("click", () => {
@@ -181,6 +239,13 @@ function getInitials(name = "") {
     })
   );
 
-  setInterval(next.onclick, 10000);
+  // Auto slide hanya jika ada tombol next
+  if (next) {
+    setInterval(() => {
+        index = (index + 1) % total;
+        update();
+    }, 10000);
+  }
+  
   update();
 </script>
