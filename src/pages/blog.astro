@@ -1,13 +1,23 @@
 ---
+// 1. WAJIB: Paksa halaman ini dirender di server agar bisa baca parameter URL (?category_id=...)
+export const prerender = false;
+
 import MainLayout from "../layouts/MainLayout.astro";
 
 const API_BASE = "https://cms.ibadahapps.com/api/v1/public";
 
+// Ambil parameter dari URL browser
 const page = Number(Astro.url.searchParams.get("page") ?? 1);
 const categoryId = Astro.url.searchParams.get("category_id") ?? "";
 
+// Construct URL API
+// Pastikan API Anda memang menerima parameter 'category_id'. 
+// Jika API menggunakan nama lain (misal: 'category'), ubah di sini.
 const articleUrl = `${API_BASE}/article?paginate=10&page=${page}${categoryId ? `&category_id=${categoryId}` : ""}`;
 const categoryUrl = `${API_BASE}/article/categories?paginate=10&page=1`;
+
+// Debugging: Cek di terminal server apakah URL yang di-fetch sudah benar
+console.log("Fetching Articles from:", articleUrl);
 
 const [articleRes, categoryRes] = await Promise.all([
   fetch(articleUrl),
@@ -23,14 +33,29 @@ const categoryJson = await categoryRes.json();
 
 const articles = articleJson.data.data;
 const pagination = articleJson.data;
-
 const categories = categoryJson.data.data;
 
+// Helper function untuk memperbaiki Link Pagination dari API
+// API biasanya mengembalikan link absolut (https://api.com...), kita harus ubah jadi link internal (/blog...)
+function formatPaginationUrl(apiUrl) {
+  if (!apiUrl) return null;
+  try {
+    const urlObj = new URL(apiUrl);
+    const params = new URLSearchParams(urlObj.search);
+    
+    // Pertahankan category_id jika sedang aktif
+    if (categoryId && !params.has('category_id')) {
+        params.append('category_id', categoryId);
+    }
+    
+    return `/blog?${params.toString()}`;
+  } catch (e) {
+    return "#";
+  }
+}
 ---
 
-
 <MainLayout title="Blog - Media Belajar dan Berkegiatan" currentLocale="id">
-  <!-- Header Section -->
   <section class="gradient-primary text-white py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center">
@@ -43,161 +68,110 @@ const categories = categoryJson.data.data;
     </div>
   </section>
 
-  <!-- Category Filter -->
   <section class="py-8 bg-secondary border-b">
-    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-2">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-3">
       <a
         href="/blog"
-        class="px-4 py-2 rounded-full text-sm font-medium bg-primary text-white"
+        class={`px-6 py-2 rounded-full text-sm font-medium transition-colors border ${
+          !categoryId
+            ? "bg-[#7A6233] text-white border-[#7A6233]"
+            : "bg-white text-gray-600 border-gray-200 hover:bg-[#7A6233]/10 hover:text-[#7A6233]"
+        }`}
       >
         All
       </a>
 
       {
-        categories.map((cat) => (
-          <a
-            href={`/blog?category_id=${cat.id}`}
-            class="px-4 py-2 rounded-full text-sm font-medium bg-white border border-accent/20 hover:bg-primary/10"
-          >
-            {cat.name}
-          </a>
-        ))
+        categories.map((cat) => {
+          const isActive = categoryId === String(cat.id);
+          return (
+            <a
+              href={`/blog?category_id=${cat.id}`}
+              class={`px-6 py-2 rounded-full text-sm font-medium transition-colors border ${
+                isActive
+                  ? "bg-[#7A6233] text-white border-[#7A6233]"
+                  : "bg-white text-gray-600 border-gray-200 hover:bg-[#7A6233]/10 hover:text-[#7A6233]"
+              }`}
+            >
+              {cat.name}
+            </a>
+          );
+        })
       }
     </div>
   </section>
 
-
-  <!-- Blog Posts Grid -->
   <section class="py-16 bg-secondary">
     <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
       {
-        articles.map((post) => (
-          <article class="bg-white rounded-xl shadow border border-accent/20 overflow-hidden">
-            <img
-              src={post.image}
-              alt={post.title}
-              class="w-full h-48 object-cover"
-            />
+        articles.length > 0 ? (
+            articles.map((post) => (
+            <article class="bg-white rounded-xl shadow border border-accent/20 overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <img
+                src={post.image}
+                alt={post.title}
+                class="w-full h-48 object-cover"
+                />
 
-            <div class="p-6">
-              <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
-                {post.category.name}
-              </span>
+                <div class="p-6">
+                <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                    {post.category.name}
+                </span>
 
-              <h3 class="text-xl font-bold mt-3 mb-2">
-                <a href={`/blog/${post.id}`} class="hover:text-primary">
-                  {post.title}
-                </a>
-              </h3>
+                <h3 class="text-xl font-bold mt-3 mb-2">
+                    <a href={`/blog/${post.id}`} class="hover:text-primary transition-colors">
+                    {post.title}
+                    </a>
+                </h3>
 
-              <p class="text-secondary text-sm line-clamp-3">
-                {typeof post.content === "string"
-                  ? post.content.replace(/<[^>]+>/g, "").slice(0, 120)
-                  : ""}
-              </p>
+                <p class="text-secondary text-sm line-clamp-3">
+                    {typeof post.content === "string"
+                    ? post.content.replace(/<[^>]+>/g, "").slice(0, 120)
+                    : ""}
+                </p>
 
-              <p class="text-xs text-secondary mt-4">
-                {new Date(post.published_at).toLocaleDateString("id-ID")}
-              </p>
+                <p class="text-xs text-secondary mt-4">
+                    {new Date(post.published_at).toLocaleDateString("id-ID", {
+                        year: 'numeric', month: 'long', day: 'numeric'
+                    })}
+                </p>
+                </div>
+            </article>
+            ))
+        ) : (
+            <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
+                <p class="text-xl text-gray-500 font-semibold">Tidak ada artikel ditemukan</p>
+                <p class="text-gray-400 mt-2">Coba pilih kategori lain atau kembali ke <a href="/blog" class="text-primary underline">Semua Artikel</a></p>
             </div>
-          </article>
-        ))
+        )
       }
     </div>
   </section>
+
   <section class="py-12 flex justify-center gap-2">
     {
-      pagination.links.map((link) =>
-        link.url ? (
+      pagination.links.map((link) => {
+        // Kita perlu memproses URL dari API agar sesuai dengan routing frontend
+        const frontendUrl = formatPaginationUrl(link.url);
+
+        return frontendUrl ? (
           <a
-            href={`/blog?page=${link.page}${categoryId ? `&category_id=${categoryId}` : ""}`}
-            class={`px-4 py-2 rounded-lg border ${
+            href={frontendUrl}
+            class={`px-4 py-2 rounded-lg border transition-colors ${
               link.active
-                ? "bg-primary text-white"
-                : "bg-white hover:bg-primary/10"
+                ? "bg-primary text-white border-primary"
+                : "bg-white hover:bg-primary/10 text-gray-600"
             }`}
             set:html={link.label}
           />
         ) : (
           <span
-            class="px-4 py-2 text-secondary border rounded-lg opacity-50"
+            class="px-4 py-2 text-gray-400 border rounded-lg opacity-50 cursor-not-allowed"
             set:html={link.label}
           />
         )
-      )
+      })
     }
   </section>
-
-
-
-  <!-- Newsletter Subscription -->
-  <section class="py-16 gradient-primary text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-bold mb-4">Dapatkan Artikel Terbaru</h2>
-      <p class="text-xl text-white/80 mb-8">
-        Berlangganan newsletter kami untuk mendapatkan artikel terbaru langsung
-        di inbox Anda
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-        <input
-          type="email"
-          placeholder="Masukkan email Anda"
-          class="text-white flex-1 px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-white border border-white"
-        />
-        <button
-          class="bg-white text-primary px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
-        >
-          Berlangganan
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const filterButtons = document.querySelectorAll("[data-category]");
-      const blogCards = document.querySelectorAll("#blog-grid > article");
-
-      filterButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-          const selectedCategory = button.getAttribute("data-category");
-
-          // Update button styles
-          filterButtons.forEach((btn) => {
-            btn.classList.remove("bg-primary", "text-white");
-            btn.classList.add(
-              "bg-white",
-              "text-foreground",
-              "hover:bg-primary/10",
-              "hover:text-primary",
-              "border",
-              "border-accent/20"
-            );
-          });
-          button.classList.remove(
-            "bg-white",
-            "text-foreground",
-            "hover:bg-primary/10",
-            "hover:text-primary",
-            "border",
-            "border-accent/20"
-          );
-          button.classList.add("bg-primary", "text-white");
-
-          // Filter cards
-          blogCards.forEach((card) => {
-            const cardCategory = card.getAttribute("data-category");
-            if (
-              selectedCategory === "all" ||
-              cardCategory === selectedCategory
-            ) {
-              (card as HTMLElement).style.display = "block";
-            } else {
-              (card as HTMLElement).style.display = "none";
-            }
-          });
-        });
-      });
-    });
-  </script>
-</MainLayout>
+  
+  </MainLayout>
