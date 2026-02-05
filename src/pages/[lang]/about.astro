@@ -1,0 +1,376 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { ui } from "../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Type & Locale
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. Tipe Data
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface TimelineItem {
+  year: string;
+  title: LocalizedString;
+  description: LocalizedString;
+  icon: string;
+  align: "left" | "right";
+}
+
+interface TeamItem {
+  id: number;
+  name: string;
+  role: LocalizedString;
+  socialLink: string;
+  socialLabel: string;
+  image: string;
+}
+
+interface PageContent {
+  pageTitle: string;
+  heroTitle: string;
+  heroDesc: string;
+  teamTitle: string;
+  teamDesc: string;
+}
+
+// 4. Konten Halaman Statis (Local Translations)
+const content: Record<Locale, PageContent> = {
+  id: {
+    pageTitle: "Tentang Kami",
+    heroTitle: "Pencapaian Kami",
+    heroDesc: "Jejak langkah IbadahApp dari masa ke masa",
+    teamTitle: "Tim Kami",
+    teamDesc: "Orang-orang berdedikasi di balik IbadahApp yang bekerja untuk melayani umat."
+  },
+  en: {
+    pageTitle: "About Us",
+    heroTitle: "Our Milestones",
+    heroDesc: "IbadahApp's journey through time",
+    teamTitle: "Meet the Team",
+    teamDesc: "Dedicated people behind IbadahApp working to serve the Ummah."
+  },
+  ar: {
+    pageTitle: "معلومات عنا",
+    heroTitle: "إنجازاتنا",
+    heroDesc: "رحلة تطبيق عبادة عبر الزمن",
+    teamTitle: "فريقنا",
+    teamDesc: "أشخاص مخلصون خلف تطبيق عبادة يعملون لخدمة الأمة."
+  },
+  fr: {
+    pageTitle: "À Propos",
+    heroTitle: "Nos Jalons",
+    heroDesc: "Le parcours d'IbadahApp à travers le temps",
+    teamTitle: "Rencontrez l'Équipe",
+    teamDesc: "Des personnes dévouées derrière IbadahApp travaillant pour servir la communauté."
+  },
+  kr: {
+    pageTitle: "회사 소개",
+    heroTitle: "우리의 이정표",
+    heroDesc: "시간을 거친 IbadahApp의 여정",
+    teamTitle: "팀 소개",
+    teamDesc: "움마를 섬기기 위해 일하는 IbadahApp 뒤의 헌신적인 사람들."
+  },
+  jp: {
+    pageTitle: "私たちについて",
+    heroTitle: "私たちの歩み",
+    heroDesc: "時を超えたIbadahAppの旅",
+    teamTitle: "チーム紹介",
+    teamDesc: "ウンマに奉仕するために働くIbadahAppの献身的な人々。"
+  }
+};
+
+const page = content[currentLocale] || content['id'];
+
+// 5. DATA TIMELINE (Multi-language)
+const timelineEvents: TimelineItem[] = [
+  {
+    year: "2023",
+    title: { id: "Menanam Benih", en: "Planting Seeds", ar: "غرس البذور", fr: "Planter des Graines", kr: "씨앗 심기", jp: "種をまく" },
+    description: {
+        id: "Kami memulai perjalanan ini dengan tim kecil dan mimpi besar untuk digitalisasi dakwah.",
+        en: "We started this journey with a small team and big dreams to digitalize da'wah.",
+        ar: "بدأنا هذه الرحلة بفريق صغير وأحلام كبيرة لرقمنة الدعوة.",
+        fr: "Nous avons commencé ce voyage avec une petite équipe et de grands rêves.",
+        kr: "우리는 작은 팀과 다와를 디지털화하려는 큰 꿈으로 이 여정을 시작했습니다.",
+        jp: "私たちは小さなチームとダアワをデジタル化するという大きな夢を持ってこの旅を始めました。"
+    },
+    icon: "🌱",
+    align: "left",
+  },
+  {
+    year: "2024",
+    title: { id: "Mulai Bertunas", en: "Sprouting", ar: "بداية النمو", fr: "Germination", kr: "싹이 트다", jp: "芽が出る" },
+    description: {
+        id: "Meluncurkan versi beta pertama dan mendapatkan masukan luar biasa dari komunitas.",
+        en: "Launched our first beta version and got amazing feedback from the community.",
+        ar: "أطلقنا أول نسخة تجريبية وحصلنا على ردود فعل مذهلة من المجتمع.",
+        fr: "Lancement de notre première version bêta et retours incroyables.",
+        kr: "첫 베타 버전을 출시하고 커뮤니티로부터 놀라운 피드백을 받았습니다.",
+        jp: "最初のベータ版をリリースし、コミュニティから素晴らしいフィードバックを得ました。"
+    },
+    icon: "🌿",
+    align: "right",
+  },
+  {
+    year: "2025",
+    title: { id: "Akar Menguat", en: "Strong Roots", ar: "جذور قوية", fr: "Racines Fortes", kr: "뿌리 내리기", jp: "根を張る" },
+    description: {
+        id: "Memperluas fitur dan mencapai 100 ribu pengguna aktif bulanan.",
+        en: "Expanding features and reaching 100k monthly active users.",
+        ar: "توسيع الميزات والوصول إلى 100 ألف مستخدم نشط شهريًا.",
+        fr: "Extension des fonctionnalités et atteinte de 100 000 utilisateurs actifs.",
+        kr: "기능을 확장하고 월간 활성 사용자 10만 명에 도달했습니다.",
+        jp: "機能を拡張し、月間アクティブユーザー数10万人に到達しました。"
+    },
+    icon: "🌳",
+    align: "left",
+  },
+  {
+    year: "2026",
+    title: { id: "Berbuah Manis", en: "Sweet Fruits", ar: "ثمار النجاح", fr: "Fruits Doux", kr: "결실", jp: "実を結ぶ" },
+    description: {
+        id: "Menjadi Aplikasi Islam #1 di wilayah ini dengan ekosistem lengkap.",
+        en: "Becoming the #1 Islamic App in the region with a complete ecosystem.",
+        ar: "أن نصبح التطبيق الإسلامي الأول في المنطقة مع نظام بيئي كامل.",
+        fr: "Devenir l'application islamique n°1 dans la région.",
+        kr: "완전한 생태계를 갖춘 지역 내 1위 이슬람 앱이 되었습니다.",
+        jp: "完全なエコシステムを備えた地域No.1のイスラムアプリになりました。"
+    },
+    icon: "🍎",
+    align: "right",
+  },
+];
+
+// 6. DATA TEAM (Multi-language for Roles)
+const teamMembers: TeamItem[] = [
+  {
+    id: 1,
+    name: "Fayka Kania Muthmainnah",
+    role: { id: "Pendiri", en: "Founder", ar: "المؤسس", fr: "Fondatrice", kr: "설립자", jp: "創設者" },
+    socialLink: "https://instagram.com/faykaalyaban",
+    socialLabel: "@faykaalyaban",
+    image: "/images/image-profile.png",
+  }
+];
+---
+
+<MainLayout title={`${page.pageTitle} - IbadahApp`} currentLocale={currentLocale}>
+  <section class="py-20 text-center bg-primary" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4">
+      <h1 class="text-4xl font-bold text-white mb-4">{page.heroTitle}</h1>
+      <p class="text-white/90 text-lg">
+        {page.heroDesc}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16 bg-white overflow-hidden" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="relative">
+        <div
+          class="hidden md:block absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-1 bg-gray-200 rounded-full z-0"
+        >
+        </div>
+
+        <div
+          class={`md:hidden absolute ${isRTL ? 'right-6' : 'left-6'} top-0 bottom-0 w-1 bg-gray-200 rounded-full z-0`}
+        >
+        </div>
+
+        <div class="space-y-12">
+          {
+            timelineEvents.map((event, index) => (
+              // CONTAINER UTAMA
+              <div class="relative flex items-center md:justify-between w-full z-10">
+                
+                {/* AREA KIRI (DESKTOP) */}
+                <div class="hidden md:block w-[45%]">
+                  {event.align === "left" ? (
+                    <div class={`flex items-center ${isRTL ? 'justify-start' : 'justify-end'} group`}>
+                      <div class={`bg-white p-6 rounded-2xl shadow-md border border-gray-100 hover:shadow-xl hover:border-primary/50 transition-all duration-300 w-full ${isRTL ? 'text-right' : 'text-right'} relative`}>
+                        <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-2">
+                          {event.year}
+                        </span>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">
+                          {event.title[currentLocale] || event.title['id']}
+                        </h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                          {event.description[currentLocale] || event.description['id']}
+                        </p>
+                        {/* Triangle Decoration */}
+                        <div class={`absolute top-1/2 ${isRTL ? '-left-2 border-b border-l' : '-right-2 border-t border-r'} w-4 h-4 bg-white border-gray-100 transform rotate-45 -translate-y-1/2 z-0 group-hover:border-primary/50 transition-colors duration-300`} />
+                      </div>
+                      <div class="w-8 h-[2px] bg-gray-200 group-hover:bg-primary transition-colors duration-300" />
+                    </div>
+                  ) : null}
+                  
+                  {/* For RTL layout flipping: If align is right, content goes here in RTL desktop logic if needed, 
+                      but standard timeline usually keeps zigzag structure strictly by CSS order. 
+                      Below we handle the "Opposite" side content if needed. */}
+                   {event.align === "right" && isRTL ? (
+                      <div class="flex items-center justify-end group">
+                         <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 hover:shadow-xl hover:border-primary/50 transition-all duration-300 w-full text-right relative">
+                            <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-2">{event.year}</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">{event.title[currentLocale] || event.title['id']}</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed">{event.description[currentLocale] || event.description['id']}</p>
+                            <div class="absolute top-1/2 -left-2 w-4 h-4 bg-white border-b border-l border-gray-100 transform rotate-45 -translate-y-1/2 z-0 group-hover:border-primary/50 transition-colors duration-300" />
+                         </div>
+                         <div class="w-8 h-[2px] bg-gray-200 group-hover:bg-primary transition-colors duration-300" />
+                      </div>
+                   ) : null}
+                </div>
+
+                {/* AREA TENGAH (ICON) */}
+                <div class={`absolute ${isRTL ? 'right-6' : 'left-6'} md:left-1/2 transform -translate-x-1/2 md:relative md:left-auto md:translate-x-0 w-12 flex justify-center items-center`}>
+                  <div class="w-12 h-12 rounded-full bg-white border-4 border-gray-200 flex items-center justify-center text-xl shadow-sm z-20 hover:scale-110 hover:border-primary transition-all duration-300 cursor-pointer">
+                    {event.icon}
+                  </div>
+                </div>
+
+                {/* AREA KANAN */}
+                <div class={`w-full ${isRTL ? 'pr-20' : 'pl-20'} md:pl-0 md:pr-0 md:w-[45%]`}>
+                  {/* DESKTOP KANAN */}
+                  <div class="hidden md:block">
+                    {event.align === "right" && !isRTL ? (
+                      <div class="flex items-center justify-start group">
+                        <div class="w-8 h-[2px] bg-gray-200 group-hover:bg-primary transition-colors duration-300" />
+                        <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 hover:shadow-xl hover:border-primary/50 transition-all duration-300 w-full text-left relative">
+                          <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-2">
+                            {event.year}
+                          </span>
+                          <h3 class="text-xl font-bold text-gray-900 mb-2">
+                            {event.title[currentLocale] || event.title['id']}
+                          </h3>
+                          <p class="text-gray-600 text-sm leading-relaxed">
+                            {event.description[currentLocale] || event.description['id']}
+                          </p>
+                          <div class="absolute top-1/2 -left-2 w-4 h-4 bg-white border-b border-l border-gray-100 transform rotate-45 -translate-y-1/2 z-0 group-hover:border-primary/50 transition-colors duration-300" />
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {/* RTL Adjustment for Left Align items appearing on Right side in Desktop */}
+                    {event.align === "left" && isRTL ? (
+                         <div class="flex items-center justify-start group">
+                            <div class="w-8 h-[2px] bg-gray-200 group-hover:bg-primary transition-colors duration-300" />
+                            <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 hover:shadow-xl hover:border-primary/50 transition-all duration-300 w-full text-right relative">
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-2">{event.year}</span>
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">{event.title[currentLocale] || event.title['id']}</h3>
+                                <p class="text-gray-600 text-sm leading-relaxed">{event.description[currentLocale] || event.description['id']}</p>
+                                <div class="absolute top-1/2 -right-2 w-4 h-4 bg-white border-t border-r border-gray-100 transform rotate-45 -translate-y-1/2 z-0 group-hover:border-primary/50 transition-colors duration-300" />
+                            </div>
+                         </div>
+                    ) : null}
+                  </div>
+
+                  {/* MOBILE (SELALU MUNCUL DI SISI KONTEN) */}
+                  <div class="block md:hidden">
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 relative hover:border-primary transition-colors">
+                      <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-2">
+                        {event.year}
+                      </span>
+                      <h3 class="text-lg font-bold text-gray-900 mb-1">
+                        {event.title[currentLocale] || event.title['id']}
+                      </h3>
+                      <p class="text-gray-600 text-sm">{event.description[currentLocale] || event.description['id']}</p>
+                      
+                      {/* Triangle for mobile */}
+                      <div class={`absolute top-6 ${isRTL ? '-right-2 border-t border-r' : '-left-2 border-b border-l'} w-4 h-4 bg-white border-gray-100 transform rotate-45`} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        {/* BOTTOM DECORATION */}
+        <div
+          class="hidden md:block absolute left-1/2 transform -translate-x-1/2 bottom-0 translate-y-full pt-4"
+        >
+          <div class="w-24 h-1 bg-gray-200 rounded-full opacity-50"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+          {page.teamTitle}
+        </h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          {page.teamDesc}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+        {
+          teamMembers.map((member) => (
+            <div class="flex flex-col items-center group">
+              {/* Image Container with Hover Effect */}
+              <div class="relative w-40 h-40 mb-6">
+                <div class="absolute inset-0 bg-primary/10 rounded-full transform scale-0 group-hover:scale-110 transition-transform duration-300" />
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  class="w-40 h-40 rounded-full object-cover shadow-lg border-4 border-white relative z-10 group-hover:border-primary/20 transition-colors duration-300"
+                />
+              </div>
+
+              {/* Text Info */}
+              <h3 class="text-xl font-bold text-gray-900 mb-1">
+                {member.name}
+              </h3>
+              <p class="text-sm font-medium text-primary mb-3 uppercase tracking-wide">
+                {member.role[currentLocale] || member.role['id']}
+              </p>
+
+              {/* Social Link */}
+              {member.socialLink && (
+                <a
+                  href={member.socialLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-gray-400 hover:text-primary transition-colors flex items-center gap-1 text-sm"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772 4.902 4.902 0 011.772-1.153c.636-.247 1.363-.416 2.427-.465 1.067-.047 1.409-.06 3.809-.06zm1.49 11.026a5 5 0 115.002-4.992 5 5 0 01-5.002 4.992zm-9-9.684a9.963 9.963 0 014.883-1.282c2.72 0 3.016.01 4.086.06 1.08.05 1.76.244 2.188.41a3.065 3.065 0 011.132.735 3.065 3.065 0 01.735 1.132c.166.428.36.974.41 2.055.05 1.07.06 1.366.06 4.086 0 2.718-.01 3.016-.06 4.085-.05 1.08-.244 1.76-.41 2.188a3.065 3.065 0 01-.735 1.132 3.065 3.065 0 01-1.132.735c-.428.166-.974.36-2.055.41-1.07.05-1.366.06-4.086 0-2.718.01-3.016-.06-4.085.05-1.08.244-1.76.41-2.188a3.065 3.065 0 01.735-1.132 3.065 3.065 0 011.132-.735c.428-.166.974-.36 2.055-.41 1.045-.049 1.336-.06 3.737-.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  {member.socialLabel || "Follow"}
+                </a>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</MainLayout>

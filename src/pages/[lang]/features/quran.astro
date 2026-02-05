@@ -1,0 +1,673 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { ui } from "../../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Type & Locale
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. Tipe Data
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface SurahItem {
+  number: number;
+  name: string;
+  arabic: string;
+  verses: number;
+  revelation: LocalizedString; // Mekah/Madinah translated
+  meaning: LocalizedString;
+}
+
+interface VerseItem {
+  number: number;
+  arabic: string;
+  translation: LocalizedString;
+}
+
+interface QariItem {
+  name: string;
+  title: LocalizedString;
+}
+
+// 4. Data Mock: Surat-surat (Sample 20)
+const surahs: SurahItem[] = [
+  {
+    number: 1,
+    name: "Al-Fatihah",
+    arabic: "الفاتحة",
+    verses: 7,
+    revelation: { id: "Mekah", en: "Meccan", ar: "مكية", fr: "La Mecque", kr: "메카", jp: "メッカ" },
+    meaning: { id: "Pembukaan", en: "The Opening", ar: "الفاتحة", fr: "L'Ouverture", kr: "개벽", jp: "開端" },
+  },
+  {
+    number: 2,
+    name: "Al-Baqarah",
+    arabic: "البقرة",
+    verses: 286,
+    revelation: { id: "Madinah", en: "Medinan", ar: "مدنية", fr: "Médine", kr: "메디나", jp: "メディナ" },
+    meaning: { id: "Sapi Betina", en: "The Cow", ar: "البقرة", fr: "La Vache", kr: "암소", jp: "雌牛" },
+  },
+  {
+    number: 3,
+    name: "Ali 'Imran",
+    arabic: "آل عمران",
+    verses: 200,
+    revelation: { id: "Madinah", en: "Medinan" },
+    meaning: { id: "Keluarga Imran", en: "The Family of Imran" },
+  },
+  {
+    number: 4,
+    name: "An-Nisa",
+    arabic: "النساء",
+    verses: 176,
+    revelation: { id: "Madinah", en: "Medinan" },
+    meaning: { id: "Wanita", en: "The Women" },
+  },
+  {
+    number: 5,
+    name: "Al-Maidah",
+    arabic: "المائدة",
+    verses: 120,
+    revelation: { id: "Madinah", en: "Medinan" },
+    meaning: { id: "Hidangan", en: "The Table Spread" },
+  },
+  {
+    number: 6,
+    name: "Al-An'am",
+    arabic: "الأنعام",
+    verses: 165,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Binatang Ternak", en: "The Cattle" },
+  },
+  {
+    number: 7,
+    name: "Al-A'raf",
+    arabic: "الأعراف",
+    verses: 206,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Tempat Tertinggi", en: "The Heights" },
+  },
+  {
+    number: 8,
+    name: "Al-Anfal",
+    arabic: "الأنفال",
+    verses: 75,
+    revelation: { id: "Madinah", en: "Medinan" },
+    meaning: { id: "Rampasan Perang", en: "The Spoils of War" },
+  },
+  {
+    number: 9,
+    name: "At-Taubah",
+    arabic: "التوبة",
+    verses: 129,
+    revelation: { id: "Madinah", en: "Medinan" },
+    meaning: { id: "Pengampunan", en: "The Repentance" },
+  },
+  {
+    number: 10,
+    name: "Yunus",
+    arabic: "يونس",
+    verses: 109,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Yunus", en: "Jonah" },
+  },
+  {
+    number: 11,
+    name: "Hud",
+    arabic: "هود",
+    verses: 123,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Hud", en: "Hud" },
+  },
+  {
+    number: 12,
+    name: "Yusuf",
+    arabic: "يوسف",
+    verses: 111,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Yusuf", en: "Joseph" },
+  },
+  {
+    number: 13,
+    name: "Ar-Ra'd",
+    arabic: "الرعد",
+    verses: 43,
+    revelation: { id: "Madinah", en: "Medinan" },
+    meaning: { id: "Guruh", en: "The Thunder" },
+  },
+  {
+    number: 14,
+    name: "Ibrahim",
+    arabic: "إبراهيم",
+    verses: 52,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Ibrahim", en: "Abraham" },
+  },
+  {
+    number: 15,
+    name: "Al-Hijr",
+    arabic: "الحجر",
+    verses: 99,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Batu", en: "The Rocky Tract" },
+  },
+  {
+    number: 16,
+    name: "An-Nahl",
+    arabic: "النحل",
+    verses: 128,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Lebah", en: "The Bee" },
+  },
+  {
+    number: 17,
+    name: "Al-Isra",
+    arabic: "الإسراء",
+    verses: 111,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Perjalanan Malam", en: "The Night Journey" },
+  },
+  {
+    number: 18,
+    name: "Al-Kahf",
+    arabic: "الكهف",
+    verses: 110,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Gua", en: "The Cave" },
+  },
+  {
+    number: 19,
+    name: "Maryam",
+    arabic: "مريم",
+    verses: 98,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Maryam", en: "Mary" },
+  },
+  {
+    number: 20,
+    name: "Taha",
+    arabic: "طه",
+    verses: 135,
+    revelation: { id: "Mekah", en: "Meccan" },
+    meaning: { id: "Taha", en: "Ta-Ha" },
+  },
+];
+
+// 5. Data Mock: Detail Al-Fatihah dengan Terjemahan
+const alFatihah = {
+  number: 1,
+  name: "Al-Fatihah",
+  arabic: "الفاتحة",
+  verses: [
+    {
+      number: 1,
+      arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+      translation: {
+        id: "Dengan menyebut nama Allah Yang Maha Pengasih lagi Maha Penyayang.",
+        en: "In the name of Allah, the Entirely Merciful, the Especially Merciful.",
+        ar: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+        fr: "Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+        kr: "자비로우시고 자애로우신 알라의 이름으로.",
+        jp: "慈悲あまねく慈愛深きアッラーの御名において。"
+      },
+    },
+    {
+      number: 2,
+      arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+      translation: {
+        id: "Segala puji bagi Allah, Tuhan seluruh alam,",
+        en: "[All] praise is [due] to Allah, Lord of the worlds -",
+        ar: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+        fr: "Louange à Allah, Seigneur de l'univers.",
+        kr: "온 우주의 주님이신 알라께 찬미를 드리나이다.",
+        jp: "万有の主、アッラーにこそ凡ての称賛あれ、"
+      },
+    },
+    {
+      number: 3,
+      arabic: "الرَّحْمَٰنِ الرَّحِيمِ",
+      translation: {
+        id: "Yang Maha Pengasih, Maha Penyayang,",
+        en: "The Entirely Merciful, the Especially Merciful,",
+        ar: "الرَّحْمَٰنِ الرَّحِيمِ",
+        fr: "Le Tout Miséricordieux, le Très Miséricordieux,",
+        kr: "그분은 자비로우시고 자애로우시며",
+        jp: "慈悲あまねく慈愛深き御方、"
+      },
+    },
+    {
+      number: 4,
+      arabic: "مَالِكِ يَوْمِ الدِّينِ",
+      translation: {
+        id: "Yang menguasai hari pembalasan.",
+        en: "Sovereign of the Day of Recompense.",
+        ar: "مَالِكِ يَوْمِ الدِّينِ",
+        fr: "Maître du Jour de la Rétribution.",
+        kr: "심판의 날을 주관하시도다.",
+        jp: "審判の日の主宰者に。"
+      },
+    },
+    {
+      number: 5,
+      arabic: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      translation: {
+        id: "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami meminta pertolongan.",
+        en: "It is You we worship and You we ask for help.",
+        ar: "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+        fr: "C'est Toi [Seul] que nous adorons, et c'est Toi [Seul] dont nous implorons secours.",
+        kr: "우리는 당신만을 경배하오며, 당신께만 구원을 비나이다.",
+        jp: "わたしたちはあなたにのみ崇拝し、あなたにのみ御助けを請い願う。"
+      },
+    },
+    {
+      number: 6,
+      arabic: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+      translation: {
+        id: "Tunjukilah kami jalan yang lurus,",
+        en: "Guide us to the straight path -",
+        ar: "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+        fr: "Guide-nous dans le droit chemin,",
+        kr: "저희를 올바른 길로 인도하여 주시옵소서.",
+        jp: "わたしたちを正しい道に導きたまえ、"
+      },
+    },
+    {
+      number: 7,
+      arabic: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+      translation: {
+        id: "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepada mereka; bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat.",
+        en: "The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray.",
+        ar: "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+        fr: "Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés.",
+        kr: "그 길은 당신께서 축복을 내리신 이들의 길이며 노여움을 산 자들이나 방황하는 자들의 길이 아니옵니다.",
+        jp: "あなたが御恵みを下された人々の道に、あなたの怒りを被った者や、迷い去った者の道ではなく。"
+      },
+    },
+  ] as VerseItem[],
+};
+
+// 6. Data Qari
+const qariList: QariItem[] = [
+  { name: "Mishary Alafasy", title: { id: "Qari Internasional", en: "International Qari", ar: "قارئ دولي" } },
+  { name: "Abdul Rahman Al-Sudais", title: { id: "Imam Masjidil Haram", en: "Imam of Grand Mosque", ar: "إمام المسجد الحرام" } },
+  { name: "Saad Al-Ghamdi", title: { id: "Qari Terkenal", en: "Famous Qari", ar: "قارئ مشهور" } },
+  { name: "Maher Al-Muaiqly", title: { id: "Imam Masjidil Haram", en: "Imam of Grand Mosque", ar: "إمام المسجد الحرام" } },
+];
+
+// 7. Konten Halaman (Static UI Text)
+const content = {
+  id: {
+    pageTitle: "Al-Qur'an & Terjemahan",
+    pageDesc: "114 Surat • 6,236 Ayat • Terjemahan Bahasa Indonesia",
+    listTitle: "Daftar Surat Al-Qur'an",
+    listDesc: "114 surat dengan informasi lengkap",
+    surahDetail: "Surat",
+    surahDesc: "Surat Pembukaan",
+    verseUnit: "ayat",
+    qariTitle: "Qari dan Audio",
+    qariDesc: "Dengarkan bacaan Al-Qur'an dari qari-qari terkenal",
+    playBtn: "Play",
+    infoTitle: "Informasi Al-Qur'an",
+    infoDesc: "Panduan dan tips untuk membaca Al-Qur'an",
+    tipsTitle: "Tips Membaca Al-Qur'an",
+    tipsList: ["Bacalah dengan tartil (perlahan dan jelas)", "Dengarkan audio untuk melatih pengucapan", "Pahami terjemahan untuk memahami makna", "Bacalah dengan hati yang khusyuk"],
+    virtueTitle: "Keutamaan Membaca Al-Qur'an",
+    virtueText1: '"Bacalah Al-Qur\'an, sesungguhnya ia akan datang pada hari kiamat sebagai pemberi syafaat bagi pembacanya."',
+    virtueSource1: "HR. Muslim",
+    virtueText2: '"Barangsiapa membaca satu huruf dari Al-Qur\'an, maka baginya satu kebaikan, dan satu kebaikan akan dilipatgandakan menjadi sepuluh."',
+    virtueSource2: "HR. Tirmidzi"
+  },
+  en: {
+    pageTitle: "Quran & Translation",
+    pageDesc: "114 Surahs • 6,236 Verses • Multi-language Translation",
+    listTitle: "Quran Surah List",
+    listDesc: "114 Surahs with complete information",
+    surahDetail: "Surah",
+    surahDesc: "The Opening Surah",
+    verseUnit: "verses",
+    qariTitle: "Reciters and Audio",
+    qariDesc: "Listen to Quran recitation from famous Qaris",
+    playBtn: "Play",
+    infoTitle: "Quran Information",
+    infoDesc: "Guides and tips for reading Quran",
+    tipsTitle: "Tips for Reading Quran",
+    tipsList: ["Read with Tarteel (slowly and clearly)", "Listen to audio to practice pronunciation", "Read translation to understand meaning", "Read with a humble heart"],
+    virtueTitle: "Virtue of Reading Quran",
+    virtueText1: '"Read the Quran, for it will come as an intercessor for its reciters on the Day of Resurrection."',
+    virtueSource1: "Sahih Muslim",
+    virtueText2: '"Whoever reads a letter from the Book of Allah, he will have a reward. And that reward will be multiplied by ten."',
+    virtueSource2: "HR. Tirmidzi"
+  },
+  ar: {
+    pageTitle: "القرآن الكريم والترجمة",
+    pageDesc: "١١٤ سورة • ٦,٢٣٦ آية • ترجمات متعددة",
+    listTitle: "قائمة سور القرآن",
+    listDesc: "١١٤ سورة مع معلومات كاملة",
+    surahDetail: "سورة",
+    surahDesc: "سورة الفاتحة",
+    verseUnit: "آيات",
+    qariTitle: "القراء والتلاوات",
+    qariDesc: "استمع إلى تلاوة القرآن من مشاهير القراء",
+    playBtn: "تشغيل",
+    infoTitle: "معلومات عن القرآن",
+    infoDesc: "أدلة ونصائح لقراءة القرآن",
+    tipsTitle: "نصائح لقراءة القرآن",
+    tipsList: ["اقرأ بالترتيل (ببطء ووضوح)", "استمع للصوت للتدرب على النطق", "اقرأ الترجمة لفهم المعنى", "اقرأ بقلب خاشع"],
+    virtueTitle: "فضل قراءة القرآن",
+    virtueText1: '"اقرأوا القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه."',
+    virtueSource1: "رواه مسلم",
+    virtueText2: '"من قرأ حرفاً من كتاب الله فله به حسنة، والحسنة بعشر أمثالها."',
+    virtueSource2: "رواه الترمذي"
+  },
+  fr: {
+    pageTitle: "Coran & Traduction",
+    pageDesc: "114 Sourates • 6 236 Versets • Traduction Multilingue",
+    listTitle: "Liste des Sourates",
+    listDesc: "114 sourates avec informations complètes",
+    surahDetail: "Sourate",
+    surahDesc: "La Sourate d'Ouverture",
+    verseUnit: "versets",
+    qariTitle: "Récitateurs et Audio",
+    qariDesc: "Écoutez la récitation du Coran par des Qaris célèbres",
+    playBtn: "Lire",
+    infoTitle: "Informations sur le Coran",
+    infoDesc: "Guides et conseils pour lire le Coran",
+    tipsTitle: "Conseils pour lire le Coran",
+    tipsList: ["Lire avec Tartil (lentement et clairement)", "Écouter l'audio pour pratiquer la prononciation", "Lire la traduction pour comprendre le sens", "Lire avec un cœur humble"],
+    virtueTitle: "Vertu de la lecture du Coran",
+    virtueText1: '"Lisez le Coran, car il viendra le Jour de la Résurrection comme intercesseur pour les siens."',
+    virtueSource1: "Sahih Muslim",
+    virtueText2: '"Quiconque lit une lettre du Livre d\'Allah aura une bonne action, et la bonne action sera décuplée."',
+    virtueSource2: "HR. Tirmidzi"
+  },
+  kr: {
+    pageTitle: "쿠란 & 번역",
+    pageDesc: "114 수라 • 6,236 구절 • 다국어 번역",
+    listTitle: "쿠란 수라 목록",
+    listDesc: "완전한 정보가 있는 114개의 수라",
+    surahDetail: "수라",
+    surahDesc: "개벽 장",
+    verseUnit: "구절",
+    qariTitle: "암송자 및 오디오",
+    qariDesc: "유명한 카리들의 쿠란 암송 듣기",
+    playBtn: "재생",
+    infoTitle: "쿠란 정보",
+    infoDesc: "쿠란 읽기를 위한 가이드 및 팁",
+    tipsTitle: "쿠란 읽기 팁",
+    tipsList: ["타르틸로 읽기 (천천히 명확하게)", "발음 연습을 위해 오디오 듣기", "의미 이해를 위해 번역 읽기", "겸손한 마음으로 읽기"],
+    virtueTitle: "쿠란 읽기의 미덕",
+    virtueText1: '"쿠란을 읽으라, 심판의 날에 읽는 자를 위해 중재자로 올 것이다."',
+    virtueSource1: "Sahih Muslim",
+    virtueText2: '"알라의 책에서 글자 하나를 읽는 자는 보상을 받을 것이며, 그 보상은 열 배가 될 것이다."',
+    virtueSource2: "HR. Tirmidzi"
+  },
+  jp: {
+    pageTitle: "クルアーン & 翻訳",
+    pageDesc: "114 スーラ • 6,236 節 • 多言語翻訳",
+    listTitle: "クルアーンのスーラ一覧",
+    listDesc: "完全な情報を含む114のスーラ",
+    surahDetail: "スーラ",
+    surahDesc: "開端の章",
+    verseUnit: "節",
+    qariTitle: "朗誦者と音声",
+    qariDesc: "有名なカーリによるクルアーン朗誦を聞く",
+    playBtn: "再生",
+    infoTitle: "クルアーン情報",
+    infoDesc: "クルアーンを読むためのガイドとヒント",
+    tipsTitle: "クルアーンを読むためのヒント",
+    tipsList: ["タルティールで読む（ゆっくりとはっきりと）", "発音を練習するために音声を聞く", "意味を理解するために翻訳を読む", "謙虚な心で読む"],
+    virtueTitle: "クルアーンを読む徳",
+    virtueText1: "「クルアーンを読みなさい。それは復活の日に、読み手のために仲裁者として来るであろう。」",
+    virtueSource1: "Sahih Muslim",
+    virtueText2: "「アッラーの書から一文字を読む者は報酬を得る。その報酬は十倍になる。」",
+    virtueSource2: "HR. Tirmidzi"
+  }
+};
+
+// Fallback logic
+const page = content[currentLocale] || content['id'];
+
+---
+
+<MainLayout
+  title={`${page.pageTitle} - IbadahApp`}
+  currentLocale={currentLocale}
+>
+  <section class="gradient-primary text-white py-12" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          {page.pageTitle}
+        </h1>
+        <p class="text-lg opacity-90">
+          {page.pageDesc}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.listTitle}
+        </h2>
+        <p class="text-gray-600">{page.listDesc}</p>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+      >
+        {
+          surahs.map((surah) => (
+            <div class="bg-gradient-to-br gradient-subtle rounded-xl p-4 border border-accent hover:shadow-md transition-all duration-200 cursor-pointer">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl font-bold text-primary">
+                  {surah.number}
+                </span>
+                <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                  {/* Localized Revelation */}
+                  {surah.revelation[currentLocale] || surah.revelation['id']}
+                </span>
+              </div>
+              <h3 class="font-semibold text-gray-900 mb-1">{surah.name}</h3>
+              <p class="text-lg text-primary mb-2" dir="rtl">
+                {surah.arabic}
+              </p>
+              <p class="text-sm text-gray-600 mb-1">
+                {/* Localized Meaning */}
+                {surah.meaning[currentLocale] || surah.meaning['id']}
+              </p>
+              <p class="text-xs text-gray-500">{surah.verses} {page.verseUnit}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.surahDetail} {alFatihah.name}
+        </h2>
+        <p class="text-gray-600">
+          {page.surahDesc} - {alFatihah.verses.length} {page.verseUnit}
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="bg-gradient-to-r gradient-primary text-white p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-2xl font-bold">{alFatihah.name}</h3>
+              <p class="opacity-90">
+                {page.surahDetail} {alFatihah.number} • {alFatihah.verses.length} {page.verseUnit}
+              </p>
+            </div>
+            <div class="text-right">
+              <p class="text-3xl font-arabic" dir="rtl">{alFatihah.arabic}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6">
+          {
+            alFatihah.verses.map((verse) => (
+              <div class="mb-6 p-4 bg-gradient-to-r gradient-subtle rounded-xl border border-accent">
+                <div class="flex items-start justify-between mb-3">
+                  <span class="bg-primary text-white text-sm font-bold px-3 py-1 rounded-full">
+                    {verse.number}
+                  </span>
+                  <button class="text-primary hover:opacity-80">
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </button>
+                </div>
+                <p
+                  class="text-2xl font-arabic text-right leading-relaxed mb-4"
+                  dir="rtl"
+                >
+                  {verse.arabic}
+                </p>
+                <p class="text-gray-700 leading-relaxed" dir={isRTL ? "rtl" : "ltr"}>
+                  {/* Localized Verse Translation */}
+                  {verse.translation[currentLocale] || verse.translation['id']}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.qariTitle}</h2>
+        <p class="text-gray-600">
+          {page.qariDesc}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {qariList.map((qari) => (
+          <div
+            class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent text-center"
+          >
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <svg
+                class="w-8 h-8 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                ></path>
+              </svg>
+            </div>
+            <h3 class="font-semibold text-gray-900 mb-2">{qari.name}</h3>
+            <p class="text-sm text-gray-600 mb-4">
+              {qari.title[currentLocale] || qari.title['id']}
+            </p>
+            <button
+              class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-colors"
+            >
+              <svg
+                class={`w-4 h-4 inline ${isRTL ? 'ml-1' : 'mr-1'}`}
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+              {page.playBtn}
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.infoTitle}
+        </h2>
+        <p class="text-gray-600">{page.infoDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            {page.tipsTitle}
+          </h3>
+          <ul class="space-y-2 text-gray-600">
+            {page.tipsList.map(item => (
+              <li class="flex items-start">
+                <span class={`text-primary ${isRTL ? 'ml-2' : 'mr-2'}`}>•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            {page.virtueTitle}
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                {page.virtueText1}
+              </p>
+              <p class="text-xs text-gray-500 mt-2">{page.virtueSource1}</p>
+            </div>
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                {page.virtueText2}
+              </p>
+              <p class="text-xs text-gray-500 mt-2">{page.virtueSource2}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
+    .font-arabic {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+  </style>
+</MainLayout>

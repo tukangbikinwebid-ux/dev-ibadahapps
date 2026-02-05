@@ -1,0 +1,689 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { ui } from "../../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Type & Locale
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. Tipe Data
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface HadithItem {
+  id: number;
+  arabic: string;
+  translation: LocalizedString;
+  source: string;
+  category: string; // Internal value for filtering
+}
+
+interface PrayerItem {
+  time: LocalizedString;
+  arabic: string;
+  translation: LocalizedString;
+  meaning: LocalizedString;
+}
+
+interface CategoryItem {
+  name: LocalizedString;
+  value: string;
+}
+
+interface PageContent {
+  pageTitle: string;
+  pageDesc: string;
+  dailyTitle: string;
+  dailySubtitle: string; // "Hadits Pilihan"
+  collectionTitle: string;
+  collectionDesc: string;
+  prayerTitle: string;
+  prayerDesc: string;
+  virtueTitle: string;
+  virtueDesc: string;
+  virtueHadithTitle: string;
+  virtueHadithDesc: string;
+  virtueHadithQuote: string;
+  virtueDoaTitle: string;
+  virtueDoaDesc: string;
+  virtueDoaQuote: string;
+}
+
+// 4. Data Mock: Hadits & Doa (Multi-language)
+
+// Hadits Harian
+const dailyHadithData = {
+  arabic: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+  source: "HR. Muslim",
+  number: "2699",
+  translation: {
+    id: "Barangsiapa yang menempuh suatu jalan untuk menuntut ilmu, maka Allah akan mudahkan baginya jalan menuju surga.",
+    en: "Whoever travels a path in search of knowledge, Allah will make easy for him a path to Paradise.",
+    ar: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ",
+    fr: "Quiconque emprunte un chemin à la recherche de la connaissance, Allah lui facilitera un chemin vers le Paradis.",
+    kr: "지식을 구하기 위해 길을 떠나는 자, 알라께서 그에게 천국으로 가는 길을 쉽게 해주실 것이다.",
+    jp: "知識を求めて道を歩む者には、アッラーは楽園への道を容易にされるであろう。"
+  }
+};
+
+// Koleksi Hadits
+const hadithCollection: HadithItem[] = [
+  {
+    id: 1,
+    arabic: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+    source: "HR. Bukhari & Muslim",
+    category: "Niat",
+    translation: {
+      id: "Sesungguhnya amal perbuatan itu tergantung pada niatnya.",
+      en: "Actions are according to intentions.",
+      ar: "إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ",
+      fr: "Les actes ne valent que par les intentions.",
+      kr: "모든 행동은 의도에 달려 있다.",
+      jp: "行いは意図によって決まる。"
+    },
+  },
+  {
+    id: 2,
+    arabic: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+    source: "HR. Bukhari & Muslim",
+    category: "Akhlak",
+    translation: {
+      id: "Barangsiapa yang beriman kepada Allah dan hari akhir, maka hendaklah ia berkata baik atau diam.",
+      en: "Whoever believes in Allah and the Last Day should say something good or keep silent.",
+      ar: "مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ",
+      fr: "Que celui qui croit en Allah et au Jour Dernier dise du bien ou qu'il se taise.",
+      kr: "알라와 최후의 날을 믿는 자는 좋은 말을 하거나 침묵하라.",
+      jp: "アッラーと最後の日を信じる者は、善いことを言うか、沈黙を守るべきである。"
+    },
+  },
+  {
+    id: 3,
+    arabic: "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    source: "HR. Bukhari & Muslim",
+    category: "Persaudaraan",
+    translation: {
+      id: "Tidak beriman salah seorang di antara kalian hingga ia mencintai saudaranya sebagaimana ia mencintai dirinya sendiri.",
+      en: "None of you truly believes until he loves for his brother what he loves for himself.",
+      ar: "لاَ يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+      fr: "Nul d'entre vous n'est véritablement croyant tant qu'il n'aime pas pour son frère ce qu'il aime pour lui-même.",
+      kr: "너희 중 누구도 자신을 위해 사랑하는 것을 형제를 위해 사랑하기 전까지는 진정한 믿음을 가진 것이 아니다.",
+      jp: "あなたがたの誰も、自分のために愛することを兄弟のために愛するまでは、真に信仰したとは言えない。"
+    },
+  },
+  {
+    id: 4,
+    arabic: "الدِّينُ النَّصِيحَةُ",
+    source: "HR. Muslim",
+    category: "Nasihat",
+    translation: {
+      id: "Agama adalah nasihat.",
+      en: "Religion is advice.",
+      ar: "الدِّينُ النَّصِيحَةُ",
+      fr: "La religion, c'est le bon conseil.",
+      kr: "종교는 조언이다.",
+      jp: "宗教とは助言である。"
+    },
+  },
+  {
+    id: 5,
+    arabic: "مَنْ لَا يَرْحَمُ النَّاسَ لَا يَرْحَمُهُ اللَّهُ",
+    source: "HR. Bukhari & Muslim",
+    category: "Kasih Sayang",
+    translation: {
+      id: "Barangsiapa yang tidak menyayangi manusia, maka Allah tidak akan menyayanginya.",
+      en: "Whoever is not merciful to others will not be treated mercifully by Allah.",
+      ar: "مَنْ لَا يَرْحَمُ النَّاسَ لَا يَرْحَمُهُ اللَّهُ",
+      fr: "Celui qui n'est pas miséricordieux envers les gens, Allah ne sera pas miséricordieux envers lui.",
+      kr: "사람들에게 자비를 베풀지 않는 자는 알라의 자비를 받지 못할 것이다.",
+      jp: "人を慈しまない者は、アッラーからも慈しまれない。"
+    },
+  },
+];
+
+// Doa Harian
+const dailyPrayers: PrayerItem[] = [
+  {
+    time: { id: "Pagi", en: "Morning", ar: "الصباح", fr: "Matin", kr: "아침", jp: "朝" },
+    arabic: "اللَّهُمَّ أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+    translation: {
+      id: "Ya Allah, kami telah memasuki waktu pagi dan kerajaan adalah milik-Mu, segala puji bagi-Mu, tidak ada Tuhan selain Engkau yang Esa, tidak ada sekutu bagi-Mu.",
+      en: "O Allah, we have entered the morning and the dominion belongs to Allah, all praise is due to Allah. There is no god but Allah alone, having no partner.",
+      ar: "اللَّهُمَّ أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+      fr: "Ô Allah, nous sommes au matin et la royauté appartient à Allah. Louange à Allah. Il n'y a de divinité qu'Allah, Seul sans associé.",
+      kr: "오 알라시여, 아침을 맞이하였고 주권은 알라께 있나이다. 모든 찬미는 알라께 있습니다.",
+      jp: "アッラーよ、私たちは朝を迎えました。主権はアッラーにあり、すべての称賛はアッラーにあります。"
+    },
+    meaning: {
+      id: "Doa pagi untuk memulai hari dengan mengingat Allah",
+      en: "Morning prayer to start the day remembering Allah",
+      ar: "دعاء الصباح لبدء اليوم بذكر الله",
+      fr: "Prière du matin pour commencer la journée",
+      kr: "알라를 기억하며 하루를 시작하는 아침 기도",
+      jp: "アッラーを念じて一日を始める朝の祈り"
+    },
+  },
+  {
+    time: { id: "Sore", en: "Evening", ar: "المساء", fr: "Soir", kr: "저녁", jp: "夕方" },
+    arabic: "اللَّهُمَّ أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+    translation: {
+      id: "Ya Allah, kami telah memasuki waktu sore dan kerajaan adalah milik-Mu, segala puji bagi-Mu, tidak ada Tuhan selain Engkau yang Esa, tidak ada sekutu bagi-Mu.",
+      en: "O Allah, we have entered the evening and the dominion belongs to Allah, all praise is due to Allah.",
+      ar: "اللَّهُمَّ أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+      fr: "Ô Allah, nous sommes au soir et la royauté appartient à Allah.",
+      kr: "오 알라시여, 저녁을 맞이하였고 주권은 알라께 있나이다.",
+      jp: "アッラーよ、私たちは夕方を迎えました。主権はアッラーにあります。"
+    },
+    meaning: {
+      id: "Doa sore untuk mengakhiri hari dengan mengingat Allah",
+      en: "Evening prayer to end the day remembering Allah",
+      ar: "دعاء المساء لختم اليوم بذكر الله",
+      fr: "Prière du soir pour terminer la journée",
+      kr: "알라를 기억하며 하루를 마감하는 저녁 기도",
+      jp: "アッラーを念じて一日を終える夕方の祈り"
+    },
+  },
+  {
+    time: { id: "Sebelum Tidur", en: "Before Sleep", ar: "قبل النوم", fr: "Avant de dormir", kr: "취침 전", jp: "就寝前" },
+    arabic: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+    translation: {
+      id: "Dengan nama-Mu, wahai Tuhanku, aku meletakkan lambungku, dan dengan-Mu aku mengangkatnya.",
+      en: "In Your name my Lord, I lie down, and in Your name I rise.",
+      ar: "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ",
+      fr: "En Ton nom, mon Seigneur, je me couche et en Ton nom je me lève.",
+      kr: "오 주님, 당신의 이름으로 제가 눕고, 당신의 이름으로 일어납니다.",
+      jp: "主よ、御名において私は横になり、御名において起き上がります。"
+    },
+    meaning: {
+      id: "Doa sebelum tidur untuk perlindungan",
+      en: "Prayer before sleep for protection",
+      ar: "دعاء قبل النوم للحماية",
+      fr: "Prière avant de dormir pour la protection",
+      kr: "보호를 위한 취침 전 기도",
+      jp: "保護のための就寝前の祈り"
+    },
+  },
+  {
+    time: { id: "Bangun Tidur", en: "Waking Up", ar: "الاستيقاظ", fr: "Au réveil", kr: "기상", jp: "起床" },
+    arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+    translation: {
+      id: "Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan kepada-Nya kami akan dibangkitkan.",
+      en: "All praise is due to Allah who gave us life after having given us death, and unto Him is the resurrection.",
+      ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      fr: "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et vers Lui est le retour.",
+      kr: "우리를 죽게 하신 후 다시 살리신 알라께 찬미를, 그리고 그분께로 부활이 있나이다.",
+      jp: "私たちを死なせた後に生かされたアッラーに称賛あれ。そして彼のもとへ復活がある。"
+    },
+    meaning: {
+      id: "Doa bangun tidur untuk mensyukuri kehidupan",
+      en: "Prayer upon waking to be grateful for life",
+      ar: "دعاء الاستيقاظ لشكر الله على الحياة",
+      fr: "Prière au réveil pour remercier la vie",
+      kr: "삶에 감사하는 기상 기도",
+      jp: "生命に感謝するための起床の祈り"
+    },
+  },
+];
+
+// Kategori (Translated Labels)
+const hadithCategories: CategoryItem[] = [
+  { name: { id: "Semua", en: "All", ar: "الكل", fr: "Tous", kr: "전체", jp: "すべて" }, value: "all" },
+  { name: { id: "Niat", en: "Intention", ar: "النية", fr: "Intention", kr: "의도", jp: "意図" }, value: "Niat" },
+  { name: { id: "Akhlak", en: "Character", ar: "الأخلاق", fr: "Caractère", kr: "성품", jp: "性格" }, value: "Akhlak" },
+  { name: { id: "Persaudaraan", en: "Brotherhood", ar: "الأخوة", fr: "Fraternité", kr: "형제애", jp: "同胞愛" }, value: "Persaudaraan" },
+  { name: { id: "Nasihat", en: "Advice", ar: "النصيحة", fr: "Conseil", kr: "조언", jp: "助言" }, value: "Nasihat" },
+  { name: { id: "Kasih Sayang", en: "Compassion", ar: "الرحمة", fr: "Compassion", kr: "자비", jp: "慈悲" }, value: "Kasih Sayang" },
+];
+
+// 5. Konten Halaman Statis
+const content: Record<Locale, PageContent> = {
+  id: {
+    pageTitle: "Hadits & Doa Harian",
+    pageDesc: "Hadits Pilihan & Doa untuk Memperkuat Iman",
+    dailyTitle: "Hadits Hari Ini",
+    dailySubtitle: "Hadits Pilihan",
+    collectionTitle: "Koleksi Hadits",
+    collectionDesc: "Hadits-hadits pilihan untuk memperkuat keimanan",
+    prayerTitle: "Doa Harian",
+    prayerDesc: "Doa-doa untuk berbagai waktu dalam sehari",
+    virtueTitle: "Keutamaan Hadits dan Doa",
+    virtueDesc: "Mengapa penting untuk mempelajari hadits dan berdoa",
+    virtueHadithTitle: "Keutamaan Hadits",
+    virtueHadithDesc: "Hadits adalah sumber hukum Islam kedua setelah Al-Qur'an. Mempelajari hadits membantu kita memahami ajaran Rasulullah SAW.",
+    virtueHadithQuote: `"Barangsiapa yang menghafal 40 hadits untuk umatku, maka Allah akan membangkitkannya pada hari kiamat sebagai seorang ahli fiqh." (HR. Abu Daud)`,
+    virtueDoaTitle: "Keutamaan Doa",
+    virtueDoaDesc: "Doa adalah senjata seorang muslim. Dengan berdoa, kita menunjukkan ketergantungan kita kepada Allah.",
+    virtueDoaQuote: `"Doa adalah ibadah." (HR. Tirmidzi)`
+  },
+  en: {
+    pageTitle: "Hadith & Daily Dua",
+    pageDesc: "Selected Hadith & Prayers to Strengthen Faith",
+    dailyTitle: "Hadith of the Day",
+    dailySubtitle: "Selected Hadith",
+    collectionTitle: "Hadith Collection",
+    collectionDesc: "Selected Hadiths to strengthen faith",
+    prayerTitle: "Daily Prayers",
+    prayerDesc: "Prayers for various times of the day",
+    virtueTitle: "Virtues of Hadith & Dua",
+    virtueDesc: "Why it is important to learn Hadith and Pray",
+    virtueHadithTitle: "Virtue of Hadith",
+    virtueHadithDesc: "Hadith is the second source of Islamic law after the Quran. Learning Hadith helps us understand the teachings of the Prophet.",
+    virtueHadithQuote: `"Whoever memorizes 40 hadiths for my Ummah, Allah will resurrect him on the Day of Judgment as a scholar." (Abu Daud)`,
+    virtueDoaTitle: "Virtue of Dua",
+    virtueDoaDesc: "Dua is the weapon of a believer. By praying, we show our dependence on Allah.",
+    virtueDoaQuote: `"Dua is worship." (Tirmidhi)`
+  },
+  ar: {
+    pageTitle: "الحديث والدعاء اليومي",
+    pageDesc: "مختارات من الأحاديث والأدعية لتقوية الإيمان",
+    dailyTitle: "حديث اليوم",
+    dailySubtitle: "حديث مختار",
+    collectionTitle: "مجموعة الأحاديث",
+    collectionDesc: "أحاديث مختارة لتقوية الإيمان",
+    prayerTitle: "الأدعية اليومية",
+    prayerDesc: "أدعية لأوقات مختلفة من اليوم",
+    virtueTitle: "فضل الحديث والدعاء",
+    virtueDesc: "أهمية تعلم الحديث والدعاء",
+    virtueHadithTitle: "فضل الحديث",
+    virtueHadithDesc: "الحديث هو المصدر الثاني للتشريع الإسلامي بعد القرآن. تعلم الحديث يساعدنا على فهم تعاليم الرسول صلى الله عليه وسلم.",
+    virtueHadithQuote: `"من حفظ على أمتي أربعين حديثاً بعثه الله يوم القيامة فقيهاً" (أبو داود)`,
+    virtueDoaTitle: "فضل الدعاء",
+    virtueDoaDesc: "الدعاء هو سلاح المؤمن. بالدعاء نظهر افتقارنا إلى الله.",
+    virtueDoaQuote: `"الدعاء هو العبادة" (الترمذي)`
+  },
+  fr: {
+    pageTitle: "Hadith & Douas Quotidiens",
+    pageDesc: "Hadiths choisis et prières pour renforcer la foi",
+    dailyTitle: "Hadith du Jour",
+    dailySubtitle: "Hadith Sélectionné",
+    collectionTitle: "Collection de Hadiths",
+    collectionDesc: "Hadiths sélectionnés pour renforcer la foi",
+    prayerTitle: "Prières Quotidiennes",
+    prayerDesc: "Prières pour différents moments de la journée",
+    virtueTitle: "Vertus des Hadiths et Douas",
+    virtueDesc: "Pourquoi il est important d'apprendre les hadiths et de prier",
+    virtueHadithTitle: "Vertu du Hadith",
+    virtueHadithDesc: "Le Hadith est la deuxième source de la loi islamique. Apprendre le Hadith nous aide à comprendre les enseignements du Prophète.",
+    virtueHadithQuote: `"Celui qui mémorise 40 hadiths pour ma communauté, Allah le ressuscitera le Jour du Jugement en tant que savant."`,
+    virtueDoaTitle: "Vertu de la Doua",
+    virtueDoaDesc: "La Doua est l'arme du croyant. En priant, nous montrons notre dépendance à Allah.",
+    virtueDoaQuote: `"L'invocation c'est l'adoration."`
+  },
+  kr: {
+    pageTitle: "하디스 & 매일의 두아",
+    pageDesc: "신앙을 강화하기 위한 엄선된 하디스와 기도",
+    dailyTitle: "오늘의 하디스",
+    dailySubtitle: "엄선된 하디스",
+    collectionTitle: "하디스 컬렉션",
+    collectionDesc: "신앙을 강화하기 위한 엄선된 하디스",
+    prayerTitle: "매일의 기도",
+    prayerDesc: "하루 중 다양한 시간을 위한 기도",
+    virtueTitle: "하디스와 두아의 미덕",
+    virtueDesc: "하디스를 배우고 기도하는 것이 중요한 이유",
+    virtueHadithTitle: "하디스의 미덕",
+    virtueHadithDesc: "하디스는 쿠란 다음으로 이슬람법의 두 번째 원천입니다. 하디스를 배우면 선지자의 가르침을 이해하는 데 도움이 됩니다.",
+    virtueHadithQuote: `"나의 공동체를 위해 40개의 하디스를 외우는 자는 심판의 날에 학자로 부활할 것이다."`,
+    virtueDoaTitle: "두아의 미덕",
+    virtueDoaDesc: "두아는 믿는 자의 무기입니다. 기도함으로써 우리는 알라에 대한 의존을 나타냅니다.",
+    virtueDoaQuote: `"두아는 예배이다."`
+  },
+  jp: {
+    pageTitle: "ハディース & 毎日のドゥア",
+    pageDesc: "信仰を強めるための厳選されたハディースと祈り",
+    dailyTitle: "今日のハディース",
+    dailySubtitle: "厳選されたハディース",
+    collectionTitle: "ハディース集",
+    collectionDesc: "信仰を強めるために選ばれたハディース",
+    prayerTitle: "毎日の祈り",
+    prayerDesc: "一日の様々な時間のための祈り",
+    virtueTitle: "ハディースとドゥアの徳",
+    virtueDesc: "ハディースを学び、祈ることの重要性",
+    virtueHadithTitle: "ハディースの徳",
+    virtueHadithDesc: "ハディースはクルアーンに次ぐイスラム法の第二の源泉です。ハディースを学ぶことは、預言者の教えを理解するのに役立ちます。",
+    virtueHadithQuote: `"私の共同体のために40のハディースを暗記する者は、審判の日に学者として復活するであろう。"`,
+    virtueDoaTitle: "ドゥアの徳",
+    virtueDoaDesc: "ドゥアは信者の武器です。祈ることによって、私たちはアッラーへの依存を示します。",
+    virtueDoaQuote: `"ドゥアは崇拝である。"`
+  }
+};
+
+// Fallback logic
+const page = content[currentLocale] || content['id'];
+
+// Helper Date (Formatted)
+const localeMap: Record<Locale, string> = {
+  id: "id-ID",
+  en: "en-US",
+  ar: "ar-SA",
+  fr: "fr-FR",
+  kr: "ko-KR",
+  jp: "ja-JP",
+};
+const formattedDate = new Date().toLocaleDateString(localeMap[currentLocale], {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+---
+
+<MainLayout
+  title={`${page.pageTitle} - IbadahApp`}
+  currentLocale={currentLocale}
+>
+  <section class="gradient-primary text-white py-12" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{page.pageTitle}</h1>
+        <p class="text-lg opacity-90">
+          {page.pageDesc}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.dailyTitle}</h2>
+        <p class="text-gray-600">{formattedDate}</p>
+      </div>
+
+      <div class="gradient-subtle rounded-2xl p-8 border border-accent">
+        <div class="text-center mb-6">
+          <div
+            class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-foreground mb-4">
+            {page.dailySubtitle}
+          </h3>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <p
+            class="text-2xl font-arabic text-right leading-relaxed mb-6"
+            dir="rtl"
+          >
+            {dailyHadithData.arabic}
+          </p>
+          <p class="text-lg text-gray-700 leading-relaxed mb-4 italic">
+            "{dailyHadithData.translation[currentLocale] || dailyHadithData.translation['id']}"
+          </p>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-primary font-medium"
+              >{dailyHadithData.source}</span
+            >
+            <button class="text-primary hover:opacity-80">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.collectionTitle}</h2>
+        <p class="text-gray-600">
+          {page.collectionDesc}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2 mb-8">
+        {
+          hadithCategories.map((category) => (
+            <button
+              class="px-4 py-2 rounded-full text-sm font-medium transition-colors"
+              class:list={[
+                category.value === "all"
+                  ? "bg-primary text-white"
+                  : "bg-gray-100 text-gray-700 hover:bg-accent-subtle hover:text-primary",
+              ]}
+              data-category={category.value}
+            >
+              {category.name[currentLocale] || category.name['id']}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="hadith-grid">
+        {
+          hadithCollection.map((hadith) => (
+            <div
+              class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200"
+              data-category={hadith.category}
+            >
+              <div class="flex items-start justify-between mb-4">
+                <span class="text-xs bg-accent-subtle text-primary px-3 py-1 rounded-full">
+                  {/* Translate category label from data map if needed, here just using value */}
+                  {hadith.category}
+                </span>
+                <button class="text-primary hover:opacity-80">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <p
+                class="text-xl font-arabic text-right leading-relaxed mb-4"
+                dir="rtl"
+              >
+                {hadith.arabic}
+              </p>
+              <p class="text-gray-700 leading-relaxed mb-4 italic">
+                "{hadith.translation[currentLocale] || hadith.translation['id']}"
+              </p>
+              <p class="text-sm text-primary font-medium">{hadith.source}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.prayerTitle}</h2>
+        <p class="text-gray-600">{page.prayerDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          dailyPrayers.map((prayer) => (
+            <div class="gradient-subtle rounded-xl p-6 border border-accent">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-foreground">
+                  {prayer.time[currentLocale] || prayer.time['id']}
+                </h3>
+                <button class="text-primary hover:opacity-80">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <p
+                class="text-lg font-arabic text-right leading-relaxed mb-4"
+                dir="rtl"
+              >
+                {prayer.arabic}
+              </p>
+              <p class="text-gray-700 leading-relaxed mb-3">
+                {prayer.translation[currentLocale] || prayer.translation['id']}
+              </p>
+              <p class="text-sm text-primary italic">
+                  {prayer.meaning[currentLocale] || prayer.meaning['id']}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.virtueTitle}
+        </h2>
+        <p class="text-gray-600">
+          {page.virtueDesc}
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start">
+            <div
+              class={`w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'} flex-shrink-0`}
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                {page.virtueHadithTitle}
+              </h3>
+              <p class="text-gray-600 mb-2">
+                {page.virtueHadithDesc}
+              </p>
+              <p class="text-sm text-gray-500 italic">
+                {page.virtueHadithQuote}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <div class="flex items-start">
+            <div
+              class={`w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'} flex-shrink-0`}
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                {page.virtueDoaTitle}
+              </h3>
+              <p class="text-gray-600 mb-2">
+                {page.virtueDoaDesc}
+              </p>
+              <p class="text-sm text-gray-500 italic">
+                {page.virtueDoaQuote}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll("[data-category]");
+      const hadithCards = document.querySelectorAll("#hadith-grid > div");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selectedCategory = button.getAttribute("data-category");
+
+          // Update button styles
+          filterButtons.forEach((btn) => {
+            btn.classList.remove("bg-primary", "text-white");
+            btn.classList.add(
+              "bg-gray-100",
+              "text-gray-700",
+              "hover:bg-accent-subtle",
+              "hover:text-primary"
+            );
+          });
+          button.classList.remove(
+            "bg-gray-100",
+            "text-gray-700",
+            "hover:bg-accent-subtle",
+            "hover:text-primary"
+          );
+          button.classList.add("bg-primary", "text-white");
+
+          // Filter cards
+          hadithCards.forEach((card) => {
+            const cardCategory = card.getAttribute("data-category");
+            if (
+              selectedCategory === "all" ||
+              cardCategory === selectedCategory
+            ) {
+              (card as HTMLElement).style.display = "block";
+            } else {
+              (card as HTMLElement).style.display = "none";
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
+    .font-arabic {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+  </style>
+</MainLayout>

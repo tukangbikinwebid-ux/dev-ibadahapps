@@ -1,0 +1,963 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { ui } from "../../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Locale
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. Tipe Data
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface KajianItem {
+  id: number;
+  title: LocalizedString;
+  speaker: string;
+  duration: string;
+  category: LocalizedString;
+  description: LocalizedString;
+  rating: number;
+  views: string;
+}
+
+interface RestoItem {
+  id: number;
+  name: LocalizedString;
+  address: LocalizedString;
+  rating: number;
+  distance: string;
+  cuisine: LocalizedString;
+  price: string;
+  halal: LocalizedString;
+}
+
+interface MasjidItem {
+  id: number;
+  name: LocalizedString;
+  address: LocalizedString;
+  distance: string;
+  capacity: string;
+  facilities: LocalizedString[];
+  prayerTimes: {
+    subuh: string;
+    dzuhur: string;
+    ashar: string;
+    maghrib: string;
+    isya: string;
+  };
+}
+
+// 4. MOCK DATA (6 BAHASA)
+
+const kajianData: KajianItem[] = [
+  {
+    id: 1,
+    title: { id: "Fiqh Sholat Lengkap", en: "Complete Prayer Fiqh", ar: "فقه الصلاة كامل", fr: "Fiqh complet de la prière", kr: "완전한 기도 피끄", jp: "完全な礼拝のフィクフ" },
+    speaker: "Ust. Syafiq Riza Basalamah",
+    duration: "1h 30m",
+    category: { id: "Fiqh", en: "Fiqh", ar: "فقه", fr: "Fiqh", kr: "피끄", jp: "フィクフ" },
+    description: {
+      id: "Pembahasan lengkap tentang tata cara sholat yang benar sesuai sunnah Rasulullah SAW",
+      en: "Complete discussion on correct prayer procedures according to the Sunnah",
+      ar: "شرح كامل لكيفية الصلاة الصحيحة وفق سنة النبي صلى الله عليه وسلم",
+      fr: "Discussion complète sur les procédures de prière correctes selon la Sunnah",
+      kr: "선지자의 순나에 따른 올바른 기도 절차에 대한 완전한 논의",
+      jp: "預言者のスンナに従った正しい礼拝手順についての完全な議論"
+    },
+    rating: 4.9,
+    views: "125K",
+  },
+  {
+    id: 2,
+    title: { id: "Sirah Nabawiyah", en: "Prophetic Biography", ar: "السيرة النبوية", fr: "Biographie Prophétique", kr: "예언자 전기", jp: "預言者伝" },
+    speaker: "Ust. Abdul Hakim bin Amir Abdat",
+    duration: "2h 15m",
+    category: { id: "Sejarah", en: "History", ar: "تاريخ", fr: "Histoire", kr: "역사", jp: "歴史" },
+    description: {
+      id: "Kisah perjalanan hidup Rasulullah SAW dari kelahiran hingga wafat",
+      en: "The life story of Prophet Muhammad SAW from birth to death",
+      ar: "قصة حياة الرسول صلى الله عليه وسلم من الولادة حتى الوفاة",
+      fr: "L'histoire de la vie du Prophète SAW de la naissance à la mort",
+      kr: "탄생부터 죽음까지 예언자 무함마드 SAW의 생애",
+      jp: "誕生から死までの預言者ムハンマドSAWの生涯"
+    },
+    rating: 4.8,
+    views: "98K",
+  },
+  {
+    id: 3,
+    title: { id: "Tafsir Al-Qur'an Juz 1", en: "Quran Tafsir Juz 1", ar: "تفسير القرآن الجزء 1", fr: "Tafsir Coran Juz 1", kr: "쿠란 타프시르 주즈 1", jp: "クルアーン・タフシール・ジュズ1" },
+    speaker: "Ust. Yazid bin Abdul Qadir Jawas",
+    duration: "1h 45m",
+    category: { id: "Tafsir", en: "Tafsir", ar: "تفسير", fr: "Tafsir", kr: "타프시르", jp: "タフシール" },
+    description: {
+      id: "Penjelasan mendalam tentang makna dan hikmah dalam Al-Qur'an",
+      en: "In-depth explanation of meanings and wisdom in the Quran",
+      ar: "شرح متعمق للمعاني والحكم في القرآن",
+      fr: "Explication approfondie des significations et de la sagesse du Coran",
+      kr: "쿠란의 의미와 지혜에 대한 심층적인 설명",
+      jp: "クルアーンの意味と知恵に関する詳細な説明"
+    },
+    rating: 4.7,
+    views: "87K",
+  },
+  {
+    id: 4,
+    title: { id: "Akhlak Muslim", en: "Muslim Character", ar: "أخلاق المسلم", fr: "Caractère Musulman", kr: "무슬림 인격", jp: "ムスリムの人格" },
+    speaker: "Ust. Anas Burhanuddin",
+    duration: "1h 20m",
+    category: { id: "Akhlak", en: "Character", ar: "أخلاق", fr: "Caractère", kr: "인격", jp: "人格" },
+    description: {
+      id: "Panduan membentuk akhlak yang mulia sesuai ajaran Islam",
+      en: "Guide to building noble character according to Islamic teachings",
+      ar: "دليل لبناء الأخلاق النبيلة وفق التعاليم الإسلامية",
+      fr: "Guide pour construire un caractère noble selon les enseignements islamiques",
+      kr: "이슬람 가르침에 따라 고귀한 인격을 형성하기 위한 가이드",
+      jp: "イスラムの教えに従って高潔な人格を形成するためのガイド"
+    },
+    rating: 4.9,
+    views: "156K",
+  },
+  {
+    id: 5,
+    title: { id: "Fiqh Puasa & Zakat", en: "Fasting & Zakat Fiqh", ar: "فقه الصيام والزكاة", fr: "Fiqh du Jeûne & Zakat", kr: "단식 & 자카트 피끄", jp: "断食とザカートのフィクフ" },
+    speaker: "Ust. Syafiq Riza Basalamah",
+    duration: "1h 55m",
+    category: { id: "Fiqh", en: "Fiqh", ar: "فقه", fr: "Fiqh", kr: "피끄", jp: "フィクフ" },
+    description: {
+      id: "Pembahasan mendalam tentang hukum puasa dan zakat dalam Islam",
+      en: "In-depth discussion on the laws of fasting and zakat in Islam",
+      ar: "مناقشة متعمقة لأحكام الصيام والزكاة في الإسلام",
+      fr: "Discussion approfondie sur les lois du jeûne et de la zakat en Islam",
+      kr: "이슬람에서의 단식과 자카트 법에 대한 심층 토론",
+      jp: "イスラム教における断食とザカートの法に関する詳細な議論"
+    },
+    rating: 4.8,
+    views: "112K",
+  },
+  {
+    id: 6,
+    title: { id: "Hadits Arbain Nawawi", en: "Arbain Nawawi Hadith", ar: "الأربعون النووية", fr: "Hadith Arbain Nawawi", kr: "아르바인 나와위 하디스", jp: "アルバイン・ナワウィ・ハディース" },
+    speaker: "Ust. Abdul Hakim bin Amir Abdat",
+    duration: "2h 30m",
+    category: { id: "Hadits", en: "Hadith", ar: "حديث", fr: "Hadith", kr: "하디스", jp: "ハディース" },
+    description: {
+      id: "Penjelasan 40 hadits pilihan Imam Nawawi dengan sanad yang shahih",
+      en: "Explanation of Imam Nawawi's 40 selected hadiths with authentic chains",
+      ar: "شرح الأربعين حديثاً المختارة للإمام النووي بسند صحيح",
+      fr: "Explication des 40 hadiths choisis par l'Imam Nawawi",
+      kr: "이맘 나와위가 선정한 40개의 하디스에 대한 설명",
+      jp: "イマーム・ナワウィが選んだ40のハディースの解説"
+    },
+    rating: 4.9,
+    views: "134K",
+  },
+  {
+    id: 7,
+    title: { id: "Tafsir Al-Qur'an Juz 2", en: "Quran Tafsir Juz 2", ar: "تفسير القرآن الجزء 2", fr: "Tafsir Coran Juz 2", kr: "쿠란 타프시르 주즈 2", jp: "クルアーン・タフシール・ジュズ2" },
+    speaker: "Ust. Yazid bin Abdul Qadir Jawas",
+    duration: "1h 50m",
+    category: { id: "Tafsir", en: "Tafsir", ar: "تفسير", fr: "Tafsir", kr: "타프시르", jp: "タフシール" },
+    description: {
+      id: "Kajian tafsir Al-Qur'an juz kedua dengan pendekatan salaf",
+      en: "Study of the second juz of Quran tafsir with a Salaf approach",
+      ar: "دراسة تفسير الجزء الثاني من القرآن بمنهج السلف",
+      fr: "Étude du deuxième juz du tafsir du Coran avec une approche Salaf",
+      kr: "살라프 접근법을 통한 쿠란 타프시르 두 번째 주즈 연구",
+      jp: "サラフのアプローチによるクルアーン・タフシール第2ジュズの研究"
+    },
+    rating: 4.6,
+    views: "78K",
+  },
+  {
+    id: 8,
+    title: { id: "Aqidah Ahlus Sunnah", en: "Ahlus Sunnah Creed", ar: "عقيدة أهل السنة", fr: "Croyance Ahlus Sunnah", kr: "아흘루스 순나 교리", jp: "アフル・スンナの信条" },
+    speaker: "Ust. Anas Burhanuddin",
+    duration: "2h 10m",
+    category: { id: "Aqidah", en: "Creed", ar: "عقيدة", fr: "Croyance", kr: "아키다", jp: "アキーダ" },
+    description: {
+      id: "Pembahasan aqidah yang benar sesuai manhaj Ahlus Sunnah wal Jama'ah",
+      en: "Discussion of correct creed according to Ahlus Sunnah wal Jama'ah methodology",
+      ar: "مناقشة العقيدة الصحيحة وفق منهج أهل السنة والجماعة",
+      fr: "Discussion de la croyance correcte selon la méthodologie Ahlus Sunnah wal Jama'ah",
+      kr: "아흘루스 순나 왈 자마아 방법론에 따른 올바른 교리 토론",
+      jp: "アフル・スンナ・ワル・ジャマーアの方法論に基づく正しい信条の議論"
+    },
+    rating: 4.9,
+    views: "167K",
+  },
+];
+
+const restoData: RestoItem[] = [
+  {
+    id: 1,
+    name: { id: "Restoran Barokah", en: "Barokah Restaurant", ar: "مطعم بركة", fr: "Restaurant Barokah", kr: "바로카 레스토랑", jp: "バロカレストラン" },
+    address: { id: "Jl. Kebon Jeruk No. 10, Jakarta Barat", en: "10 Kebon Jeruk St, West Jakarta" },
+    rating: 4.5,
+    distance: "2.5 km",
+    cuisine: { id: "Nusantara", en: "Indonesian", ar: "إندونيسي", fr: "Indonésien", kr: "인도네시아", jp: "インドネシア料理" },
+    price: "Rp 25.000 - 50.000",
+    halal: { id: "Bersertifikat MUI", en: "MUI Certified", ar: "معتمد من مجلس العلماء", fr: "Certifié MUI", kr: "MUI 인증", jp: "MUI認証" },
+  },
+  {
+    id: 2,
+    name: { id: "Warung Halal Nikmat", en: "Nikmat Halal Stall", ar: "مقهى حلال نكمت", fr: "Stand Halal Nikmat", kr: "니크맛 할랄 스톨", jp: "ニクマットハラール屋台" },
+    address: { id: "Jl. Sudirman No. 50, Jakarta Selatan", en: "50 Sudirman St, South Jakarta" },
+    rating: 4.8,
+    distance: "1.2 km",
+    cuisine: { id: "Padang", en: "Padang", ar: "بادانج", fr: "Padang", kr: "파당", jp: "パダン料理" },
+    price: "Rp 15.000 - 35.000",
+    halal: { id: "Bersertifikat MUI", en: "MUI Certified", ar: "معتمد من مجلس العلماء", fr: "Certifié MUI", kr: "MUI 인증", jp: "MUI認証" },
+  },
+  {
+    id: 3,
+    name: { id: "Dapur Muslimah", en: "Muslimah Kitchen", ar: "مطبخ مسلمة", fr: "Cuisine Muslimah", kr: "무슬림아 키친", jp: "ムスリマキッチン" },
+    address: { id: "Jl. Thamrin No. 12, Jakarta Pusat", en: "12 Thamrin St, Central Jakarta" },
+    rating: 4.2,
+    distance: "3.1 km",
+    cuisine: { id: "Jawa", en: "Javanese", ar: "جاوي", fr: "Javanais", kr: "자바", jp: "ジャワ料理" },
+    price: "Rp 20.000 - 40.000",
+    halal: { id: "Bersertifikat MUI", en: "MUI Certified", ar: "معتمد من مجلس العلماء", fr: "Certifié MUI", kr: "MUI 인증", jp: "MUI認証" },
+  },
+  {
+    id: 4,
+    name: { id: "Cafe Halal Corner", en: "Halal Corner Cafe", ar: "مقهى الركن الحلال", fr: "Café Coin Halal", kr: "할랄 코너 카페", jp: "ハラールコーナーカフェ" },
+    address: { id: "Jl. Gatot Subroto No. 88, Jakarta Selatan", en: "88 Gatot Subroto St, South Jakarta" },
+    rating: 4.6,
+    distance: "4.2 km",
+    cuisine: { id: "Western", en: "Western", ar: "غربي", fr: "Occidental", kr: "양식", jp: "西洋料理" },
+    price: "Rp 35.000 - 75.000",
+    halal: { id: "Bersertifikat MUI", en: "MUI Certified", ar: "معتمد من مجلس العلماء", fr: "Certifié MUI", kr: "MUI 인증", jp: "MUI認証" },
+  },
+];
+
+const masjidData: MasjidItem[] = [
+  {
+    id: 1,
+    name: { id: "Masjid Agung Jakarta", en: "Jakarta Grand Mosque", ar: "مسجد جاكرتا الكبير", fr: "Grande Mosquée de Jakarta", kr: "자카르타 그랜드 모스크", jp: "ジャカルタ・グランド・モスク" },
+    address: { id: "Jl. Raya No. 1, Jakarta Pusat", en: "1 Raya St, Central Jakarta" },
+    distance: "0.8 km",
+    capacity: "5000",
+    facilities: [
+        { id: "Parkir luas", en: "Large Parking", ar: "موقف سيارات واسع", fr: "Grand Parking", kr: "넓은 주차장", jp: "広い駐車場" },
+        { id: "AC", en: "AC", ar: "تكييف", fr: "Climatisation", kr: "에어컨", jp: "エアコン" },
+        { id: "Sound system", en: "Sound System", ar: "نظام صوتي", fr: "Système Audio", kr: "음향 시스템", jp: "音響システム" },
+        { id: "Wudhu terpisah", en: "Separate Wudhu", ar: "وضوء منفصل", fr: "Wudhu Séparé", kr: "분리된 우두", jp: "別のウドゥ" }
+    ],
+    prayerTimes: { subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
+  },
+  {
+    id: 2,
+    name: { id: "Masjid Al-Hikmah", en: "Al-Hikmah Mosque", ar: "مسجد الحكمة", fr: "Mosquée Al-Hikmah", kr: "알-히크마 모스크", jp: "アル・ヒクマ・モスク" },
+    address: { id: "Jl. Damai No. 23, Jakarta Selatan", en: "23 Damai St, South Jakarta" },
+    distance: "1.5 km",
+    capacity: "2000",
+    facilities: [
+        { id: "Parkir", en: "Parking", ar: "موقف", fr: "Parking", kr: "주차장", jp: "駐車場" },
+        { id: "AC", en: "AC", ar: "تكييف", fr: "Climatisation", kr: "에어컨", jp: "エアコン" },
+        { id: "Perpustakaan", en: "Library", ar: "مكتبة", fr: "Bibliothèque", kr: "도서관", jp: "図書館" },
+        { id: "Kajian rutin", en: "Regular Lectures", ar: "دروس منتظمة", fr: "Conférences régulières", kr: "정기 강연", jp: "定期講義" }
+    ],
+    prayerTimes: { subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
+  },
+  {
+    id: 3,
+    name: { id: "Musholla Nurul Iman", en: "Nurul Iman Musholla", ar: "مصلى نور الإيمان", fr: "Musholla Nurul Iman", kr: "누룰 이만 무솔라", jp: "ヌルル・イマン・ムショラ" },
+    address: { id: "Komplek Perumahan Indah, Jakarta Timur", en: "Indah Housing Complex, East Jakarta" },
+    distance: "0.5 km",
+    capacity: "500",
+    facilities: [
+        { id: "Parkir", en: "Parking", ar: "موقف", fr: "Parking", kr: "주차장", jp: "駐車場" },
+        { id: "AC", en: "AC", ar: "تكييف", fr: "Climatisation", kr: "에어컨", jp: "エアコン" },
+        { id: "Taman bermain", en: "Playground", ar: "ملعب", fr: "Aire de jeux", kr: "놀이터", jp: "遊び場" }
+    ],
+    prayerTimes: { subuh: "04:30", dzuhur: "12:00", ashar: "15:20", maghrib: "18:00", isya: "19:15" },
+  },
+];
+
+// 5. Data UI Statis (Kategori & Labels)
+const categories = [
+  { name: { id: "Kajian", en: "Lectures", ar: "محاضرات", fr: "Conférences", kr: "강연", jp: "講義" }, value: "kajian" },
+  { name: { id: "Resto Halal", en: "Halal Resto", ar: "مطاعم حلال", fr: "Resto Halal", kr: "할랄 식당", jp: "ハラールレストラン" }, value: "resto" },
+  { name: { id: "Masjid", en: "Mosque", ar: "مساجد", fr: "Mosquée", kr: "모스크", jp: "モスク" }, value: "masjid" },
+];
+
+const speakers = [
+  { name: { id: "Semua Ustadz", en: "All Speakers", ar: "كل المحاضرين", fr: "Tous les orateurs", kr: "모든 연사", jp: "すべての講演者" }, value: "all" },
+  { name: { id: "Ust. Syafiq Riza Basalamah" }, value: "Ust. Syafiq Riza Basalamah" },
+  { name: { id: "Ust. Abdul Hakim bin Amir Abdat" }, value: "Ust. Abdul Hakim bin Amir Abdat" },
+  { name: { id: "Ust. Yazid bin Abdul Qadir Jawas" }, value: "Ust. Yazid bin Abdul Qadir Jawas" },
+  { name: { id: "Ust. Anas Burhanuddin" }, value: "Ust. Anas Burhanuddin" },
+];
+
+const content = {
+  id: {
+    pageTitle: "Kajian, Halal & Masjid",
+    pageDesc: "Temukan Kajian, Resto Halal, dan Masjid Terdekat",
+    kajianTitle: "Kajian Audio",
+    kajianDesc: "Dengarkan kajian dari ustadz-ustadz terpercaya",
+    by: "Oleh:",
+    view: "Lihat",
+    views: "dilihat",
+    restoTitle: "Restoran Halal Terdekat",
+    restoDesc: "Temukan restoran halal terpercaya di sekitar Anda",
+    masjidTitle: "Masjid Terdekat",
+    masjidDesc: "Temukan masjid terdekat untuk beribadah",
+    capacity: "Kapasitas",
+    facilities: "Fasilitas:",
+    prayerSchedule: "Jadwal Sholat:",
+    routeBtn: "Lihat Rute",
+    subuh: "Subuh", dzuhur: "Dzuhur", ashar: "Ashar", maghrib: "Maghrib", isya: "Isya",
+    jamaah: "jamaah",
+    infoTitle: "Tips Mencari Tempat Ibadah & Makanan Halal",
+    infoDesc: "Panduan untuk menemukan tempat yang tepat",
+    tipsKajianTitle: "Kajian",
+    tipsKajianDesc: "Pilih kajian dari ustadz yang memiliki sanad keilmuan yang jelas dan terpercaya",
+    tipsRestoTitle: "Resto Halal",
+    tipsRestoDesc: "Pastikan restoran memiliki sertifikat halal MUI yang masih berlaku",
+    tipsMasjidTitle: "Masjid",
+    tipsMasjidDesc: "Pilih masjid yang memiliki fasilitas lengkap dan lingkungan yang kondusif"
+  },
+  en: {
+    pageTitle: "Lectures, Halal & Mosque",
+    pageDesc: "Find Lectures, Halal Restaurants, and Nearby Mosques",
+    kajianTitle: "Audio Lectures",
+    kajianDesc: "Listen to lectures from trusted scholars",
+    by: "By:",
+    view: "View",
+    views: "views",
+    restoTitle: "Nearby Halal Restaurants",
+    restoDesc: "Find trusted halal restaurants around you",
+    masjidTitle: "Nearby Mosques",
+    masjidDesc: "Find the nearest mosque for worship",
+    capacity: "Capacity",
+    facilities: "Facilities:",
+    prayerSchedule: "Prayer Schedule:",
+    routeBtn: "Get Directions",
+    subuh: "Fajr", dzuhur: "Dhuhr", ashar: "Asr", maghrib: "Maghrib", isya: "Isha",
+    jamaah: "worshippers",
+    infoTitle: "Tips for Finding Worship Places & Halal Food",
+    infoDesc: "Guide to finding the right places",
+    tipsKajianTitle: "Lectures",
+    tipsKajianDesc: "Choose lectures from scholars with clear and trusted knowledge lineage",
+    tipsRestoTitle: "Halal Resto",
+    tipsRestoDesc: "Ensure the restaurant has a valid Halal certification",
+    tipsMasjidTitle: "Mosque",
+    tipsMasjidDesc: "Choose mosques with complete facilities and a conducive environment"
+  },
+  ar: {
+    pageTitle: "محاضرات، حلال ومساجد",
+    pageDesc: "ابحث عن محاضرات ومطاعم حلال ومساجد قريبة",
+    kajianTitle: "محاضرات صوتية",
+    kajianDesc: "استمع إلى محاضرات من علماء موثوقين",
+    by: "بواسطة:",
+    view: "عرض",
+    views: "مشاهدة",
+    restoTitle: "مطاعم حلال قريبة",
+    restoDesc: "ابحث عن مطاعم حلال موثوقة من حولك",
+    masjidTitle: "مساجد قريبة",
+    masjidDesc: "ابحث عن أقرب مسجد للعبادة",
+    capacity: "السعة",
+    facilities: "المرافق:",
+    prayerSchedule: "مواقيت الصلاة:",
+    routeBtn: "احصل على الاتجاهات",
+    subuh: "الفجر", dzuhur: "الظهر", ashar: "العصر", maghrib: "المغرب", isya: "العشاء",
+    jamaah: "مصل",
+    infoTitle: "نصائح للعثور على أماكن العبادة والطعام الحلال",
+    infoDesc: "دليل للعثور على الأماكن المناسبة",
+    tipsKajianTitle: "محاضرات",
+    tipsKajianDesc: "اختر محاضرات من علماء لديهم سند علمي واضح وموثوق",
+    tipsRestoTitle: "مطاعم حلال",
+    tipsRestoDesc: "تأكد من أن المطعم لديه شهادة حلال صالحة",
+    tipsMasjidTitle: "مسجد",
+    tipsMasjidDesc: "اختر المساجد ذات المرافق الكاملة والبيئة المناسبة"
+  },
+  fr: {
+    pageTitle: "Conférences, Halal & Mosquée",
+    pageDesc: "Trouvez des conférences, des restaurants halal et des mosquées à proximité",
+    kajianTitle: "Conférences Audio",
+    kajianDesc: "Écoutez des conférences d'érudits de confiance",
+    by: "Par :",
+    view: "Voir",
+    views: "vues",
+    restoTitle: "Restaurants Halal à Proximité",
+    restoDesc: "Trouvez des restaurants halal de confiance autour de vous",
+    masjidTitle: "Mosquées à Proximité",
+    masjidDesc: "Trouvez la mosquée la plus proche pour le culte",
+    capacity: "Capacité",
+    facilities: "Installations :",
+    prayerSchedule: "Horaire de prière :",
+    routeBtn: "Obtenir l'itinéraire",
+    subuh: "Fajr", dzuhur: "Dhuhr", ashar: "Asr", maghrib: "Maghrib", isya: "Isha",
+    jamaah: "fidèles",
+    infoTitle: "Conseils pour trouver des lieux de culte et de la nourriture halal",
+    infoDesc: "Guide pour trouver les bons endroits",
+    tipsKajianTitle: "Conférences",
+    tipsKajianDesc: "Choisissez des conférences d'érudits avec une lignée de connaissances claire et fiable",
+    tipsRestoTitle: "Resto Halal",
+    tipsRestoDesc: "Assurez-vous que le restaurant possède une certification Halal valide",
+    tipsMasjidTitle: "Mosquée",
+    tipsMasjidDesc: "Choisissez des mosquées avec des installations complètes et un environnement propice"
+  },
+  kr: {
+    pageTitle: "강연, 할랄 & 모스크",
+    pageDesc: "강연, 할랄 레스토랑 및 인근 모스크 찾기",
+    kajianTitle: "오디오 강연",
+    kajianDesc: "신뢰할 수 있는 학자들의 강연 듣기",
+    by: "강사:",
+    view: "보기",
+    views: "조회수",
+    restoTitle: "인근 할랄 레스토랑",
+    restoDesc: "주변의 신뢰할 수 있는 할랄 레스토랑 찾기",
+    masjidTitle: "인근 모스크",
+    masjidDesc: "예배를 위한 가장 가까운 모스크 찾기",
+    capacity: "수용 인원",
+    facilities: "시설:",
+    prayerSchedule: "기도 시간표:",
+    routeBtn: "길 찾기",
+    subuh: "파즈르", dzuhur: "주흐르", ashar: "아스르", maghrib: "마그리브", isya: "이샤",
+    jamaah: "명",
+    infoTitle: "예배 장소 및 할랄 음식 찾기 팁",
+    infoDesc: "올바른 장소를 찾기 위한 가이드",
+    tipsKajianTitle: "강연",
+    tipsKajianDesc: "명확하고 신뢰할 수 있는 지식 계보를 가진 학자의 강연을 선택하세요",
+    tipsRestoTitle: "할랄 식당",
+    tipsRestoDesc: "식당이 유효한 할랄 인증을 보유하고 있는지 확인하세요",
+    tipsMasjidTitle: "모스크",
+    tipsMasjidDesc: "완벽한 시설과 도움이 되는 환경을 갖춘 모스크를 선택하세요"
+  },
+  jp: {
+    pageTitle: "講義、ハラール & モスク",
+    pageDesc: "講義、ハラールレストラン、近くのモスクを探す",
+    kajianTitle: "オーディオ講義",
+    kajianDesc: "信頼できる学者の講義を聞く",
+    by: "講師：",
+    view: "表示",
+    views: "回視聴",
+    restoTitle: "近くのハラールレストラン",
+    restoDesc: "周辺の信頼できるハラールレストランを探す",
+    masjidTitle: "近くのモスク",
+    masjidDesc: "礼拝のための最寄りのモスクを探す",
+    capacity: "収容人数",
+    facilities: "設備：",
+    prayerSchedule: "礼拝スケジュール：",
+    routeBtn: "ルートを検索",
+    subuh: "ファジュル", dzuhur: "ズフル", ashar: "アスル", maghrib: "マグリブ", isya: "イシャ",
+    jamaah: "人",
+    infoTitle: "礼拝場所とハラール食品を見つけるヒント",
+    infoDesc: "適切な場所を見つけるためのガイド",
+    tipsKajianTitle: "講義",
+    tipsKajianDesc: "明確で信頼できる知識の系譜を持つ学者の講義を選んでください",
+    tipsRestoTitle: "ハラールレストラン",
+    tipsRestoDesc: "レストランが有効なハラール認証を持っていることを確認してください",
+    tipsMasjidTitle: "モスク",
+    tipsMasjidDesc: "充実した設備と助けになる環境を備えたモスクを選んでください"
+  }
+};
+
+const page = content[currentLocale] || content['id'];
+
+// 6. Data Processing: Convert to Single Language for Client-Side Script
+// Ini penting agar script di browser menerima data yang sudah bersih (string)
+const localizedKajianData = kajianData.map(item => ({
+  ...item,
+  title: (item.title as any)[currentLocale] || (item.title as any)['id'],
+  category: (item.category as any)[currentLocale] || (item.category as any)['id'],
+  description: (item.description as any)[currentLocale] || (item.description as any)['id'],
+}));
+
+---
+
+<MainLayout
+  title={`${page.pageTitle} - IbadahApp`}
+  currentLocale={currentLocale}
+>
+  <section class="gradient-primary text-white py-12" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          {page.pageTitle}
+        </h1>
+        <p class="text-lg opacity-90">
+          {page.pageDesc}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 bg-white border-b" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-center">
+        <div class="bg-gray-100 rounded-lg p-1">
+          {
+            categories.map((category) => (
+              <button
+                class="px-6 py-3 rounded-md text-sm font-medium transition-colors"
+                class:list={[
+                  category.value === "kajian"
+                    ? "bg-primary text-white"
+                    : "text-gray-700 hover:opacity-80",
+                ]}
+                data-tab={category.value}
+              >
+                {(category.name as any)[currentLocale] || (category.name as any)['id']}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" id="tab-kajian" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.kajianTitle}</h2>
+        <p class="text-gray-600 mb-6">
+          {page.kajianDesc}
+        </p>
+
+        <div class="flex justify-center">
+          <div class="relative">
+            <select
+              id="speaker-filter"
+              class="appearance-none bg-white border border-gray-300 rounded-lg px-4 py-2 pr-8 text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent shadow-sm"
+            >
+              {
+                speakers.map((speaker) => (
+                  <option value={speaker.value}>{(speaker.name as any)[currentLocale] || (speaker.name as any)['id']}</option>
+                ))
+              }
+            </select>
+            <div
+              class={`absolute inset-y-0 ${isRTL ? 'left-0' : 'right-0'} flex items-center px-2 pointer-events-none`}
+            >
+              <svg
+                class="w-4 h-4 text-gray-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="kajian-grid">
+        {
+          localizedKajianData.map((kajian) => (
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200">
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                    {kajian.title}
+                  </h3>
+                  <p class="text-sm text-gray-600 mb-2">
+                    {page.by} {kajian.speaker}
+                  </p>
+                  <p class="text-sm text-gray-500 mb-3">{kajian.description}</p>
+                </div>
+                <button class={`text-primary hover:opacity-80 ${isRTL ? 'mr-4' : 'ml-4'}`}>
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                  <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                    {kajian.category}
+                  </span>
+                  <span class="text-sm text-gray-500">{kajian.duration}</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <div class="flex items-center">
+                    <svg
+                      class="w-4 h-4 text-yellow-400"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                    </svg>
+                    <span class={`text-sm text-gray-600 ${isRTL ? 'mr-1' : 'ml-1'}`}>
+                      {kajian.rating}
+                    </span>
+                  </div>
+                  <span class="text-sm text-gray-500">
+                    {kajian.views} {page.views}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50 hidden" id="tab-resto" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.restoTitle}
+        </h2>
+        <p class="text-gray-600">
+          {page.restoDesc}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {
+          restoData.map((resto) => (
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200">
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                    {(resto.name as any)[currentLocale] || (resto.name as any)['id']}
+                  </h3>
+                  <p class="text-sm text-gray-600 mb-2">{(resto.address as any)[currentLocale] || (resto.address as any)['id']}</p>
+                  <p class="text-sm text-gray-500 mb-3">
+                    {(resto.cuisine as any)[currentLocale] || (resto.cuisine as any)['id']} • {resto.price}
+                  </p>
+                </div>
+                <button class={`text-primary hover:opacity-80 ${isRTL ? 'mr-4' : 'ml-4'}`}>
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                  <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                    {(resto.halal as any)[currentLocale] || (resto.halal as any)['id']}
+                  </span>
+                  <span class="text-sm text-gray-500">{resto.distance}</span>
+                </div>
+                <div class="flex items-center">
+                  <svg
+                    class="w-4 h-4 text-yellow-400"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                  <span class={`text-sm text-gray-600 ${isRTL ? 'mr-1' : 'ml-1'}`}>{resto.rating}</span>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50 hidden" id="tab-masjid" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.masjidTitle}</h2>
+        <p class="text-gray-600">{page.masjidDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          masjidData.map((masjid) => (
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200">
+              <div class="flex items-start justify-between mb-4">
+                <div class="flex-1">
+                  <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                    {(masjid.name as any)[currentLocale] || (masjid.name as any)['id']}
+                  </h3>
+                  <p class="text-sm text-gray-600 mb-2">{(masjid.address as any)[currentLocale] || (masjid.address as any)['id']}</p>
+                  <p class="text-sm text-gray-500 mb-3">
+                    {page.capacity}: {masjid.capacity} {page.jamaah}
+                  </p>
+                </div>
+                <button class={`text-primary hover:opacity-80 ${isRTL ? 'mr-4' : 'ml-4'}`}>
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="text-sm font-medium text-gray-900 mb-2">
+                  {page.facilities}
+                </h4>
+                <div class="flex flex-wrap gap-1">
+                  {masjid.facilities.map((facility) => (
+                    <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                      {(facility as any)[currentLocale] || (facility as any)['id']}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="text-sm font-medium text-gray-900 mb-2">
+                  {page.prayerSchedule}
+                </h4>
+                <div class="grid grid-cols-5 gap-2 text-xs">
+                  <div class="text-center">
+                    <div class="font-medium">{page.subuh}</div>
+                    <div class="text-gray-600">{masjid.prayerTimes.subuh}</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="font-medium">{page.dzuhur}</div>
+                    <div class="text-gray-600">{masjid.prayerTimes.dzuhur}</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="font-medium">{page.ashar}</div>
+                    <div class="text-gray-600">{masjid.prayerTimes.ashar}</div>
+                  </div>
+                  <div class="text-center">
+                    <div class="font-medium">{page.maghrib}</div>
+                    <div class="text-gray-600">
+                      {masjid.prayerTimes.maghrib}
+                    </div>
+                  </div>
+                  <div class="text-center">
+                    <div class="font-medium">{page.isya}</div>
+                    <div class="text-gray-600">{masjid.prayerTimes.isya}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-500">{masjid.distance}</span>
+                <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 transition-colors">
+                  {page.routeBtn}
+                </button>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.infoTitle}
+        </h2>
+        <p class="text-gray-600">{page.infoDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-6 bg-gradient-to-br gradient-subtle rounded-xl border border-accent">
+          <div class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.tipsKajianTitle}</h3>
+          <p class="text-sm text-gray-600">
+            {page.tipsKajianDesc}
+          </p>
+        </div>
+
+        <div class="text-center p-6 bg-gradient-to-br gradient-subtle rounded-xl border border-accent">
+          <div class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.tipsRestoTitle}</h3>
+          <p class="text-sm text-gray-600">
+            {page.tipsRestoDesc}
+          </p>
+        </div>
+
+        <div class="text-center p-6 bg-gradient-to-br gradient-subtle rounded-xl border border-accent">
+          <div class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg
+              class="w-8 h-8 text-primary"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              ></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.tipsMasjidTitle}</h3>
+          <p class="text-sm text-gray-600">
+            {page.tipsMasjidDesc}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ localizedKajianData, page, isRTL }}>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabButtons = document.querySelectorAll("[data-tab]");
+      const tabContents = document.querySelectorAll('[id^="tab-"]');
+      const speakerFilter = document.getElementById("speaker-filter");
+      const kajianGrid = document.getElementById("kajian-grid");
+
+      // Use Server-Preprocessed Data
+      const kajianData = localizedKajianData;
+
+      function renderKajianCards(data) {
+        if (!kajianGrid) return;
+
+        kajianGrid.innerHTML = data
+          .map(
+            (kajian) => `
+          <div class="bg-white rounded-xl p-6 shadow-sm border border-accent hover:shadow-md transition-all duration-200">
+            <div class="flex items-start justify-between mb-4">
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                  ${kajian.title}
+                </h3>
+                <p class="text-sm text-gray-600 mb-2">
+                  ${page.by} ${kajian.speaker}
+                </p>
+                <p class="text-sm text-gray-500 mb-3">${kajian.description}</p>
+              </div>
+              <button class="text-primary hover:opacity-80 ${isRTL ? 'mr-4' : 'ml-4'}">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center space-x-4">
+                <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                  ${kajian.category}
+                </span>
+                <span class="text-sm text-gray-500 ${isRTL ? 'mr-2' : 'ml-2'}">${kajian.duration}</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <div class="flex items-center">
+                  <svg
+                    class="w-4 h-4 text-yellow-400"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                  <span class="text-sm text-gray-600 ${isRTL ? 'mr-1' : 'ml-1'}">
+                    ${kajian.rating}
+                  </span>
+                </div>
+                <span class="text-sm text-gray-500 ${isRTL ? 'mr-2' : 'ml-2'}">
+                  ${kajian.views} ${page.views}
+                </span>
+              </div>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function filterKajianBySpeaker(speaker) {
+        if (speaker === "all") {
+          renderKajianCards(kajianData);
+        } else {
+          const filteredData = kajianData.filter(
+            (kajian) => kajian.speaker === speaker
+          );
+          renderKajianCards(filteredData);
+        }
+      }
+
+      // Tab switching
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const tabId = button.getAttribute("data-tab");
+
+          tabButtons.forEach((btn) => {
+            btn.classList.remove("bg-primary", "text-white");
+            btn.classList.add("text-gray-700", "hover:opacity-80");
+          });
+          button.classList.remove("text-gray-700", "hover:opacity-80");
+          button.classList.add("bg-primary", "text-white");
+
+          tabContents.forEach((content) => {
+            if (content.id === `tab-${tabId}`) {
+              content.classList.remove("hidden");
+            } else {
+              content.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      // Speaker filter
+      if (speakerFilter) {
+        speakerFilter.addEventListener("change", (e) => {
+            filterKajianBySpeaker(e.target.value);
+        });
+      }
+    });
+  </script>
+</MainLayout>

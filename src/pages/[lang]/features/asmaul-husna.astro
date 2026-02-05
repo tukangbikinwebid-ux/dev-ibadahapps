@@ -1,0 +1,1223 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { ui } from "../../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+    { params: { lang: 'ar' } },
+    { params: { lang: 'fr' } },
+    { params: { lang: 'kr' } },
+    { params: { lang: 'jp' } },
+  ];
+}
+
+// 2. Definisi Tipe Data (TypeScript Interface)
+// Ini kunci untuk menghindari penggunaan 'any'
+type Locale = keyof typeof ui; // 'id' | 'en' | 'ar' | ...
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface AsmaulHusnaItem {
+  number: number;
+  arabic: string;
+  transliteration: string;
+  meaning: LocalizedString; // Support multi-bahasa
+  category: string;
+}
+
+interface CategoryItem {
+  name: LocalizedString; // Support multi-bahasa
+  value: string;
+}
+
+interface PageContent {
+  pageTitle: string;
+  pageDesc: string;
+  listTitle: string;
+  listDesc: string;
+  benefitsTitle: string;
+  benefitsDesc: string;
+  hadithTitle: string;
+  hadithText: string;
+  hadithSource: string;
+  readTitle: string;
+  readText: string;
+  readSource: string;
+  spiritualTitle: string;
+  spiritualDesc: string;
+  spiritualList: string[];
+  tipsTitle: string;
+  tipsDesc: string;
+  methodTitle: string;
+  methodList: string[];
+  practiceTitle: string;
+  practiceList: string[];
+}
+
+// 3. Setup Parameter
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 4. Data Asmaul Husna dengan Tipe Eksplisit & Full Translation
+const asmaulHusna: AsmaulHusnaItem[] = [
+  {
+    number: 1,
+    arabic: "الرحمن",
+    transliteration: "Ar-Rahman",
+    meaning: {
+      id: "Yang Maha Pengasih",
+      en: "The Most Gracious",
+      ar: "الرحمن",
+      fr: "Le Tout-Miséricordieux",
+      kr: "가장 자비로우신 분",
+      jp: "最も慈悲深い方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 2,
+    arabic: "الرحيم",
+    transliteration: "Ar-Rahim",
+    meaning: {
+      id: "Yang Maha Penyayang",
+      en: "The Most Merciful",
+      ar: "الرحيم",
+      fr: "Le Très-Miséricordieux",
+      kr: "가장 자애로우신 분",
+      jp: "最も慈愛深い方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 3,
+    arabic: "الملك",
+    transliteration: "Al-Malik",
+    meaning: {
+      id: "Yang Maha Merajai",
+      en: "The King",
+      ar: "الملك",
+      fr: "Le Souverain",
+      kr: "왕",
+      jp: "王",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 4,
+    arabic: "القدوس",
+    transliteration: "Al-Quddus",
+    meaning: {
+      id: "Yang Maha Suci",
+      en: "The Most Holy",
+      ar: "القدوس",
+      fr: "Le Saint",
+      kr: "지극히 거룩하신 분",
+      jp: "最も神聖な方",
+    },
+    category: "Kesucian",
+  },
+  {
+    number: 5,
+    arabic: "السلام",
+    transliteration: "As-Salam",
+    meaning: {
+      id: "Yang Maha Memberi Kesejahteraan",
+      en: "The Source of Peace",
+      ar: "السلام",
+      fr: "La Paix",
+      kr: "평화를 주시는 분",
+      jp: "平安を与え給う方",
+    },
+    category: "Perlindungan",
+  },
+  {
+    number: 6,
+    arabic: "المؤمن",
+    transliteration: "Al-Mu'min",
+    meaning: {
+      id: "Yang Maha Memberi Keamanan",
+      en: "The Guardian of Faith",
+      ar: "المؤمن",
+      fr: "La Sauvegarde",
+      kr: "믿음을 주시는 분",
+      jp: "信仰の守護者",
+    },
+    category: "Perlindungan",
+  },
+  {
+    number: 7,
+    arabic: "المهيمن",
+    transliteration: "Al-Muhaimin",
+    meaning: {
+      id: "Yang Maha Memelihara",
+      en: "The Protector",
+      ar: "المهيمن",
+      fr: "Le Préservateur",
+      kr: "보호자",
+      jp: "守護者",
+    },
+    category: "Perlindungan",
+  },
+  {
+    number: 8,
+    arabic: "العزيز",
+    transliteration: "Al-Aziz",
+    meaning: {
+      id: "Yang Maha Perkasa",
+      en: "The Almighty",
+      ar: "العزيز",
+      fr: "Le Tout Puissant",
+      kr: "전능하신 분",
+      jp: "偉大なる方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 9,
+    arabic: "الجبار",
+    transliteration: "Al-Jabbar",
+    meaning: {
+      id: "Yang Maha Kuasa",
+      en: "The Compeller",
+      ar: "الجبار",
+      fr: "Le Contraignant",
+      kr: "강제하시는 분",
+      jp: "修復者",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 10,
+    arabic: "المتكبر",
+    transliteration: "Al-Mutakabbir",
+    meaning: {
+      id: "Yang Maha Megah",
+      en: "The Majestic",
+      ar: "المتكبر",
+      fr: "Le Superbe",
+      kr: "가장 위대하신 분",
+      jp: "至高者",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 11,
+    arabic: "الخالق",
+    transliteration: "Al-Khaliq",
+    meaning: {
+      id: "Yang Maha Pencipta",
+      en: "The Creator",
+      ar: "الخالق",
+      fr: "Le Créateur",
+      kr: "창조주",
+      jp: "創造者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 12,
+    arabic: "البارئ",
+    transliteration: "Al-Bari",
+    meaning: {
+      id: "Yang Maha Mengadakan",
+      en: "The Maker",
+      ar: "البارئ",
+      fr: "Le Producteur",
+      kr: "만드시는 분",
+      jp: "創り給う方",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 13,
+    arabic: "المصور",
+    transliteration: "Al-Musawwir",
+    meaning: {
+      id: "Yang Maha Membentuk",
+      en: "The Fashioner",
+      ar: "المصور",
+      fr: "Le Formateur",
+      kr: "형상을 만드시는 분",
+      jp: "形作る方",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 14,
+    arabic: "الغفار",
+    transliteration: "Al-Ghaffar",
+    meaning: {
+      id: "Yang Maha Pengampun",
+      en: "The Great Forgiver",
+      ar: "الغفار",
+      fr: "Le Grand Pardonneur",
+      kr: "용서하시는 분",
+      jp: "許し給う方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 15,
+    arabic: "القهار",
+    transliteration: "Al-Qahhar",
+    meaning: {
+      id: "Yang Maha Memaksa",
+      en: "The Subduer",
+      ar: "القهار",
+      fr: "Le Dominateur Suprême",
+      kr: "지배하시는 분",
+      jp: "征服者",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 16,
+    arabic: "الوهاب",
+    transliteration: "Al-Wahhab",
+    meaning: {
+      id: "Yang Maha Pemberi",
+      en: "The Bestower",
+      ar: "الوهاب",
+      fr: "Le Donateur",
+      kr: "부여하시는 분",
+      jp: "授与者",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 17,
+    arabic: "الرزاق",
+    transliteration: "Ar-Razzaq",
+    meaning: {
+      id: "Yang Maha Pemberi Rezeki",
+      en: "The Provider",
+      ar: "الرزاق",
+      fr: "Le Pourvoyeur",
+      kr: "공급하시는 분",
+      jp: "糧を与え給う方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 18,
+    arabic: "الفتاح",
+    transliteration: "Al-Fattah",
+    meaning: {
+      id: "Yang Maha Pembuka",
+      en: "The Opener",
+      ar: "الفتاح",
+      fr: "L'Ouvreur",
+      kr: "여시는 분",
+      jp: "開く方",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 19,
+    arabic: "العليم",
+    transliteration: "Al-Alim",
+    meaning: {
+      id: "Yang Maha Mengetahui",
+      en: "The All-Knowing",
+      ar: "العليم",
+      fr: "L'Omniscient",
+      kr: "전지하신 분",
+      jp: "全知者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 20,
+    arabic: "القابض",
+    transliteration: "Al-Qabid",
+    meaning: {
+      id: "Yang Maha Menyempitkan",
+      en: "The Withholder",
+      ar: "القابض",
+      fr: "Celui qui retient",
+      kr: "거두시는 분",
+      jp: "抑制する方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 21,
+    arabic: "الباسط",
+    transliteration: "Al-Basit",
+    meaning: {
+      id: "Yang Maha Melapangkan",
+      en: "The Expander",
+      ar: "الباسط",
+      fr: "Celui qui étend",
+      kr: "펼치시는 분",
+      jp: "拡大する方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 22,
+    arabic: "الخافض",
+    transliteration: "Al-Khafid",
+    meaning: {
+      id: "Yang Maha Merendahkan",
+      en: "The Abaser",
+      ar: "الخافض",
+      fr: "Celui qui abaisse",
+      kr: "낮추시는 분",
+      jp: "下げる方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 23,
+    arabic: "الرافع",
+    transliteration: "Ar-Rafi",
+    meaning: {
+      id: "Yang Maha Meninggikan",
+      en: "The Exalter",
+      ar: "الرافع",
+      fr: "Celui qui élève",
+      kr: "높이시는 분",
+      jp: "高める方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 24,
+    arabic: "المعز",
+    transliteration: "Al-Mu'izz",
+    meaning: {
+      id: "Yang Maha Memuliakan",
+      en: "The Bestower of Honors",
+      ar: "المعز",
+      fr: "Celui qui donne la puissance",
+      kr: "영예롭게 하시는 분",
+      jp: "栄誉を与える方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 25,
+    arabic: "المذل",
+    transliteration: "Al-Mudhill",
+    meaning: {
+      id: "Yang Maha Menghinakan",
+      en: "The Dishonorer",
+      ar: "المذل",
+      fr: "Celui qui humilie",
+      kr: "낮추시는 분",
+      jp: "辱める方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 26,
+    arabic: "السميع",
+    transliteration: "As-Sami",
+    meaning: {
+      id: "Yang Maha Mendengar",
+      en: "The All-Hearing",
+      ar: "السميع",
+      fr: "L'Audient",
+      kr: "들으시는 분",
+      jp: "全聴者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 27,
+    arabic: "البصير",
+    transliteration: "Al-Basir",
+    meaning: {
+      id: "Yang Maha Melihat",
+      en: "The All-Seeing",
+      ar: "البصير",
+      fr: "Le Voyant",
+      kr: "보시는 분",
+      jp: "全視者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 28,
+    arabic: "الحكم",
+    transliteration: "Al-Hakam",
+    meaning: {
+      id: "Yang Maha Menetapkan",
+      en: "The Judge",
+      ar: "الحكم",
+      fr: "L'Arbitre",
+      kr: "심판자",
+      jp: "審判者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 29,
+    arabic: "العدل",
+    transliteration: "Al-Adl",
+    meaning: {
+      id: "Yang Maha Adil",
+      en: "The Just",
+      ar: "العدل",
+      fr: "Le Juste",
+      kr: "정의로우신 분",
+      jp: "公正な方",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 30,
+    arabic: "اللطيف",
+    transliteration: "Al-Latif",
+    meaning: {
+      id: "Yang Maha Lembut",
+      en: "The Subtle One",
+      ar: "اللطيف",
+      fr: "Le Doux",
+      kr: "섬세하신 분",
+      jp: "微妙な方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 31,
+    arabic: "الخبير",
+    transliteration: "Al-Khabir",
+    meaning: {
+      id: "Yang Maha Mengetahui",
+      en: "The All-Aware",
+      ar: "الخبير",
+      fr: "Le Bien-Informé",
+      kr: "통달하신 분",
+      jp: "全知者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 32,
+    arabic: "الحليم",
+    transliteration: "Al-Halim",
+    meaning: {
+      id: "Yang Maha Penyantun",
+      en: "The Forbearing",
+      ar: "الحليم",
+      fr: "Le Clément",
+      kr: "관용을 베푸시는 분",
+      jp: "寛容な方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 33,
+    arabic: "العظيم",
+    transliteration: "Al-Azim",
+    meaning: {
+      id: "Yang Maha Agung",
+      en: "The Magnificent",
+      ar: "العظيم",
+      fr: "L'Immense",
+      kr: "위대하신 분",
+      jp: "壮大な方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 34,
+    arabic: "الغفور",
+    transliteration: "Al-Ghafur",
+    meaning: {
+      id: "Yang Maha Pengampun",
+      en: "The Forgiver",
+      ar: "الغفور",
+      fr: "Le Pardonneur",
+      kr: "용서하시는 분",
+      jp: "赦す方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 35,
+    arabic: "الشكور",
+    transliteration: "Ash-Shakur",
+    meaning: {
+      id: "Yang Maha Mensyukuri",
+      en: "The Appreciative",
+      ar: "الشكور",
+      fr: "Le Reconnaissant",
+      kr: "감사하시는 분",
+      jp: "感謝する方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 36,
+    arabic: "العلي",
+    transliteration: "Al-Ali",
+    meaning: {
+      id: "Yang Maha Tinggi",
+      en: "The Highest",
+      ar: "العلي",
+      fr: "Le Sublime",
+      kr: "가장 높으신 분",
+      jp: "至高の方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 37,
+    arabic: "الكبير",
+    transliteration: "Al-Kabir",
+    meaning: {
+      id: "Yang Maha Besar",
+      en: "The Greatest",
+      ar: "الكبير",
+      fr: "Le Grand",
+      kr: "가장 크신 분",
+      jp: "偉大な方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 38,
+    arabic: "الحفيظ",
+    transliteration: "Al-Hafiz",
+    meaning: {
+      id: "Yang Maha Memelihara",
+      en: "The Preserver",
+      ar: "الحفيظ",
+      fr: "Le Gardien",
+      kr: "보존하시는 분",
+      jp: "守護者",
+    },
+    category: "Perlindungan",
+  },
+  {
+    number: 39,
+    arabic: "المقيت",
+    transliteration: "Al-Muqit",
+    meaning: {
+      id: "Yang Maha Pemberi Kecukupan",
+      en: "The Nourisher",
+      ar: "المقيت",
+      fr: "Le Nourricier",
+      kr: "양식을 주시는 분",
+      jp: "養う方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 40,
+    arabic: "الحسيب",
+    transliteration: "Al-Hasib",
+    meaning: {
+      id: "Yang Maha Membuat Perhitungan",
+      en: "The Reckoner",
+      ar: "الحسيب",
+      fr: "Celui qui tient compte",
+      kr: "계산하시는 분",
+      jp: "清算者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 41,
+    arabic: "الجليل",
+    transliteration: "Al-Jalil",
+    meaning: {
+      id: "Yang Maha Mulia",
+      en: "The Majestic",
+      ar: "الجليل",
+      fr: "Le Majestueux",
+      kr: "존엄하신 분",
+      jp: "威厳のある方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 42,
+    arabic: "الكريم",
+    transliteration: "Al-Karim",
+    meaning: {
+      id: "Yang Maha Mulia",
+      en: "The Generous",
+      ar: "الكريم",
+      fr: "Le Généreux",
+      kr: "관대하신 분",
+      jp: "寛大な方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 43,
+    arabic: "الرقيب",
+    transliteration: "Ar-Raqib",
+    meaning: {
+      id: "Yang Maha Mengawasi",
+      en: "The Watchful",
+      ar: "الرقيب",
+      fr: "L'Observateur",
+      kr: "지켜보시는 분",
+      jp: "監視者",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 44,
+    arabic: "المجيب",
+    transliteration: "Al-Mujib",
+    meaning: {
+      id: "Yang Maha Mengabulkan",
+      en: "The Responsive",
+      ar: "المجيب",
+      fr: "Celui qui exauce",
+      kr: "응답하시는 분",
+      jp: "応える方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 45,
+    arabic: "الواسع",
+    transliteration: "Al-Wasi",
+    meaning: {
+      id: "Yang Maha Luas",
+      en: "The All-Encompassing",
+      ar: "الواسع",
+      fr: "Le Vaste",
+      kr: "광대하신 분",
+      jp: "広大なる方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 46,
+    arabic: "الحكيم",
+    transliteration: "Al-Hakim",
+    meaning: {
+      id: "Yang Maha Bijaksana",
+      en: "The Wise",
+      ar: "الحكيم",
+      fr: "Le Sage",
+      kr: "지혜로우신 분",
+      jp: "賢明な方",
+    },
+    category: "Kebijaksanaan",
+  },
+  {
+    number: 47,
+    arabic: "الودود",
+    transliteration: "Al-Wadud",
+    meaning: {
+      id: "Yang Maha Mencintai",
+      en: "The Loving",
+      ar: "الودود",
+      fr: "Le Tout-Affectueux",
+      kr: "사랑하시는 분",
+      jp: "愛する方",
+    },
+    category: "Kasih Sayang",
+  },
+  {
+    number: 48,
+    arabic: "المجيد",
+    transliteration: "Al-Majid",
+    meaning: {
+      id: "Yang Maha Mulia",
+      en: "The Glorious",
+      ar: "المجيد",
+      fr: "Le Glorieux",
+      kr: "영광스러운 분",
+      jp: "栄光ある方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 49,
+    arabic: "الباعث",
+    transliteration: "Al-Ba'ith",
+    meaning: {
+      id: "Yang Maha Membangkitkan",
+      en: "The Resurrecter",
+      ar: "الباعث",
+      fr: "Celui qui ressuscite",
+      kr: "부활시키시는 분",
+      jp: "蘇らせる方",
+    },
+    category: "Kekuasaan",
+  },
+  {
+    number: 50,
+    arabic: "الشهيد",
+    transliteration: "Ash-Shahid",
+    meaning: {
+      id: "Yang Maha Menyaksikan",
+      en: "The Witness",
+      ar: "الشهيد",
+      fr: "Le Témoin",
+      kr: "증인",
+      jp: "目撃者",
+    },
+    category: "Kebijaksanaan",
+  },
+];
+
+// 5. Data Kategori dengan Tipe Eksplisit
+const categories: CategoryItem[] = [
+  { name: { id: "Semua", en: "All", ar: "الكل", fr: "Tous", kr: "전체", jp: "すべて" }, value: "all" },
+  { name: { id: "Kasih Sayang", en: "Mercy", ar: "الرحمة", fr: "Miséricorde", kr: "자비", jp: "慈悲" }, value: "Kasih Sayang" },
+  { name: { id: "Kekuasaan", en: "Power", ar: "القدرة", fr: "Puissance", kr: "권능", jp: "権力" }, value: "Kekuasaan" },
+  { name: { id: "Kebijaksanaan", en: "Wisdom", ar: "الحكمة", fr: "Sagesse", kr: "지혜", jp: "知恵" }, value: "Kebijaksanaan" },
+  { name: { id: "Perlindungan", en: "Protection", ar: "الحماية", fr: "Protection", kr: "보호", jp: "保護" }, value: "Perlindungan" },
+  { name: { id: "Kesucian", en: "Holiness", ar: "القداسة", fr: "Sainteté", kr: "신성", jp: "神聖" }, value: "Kesucian" },
+];
+
+// 6. Konten Halaman (Page Specific Content)
+const content: Partial<Record<Locale, PageContent>> = {
+  id: {
+    pageTitle: "Asmaul Husna",
+    pageDesc: "99 Nama Allah yang Indah • Dengan Makna dan Keutamaannya",
+    listTitle: "99 Asmaul Husna",
+    listDesc: "Nama-nama Allah yang indah dengan makna dan keutamaannya",
+    benefitsTitle: "Keutamaan Asmaul Husna",
+    benefitsDesc: "Hadits dan dalil tentang keutamaan mempelajari Asmaul Husna",
+    hadithTitle: "Hadits Utama",
+    hadithText: `"Allah memiliki 99 nama, seratus kurang satu. Barangsiapa menghafalnya akan masuk surga."`,
+    hadithSource: "HR. Bukhari dan Muslim",
+    readTitle: "Keutamaan Membaca",
+    readText: `"Barangsiapa yang membaca 'Ya Rahman, Ya Rahim' sebanyak 100 kali setelah sholat subuh, maka Allah akan mengampuni dosa-dosanya meskipun sebanyak buih di lautan."`,
+    readSource: "HR. Tirmidzi",
+    spiritualTitle: "Manfaat Spiritual",
+    spiritualDesc: "Mempelajari Asmaul Husna membantu kita:",
+    spiritualList: ["Mendekatkan diri kepada Allah", "Memahami sifat-sifat Allah", "Memperkuat keimanan dan ketakwaan", "Mendapatkan pahala yang besar"],
+    tipsTitle: "Tips Menghafal Asmaul Husna",
+    tipsDesc: "Cara efektif untuk menghafal dan memahami Asmaul Husna",
+    methodTitle: "Metode Menghafal",
+    methodList: ["Hafalkan 5-10 nama setiap hari", "Ulangi nama yang sudah dihafal setiap hari", "Pahami makna setiap nama", "Gunakan dalam doa sehari-hari"],
+    practiceTitle: "Praktik Harian",
+    practiceList: ["Bacalah Asmaul Husna setelah sholat", "Gunakan nama Allah dalam berdoa", "Refleksikan makna nama-nama tersebut", "Ajarkan kepada keluarga dan teman"]
+  },
+  en: {
+    pageTitle: "Asmaul Husna",
+    pageDesc: "99 Beautiful Names of Allah • With Meanings and Virtues",
+    listTitle: "99 Asmaul Husna",
+    listDesc: "Beautiful names of Allah with their meanings and virtues",
+    benefitsTitle: "Virtues of Asmaul Husna",
+    benefitsDesc: "Hadith and evidence regarding the virtues of learning Asmaul Husna",
+    hadithTitle: "Main Hadith",
+    hadithText: `"Allah has ninety-nine names, i.e. one-hundred minus one, and whoever knows them will go to Paradise."`,
+    hadithSource: "Sahih Bukhari & Muslim",
+    readTitle: "Virtue of Reciting",
+    readText: `"Whoever recites 'Ya Rahman, Ya Rahim' 100 times after Fajr prayer, Allah will forgive his sins even if they are as much as the foam of the sea."`,
+    readSource: "HR. Tirmidzi",
+    spiritualTitle: "Spiritual Benefits",
+    spiritualDesc: "Learning Asmaul Husna helps us:",
+    spiritualList: ["Draw closer to Allah", "Understand Allah's attributes", "Strengthen faith and piety", "Gain great rewards"],
+    tipsTitle: "Tips for Memorizing",
+    tipsDesc: "Effective ways to memorize and understand Asmaul Husna",
+    methodTitle: "Memorization Method",
+    methodList: ["Memorize 5-10 names daily", "Repeat memorized names daily", "Understand the meaning of each name", "Use in daily prayers"],
+    practiceTitle: "Daily Practice",
+    practiceList: ["Recite Asmaul Husna after prayer", "Use Allah's names in Dua", "Reflect on the meanings", "Teach family and friends"]
+  },
+  ar: {
+    pageTitle: "أسماء الله الحسنى",
+    pageDesc: "٩٩ اسماً لله • مع المعاني والفضائل",
+    listTitle: "٩٩ أسماء الله الحسنى",
+    listDesc: "أسماء الله الحسنى مع معانيها وفضائلها",
+    benefitsTitle: "فضائل أسماء الله الحسنى",
+    benefitsDesc: "الأحاديث والأدلة في فضل تعلم أسماء الله الحسنى",
+    hadithTitle: "الحديث الرئيسي",
+    hadithText: `"إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مِائَةً إِلا وَاحِدًا مَنْ أَحْصَاهَا دَخَلَ الْجَنَّةَ"`,
+    hadithSource: "رواه البخاري ومسلم",
+    readTitle: "فضل القراءة",
+    readText: `"من قرأ 'يا رحمن يا رحيم' 100 مرة بعد صلاة الفجر غفر الله ذنوبه ولو كانت مثل زبد البحر."`,
+    readSource: "رواه الترمذي",
+    spiritualTitle: "الفوائد الروحية",
+    spiritualDesc: "تعلم أسماء الله الحسنى يساعدنا على:",
+    spiritualList: ["التقرب إلى الله", "فهم صفات الله", "تقوية الإيمان والتقوى", "الحصول على أجر عظيم"],
+    tipsTitle: "نصائح للحفظ",
+    tipsDesc: "طرق فعالة لحفظ وفهم أسماء الله الحسنى",
+    methodTitle: "طريقة الحفظ",
+    methodList: ["حفظ 5-10 أسماء يومياً", "تكرار الأسماء المحفوظة يومياً", "فهم معنى كل اسم", "استخدامها في الدعاء اليومي"],
+    practiceTitle: "الممارسة اليومية",
+    practiceList: ["قراءة أسماء الله الحسنى بعد الصلاة", "استخدام أسماء الله في الدعاء", "التأمل في المعاني", "تعليمها للأهل والأصدقاء"]
+  },
+  fr: {
+    pageTitle: "Asmaul Husna",
+    pageDesc: "99 Beaux Noms d'Allah • Avec Significations et Vertus",
+    listTitle: "99 Asmaul Husna",
+    listDesc: "Les beaux noms d'Allah avec leurs significations et vertus",
+    benefitsTitle: "Vertus des Asmaul Husna",
+    benefitsDesc: "Hadith et preuves concernant les vertus de l'apprentissage des Asmaul Husna",
+    hadithTitle: "Hadith Principal",
+    hadithText: `"Allah a quatre-vingt-dix-neuf noms, cent moins un, et quiconque les retient entrera au Paradis."`,
+    hadithSource: "Sahih Bukhari & Muslim",
+    readTitle: "Vertu de la Récitation",
+    readText: `"Quiconque récite 'Ya Rahman, Ya Rahim' 100 fois après la prière du Fajr, Allah pardonnera ses péchés même s'ils sont aussi nombreux que l'écume de la mer."`,
+    readSource: "HR. Tirmidzi",
+    spiritualTitle: "Bienfaits Spirituels",
+    spiritualDesc: "Apprendre les Asmaul Husna nous aide à :",
+    spiritualList: ["Se rapprocher d'Allah", "Comprendre les attributs d'Allah", "Renforcer la foi et la piété", "Obtenir de grandes récompenses"],
+    tipsTitle: "Conseils de Mémorisation",
+    tipsDesc: "Moyens efficaces pour mémoriser et comprendre les Asmaul Husna",
+    methodTitle: "Méthode de Mémorisation",
+    methodList: ["Mémoriser 5-10 noms par jour", "Répéter les noms mémorisés quotidiennement", "Comprendre la signification de chaque nom", "Utiliser dans les prières quotidiennes"],
+    practiceTitle: "Pratique Quotidienne",
+    practiceList: ["Réciter les Asmaul Husna après la prière", "Utiliser les noms d'Allah dans les Douas", "Réfléchir aux significations", "Enseigner à la famille et aux amis"]
+  },
+  kr: {
+    pageTitle: "아스마울 후스나",
+    pageDesc: "알라의 99가지 아름다운 이름 • 의미와 미덕",
+    listTitle: "99 아스마울 후스나",
+    listDesc: "의미와 미덕이 담긴 알라의 아름다운 이름들",
+    benefitsTitle: "아스마울 후스나의 미덕",
+    benefitsDesc: "아스마울 후스나 학습의 미덕에 관한 하디스와 증거",
+    hadithTitle: "주요 하디스",
+    hadithText: `"알라에게는 99개의 이름, 즉 100에서 하나 모자란 이름이 있으며, 이를 외우는 자는 낙원에 들어갈 것이다."`,
+    hadithSource: "Sahih Bukhari & Muslim",
+    readTitle: "암송의 미덕",
+    readText: `"새벽 기도 후에 '야 라흐만, 야 라힘'을 100번 암송하는 자는 바다의 거품만큼 죄가 많더라도 알라께서 용서하실 것이다."`,
+    readSource: "HR. Tirmidzi",
+    spiritualTitle: "영적 혜택",
+    spiritualDesc: "아스마울 후스나 학습은 우리를 돕습니다:",
+    spiritualList: ["알라와 더 가까워짐", "알라의 속성 이해", "신앙과 경건함 강화", "큰 보상 획득"],
+    tipsTitle: "암기 팁",
+    tipsDesc: "아스마울 후스나를 암기하고 이해하는 효과적인 방법",
+    methodTitle: "암기 방법",
+    methodList: ["매일 5-10개의 이름 암기", "암기한 이름 매일 반복", "각 이름의 의미 이해", "매일 기도에 사용"],
+    practiceTitle: "매일의 실천",
+    practiceList: ["기도 후 아스마울 후스나 암송", "두아에서 알라의 이름 사용", "의미 묵상", "가족과 친구에게 가르치기"]
+  },
+  jp: {
+    pageTitle: "アッラーの美名",
+    pageDesc: "アッラーの99の美名 • 意味と徳",
+    listTitle: "99のアッラーの美名",
+    listDesc: "意味と徳を持つアッラーの美しい名前",
+    benefitsTitle: "アッラーの美名の徳",
+    benefitsDesc: "アッラーの美名を学ぶことの徳に関するハディースと証拠",
+    hadithTitle: "主なハディース",
+    hadithText: `"アッラーには99の名前、つまり100引く1があり、それを覚える者は楽園に入るであろう。"`,
+    hadithSource: "サヒーフ・ブハーリー & ムスリム",
+    readTitle: "朗誦の徳",
+    readText: `"ファジュルの礼拝後に『ヤ・ラフマーン、ヤ・ラヒーム』を100回唱える者は、海の泡ほど多くの罪があっても、アッラーはそれを許されるであろう。"`,
+    readSource: "HR. Tirmidzi",
+    spiritualTitle: "精神的な恩恵",
+    spiritualDesc: "アッラーの美名を学ぶことは私たちを助けます：",
+    spiritualList: ["アッラーに近づく", "アッラーの属性を理解する", "信仰と敬虔さを強める", "大きな報酬を得る"],
+    tipsTitle: "暗記のヒント",
+    tipsDesc: "アッラーの美名を暗記し理解するための効果的な方法",
+    methodTitle: "暗記方法",
+    methodList: ["毎日5〜10の名前を暗記する", "暗記した名前を毎日繰り返す", "各名前の意味を理解する", "毎日の祈りで使用する"],
+    practiceTitle: "毎日の実践",
+    practiceList: ["礼拝後にアッラーの美名を唱える", "ドゥアでアッラーの名前を使用する", "意味を熟考する", "家族や友人に教える"]
+  }
+};
+
+// Fallback logic: Pastikan page selalu ada isinya
+const page = content[currentLocale] || content['en'] || content['id']!;
+
+---
+
+<MainLayout
+  title={`${page.pageTitle} - IbadahApp`}
+  currentLocale={currentLocale}
+>
+  <section class="gradient-primary text-white py-12" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{page.pageTitle}</h1>
+        <p class="text-lg" style="color: var(--color-accent-100);">
+          {page.pageDesc}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 bg-white border-b" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap justify-center gap-2">
+        {
+          categories.map((category) => (
+            <button
+              class="px-4 py-2 rounded-full text-sm font-medium transition-colors"
+              class:list={[
+                category.value === "all"
+                  ? "bg-primary text-white"
+                  : "bg-secondary text-foreground hover:bg-accent-subtle hover:text-primary",
+              ]}
+              data-category={category.value}
+            >
+              {/* Type-safe access */}
+              {category.name[currentLocale] || category.name['id']}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-secondary" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-foreground mb-2">{page.listTitle}</h2>
+        <p class="text-secondary">
+          {page.listDesc}
+        </p>
+      </div>
+
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+        id="asmaul-husna-grid"
+      >
+        {
+          asmaulHusna.slice(0, 50).map((name) => (
+            <div
+              class="bg-white rounded-xl p-4 border border-accent-subtle hover:shadow-md transition-all duration-200 cursor-pointer group"
+              data-category={name.category}
+            >
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-2xl font-bold text-primary">
+                  {name.number}
+                </span>
+                <span class="text-xs bg-accent-subtle text-primary px-2 py-1 rounded-full">
+                  {name.category}
+                </span>
+              </div>
+              <p
+                class="text-3xl font-arabic text-primary mb-2 text-center group-hover:scale-110 transition-transform duration-300"
+                dir="rtl"
+              >
+                {name.arabic}
+              </p>
+              <h3 class="text-lg font-semibold text-foreground mb-1 text-center">
+                {name.transliteration}
+              </h3>
+              <p class="text-sm text-secondary text-center">
+                {/* Type-safe access */}
+                {name.meaning[currentLocale] || name.meaning['id']}
+              </p>
+              <div class="mt-3 flex justify-center">
+                <button class="text-primary hover:text-accent-dark">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-background" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-foreground mb-2">
+          {page.benefitsTitle}
+        </h2>
+        <p class="text-secondary">
+          {page.benefitsDesc}
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="gradient-subtle rounded-xl p-6 border border-accent/20">
+          <div class="flex items-start">
+            <div
+              class={`w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'} flex-shrink-0`}
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-foreground mb-2">
+                {page.hadithTitle}
+              </h3>
+              <p class="text-secondary italic mb-2">
+                {page.hadithText}
+              </p>
+              <p class="text-sm text-foreground/60">{page.hadithSource}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gradient-subtle rounded-xl p-6 border border-accent/20">
+          <div class="flex items-start">
+            <div
+              class={`w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'} flex-shrink-0`}
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                ></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-foreground mb-2">
+                {page.readTitle}
+              </h3>
+              <p class="text-secondary italic mb-2">
+                {page.readText}
+              </p>
+              <p class="text-sm text-foreground/60">{page.readSource}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="gradient-subtle rounded-xl p-6 border border-accent/20">
+          <div class="flex items-start">
+            <div
+              class={`w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center ${isRTL ? 'ml-4' : 'mr-4'} flex-shrink-0`}
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-foreground mb-2">
+                {page.spiritualTitle}
+              </h3>
+              <p class="text-secondary mb-2">
+                {page.spiritualDesc}
+              </p>
+              <ul class="text-secondary text-sm space-y-1">
+                {page.spiritualList.map(item => (
+                  <li>• {item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-secondary" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-foreground mb-2">
+          {page.tipsTitle}
+        </h2>
+        <p class="text-secondary">
+          {page.tipsDesc}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-foreground mb-4">
+            {page.methodTitle}
+          </h3>
+          <ul class="space-y-2 text-secondary">
+            {page.methodList.map(item => (
+              <li class="flex items-start">
+                <span class={`text-primary ${isRTL ? 'ml-2' : 'mr-2'}`}>•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-foreground mb-4">
+            {page.practiceTitle}
+          </h3>
+          <ul class="space-y-2 text-secondary">
+            {page.practiceList.map(item => (
+              <li class="flex items-start">
+                <span class={`text-primary ${isRTL ? 'ml-2' : 'mr-2'}`}>•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const filterButtons = document.querySelectorAll("[data-category]");
+      const nameCards = document.querySelectorAll("#asmaul-husna-grid > div");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selectedCategory = button.getAttribute("data-category");
+
+          // Update button styles
+          filterButtons.forEach((btn) => {
+            btn.classList.remove("bg-primary", "text-white");
+            btn.classList.add(
+              "bg-secondary",
+              "text-foreground",
+              "hover:bg-accent-subtle",
+              "hover:text-primary"
+            );
+          });
+          button.classList.remove(
+            "bg-secondary",
+            "text-foreground",
+            "hover:bg-accent-subtle",
+            "hover:text-primary"
+          );
+          button.classList.add("bg-primary", "text-white");
+
+          // Filter cards
+          nameCards.forEach((card) => {
+            const cardCategory = card.getAttribute("data-category");
+            if (
+              selectedCategory === "all" ||
+              cardCategory === selectedCategory
+            ) {
+              (card as HTMLElement).style.display = "block";
+            } else {
+              (card as HTMLElement).style.display = "none";
+            }
+          });
+        });
+      });
+    });
+  </script>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap");
+    .font-arabic {
+      font-family: "Noto Naskh Arabic", serif;
+    }
+  </style>
+
+</MainLayout>

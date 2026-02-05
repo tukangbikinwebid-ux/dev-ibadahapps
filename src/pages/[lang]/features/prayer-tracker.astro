@@ -1,0 +1,855 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { ui } from "../../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Type & Locale
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. Tipe Data
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface PageContent {
+  pageTitle: string;
+  pageDesc: string;
+  statsTitle: string;
+  statsDesc: string;
+  statsPrayer: string;
+  statsFasting: string;
+  statsQuran: string;
+  unitPrayers: string; // "dari X sholat"
+  unitDays: string; // "dari X hari"
+  unitPages: string; // "dari X halaman"
+  trackingPrayerTitle: string;
+  trackingPrayerDesc: string;
+  trackingPrayerCompleted: string;
+  streakLabel: string; // "hari streak"
+  trackingFastingTitle: string;
+  trackingFastingDesc: string;
+  streakCurrent: string;
+  streakDays: string; // "Hari berturut-turut"
+  monthProgress: string;
+  upcomingFastingTitle: string;
+  btnComplete: string; // "Selesai"
+  btnMarkComplete: string; // "Tandai Selesai"
+  trackingQuranTitle: string;
+  trackingQuranDesc: string;
+  today: string;
+  recentReadingTitle: string;
+  unitPagesShort: string; // "halaman"
+  quickActionTitle: string;
+  quickActionDesc: string;
+  btnMarkPrayer: string;
+  btnMarkPrayerDesc: string;
+  btnMarkFasting: string;
+  btnMarkFastingDesc: string;
+  btnUpdateQuran: string;
+  btnUpdateQuranDesc: string;
+}
+
+// 4. Konten Halaman Statis (Local Translations)
+const content: Record<Locale, PageContent> = {
+  id: {
+    pageTitle: "Prayer Tracker",
+    pageDesc: "Pantau dan Catat Ibadah Harian Anda",
+    statsTitle: "Statistik Minggu Ini",
+    statsDesc: "Progress ibadah Anda dalam 7 hari terakhir",
+    statsPrayer: "Sholat",
+    statsFasting: "Puasa",
+    statsQuran: "Baca Quran",
+    unitPrayers: "dari 35 sholat",
+    unitDays: "dari 7 hari",
+    unitPages: "dari 35 halaman",
+    trackingPrayerTitle: "Tracking Sholat Hari Ini",
+    trackingPrayerDesc: "", // Tanggal akan diisi dinamis
+    trackingPrayerCompleted: "Sholat Selesai",
+    streakLabel: "hari streak",
+    trackingFastingTitle: "Tracking Puasa",
+    trackingFastingDesc: "Pantau puasa sunnah dan wajib Anda",
+    streakCurrent: "Streak Saat Ini",
+    streakDays: "Hari berturut-turut",
+    monthProgress: "Bulan Ini",
+    upcomingFastingTitle: "Jadwal Puasa Mendatang",
+    btnComplete: "Selesai",
+    btnMarkComplete: "Tandai Selesai",
+    trackingQuranTitle: "Tracking Baca Quran",
+    trackingQuranDesc: "Pantau progress membaca Al-Qur'an Anda",
+    today: "Hari Ini",
+    recentReadingTitle: "Riwayat Membaca Terbaru",
+    unitPagesShort: "halaman",
+    quickActionTitle: "Aksi Cepat",
+    quickActionDesc: "Update progress ibadah Anda dengan mudah",
+    btnMarkPrayer: "Tandai Sholat",
+    btnMarkPrayerDesc: "Update status sholat hari ini",
+    btnMarkFasting: "Tandai Puasa",
+    btnMarkFastingDesc: "Update status puasa hari ini",
+    btnUpdateQuran: "Update Quran",
+    btnUpdateQuranDesc: "Catat halaman yang sudah dibaca"
+  },
+  en: {
+    pageTitle: "Prayer Tracker",
+    pageDesc: "Monitor and Record Your Daily Worship",
+    statsTitle: "This Week's Statistics",
+    statsDesc: "Your worship progress in the last 7 days",
+    statsPrayer: "Prayer",
+    statsFasting: "Fasting",
+    statsQuran: "Quran Reading",
+    unitPrayers: "of 35 prayers",
+    unitDays: "of 7 days",
+    unitPages: "of 35 pages",
+    trackingPrayerTitle: "Today's Prayer Tracking",
+    trackingPrayerDesc: "",
+    trackingPrayerCompleted: "Prayers Completed",
+    streakLabel: "day streak",
+    trackingFastingTitle: "Fasting Tracker",
+    trackingFastingDesc: "Monitor your sunnah and obligatory fasting",
+    streakCurrent: "Current Streak",
+    streakDays: "Consecutive days",
+    monthProgress: "This Month",
+    upcomingFastingTitle: "Upcoming Fasting Schedule",
+    btnComplete: "Completed",
+    btnMarkComplete: "Mark Complete",
+    trackingQuranTitle: "Quran Reading Tracker",
+    trackingQuranDesc: "Monitor your Quran reading progress",
+    today: "Today",
+    recentReadingTitle: "Recent Reading History",
+    unitPagesShort: "pages",
+    quickActionTitle: "Quick Actions",
+    quickActionDesc: "Update your worship progress easily",
+    btnMarkPrayer: "Mark Prayer",
+    btnMarkPrayerDesc: "Update today's prayer status",
+    btnMarkFasting: "Mark Fasting",
+    btnMarkFastingDesc: "Update today's fasting status",
+    btnUpdateQuran: "Update Quran",
+    btnUpdateQuranDesc: "Log read pages"
+  },
+  ar: {
+    pageTitle: "متتبع الصلاة",
+    pageDesc: "راقب وسجل عبادتك اليومية",
+    statsTitle: "إحصائيات هذا الأسبوع",
+    statsDesc: "تقدم عبادتك في الأيام السبعة الماضية",
+    statsPrayer: "الصلاة",
+    statsFasting: "الصيام",
+    statsQuran: "قراءة القرآن",
+    unitPrayers: "من 35 صلاة",
+    unitDays: "من 7 أيام",
+    unitPages: "من 35 صفحة",
+    trackingPrayerTitle: "تتبع الصلاة اليوم",
+    trackingPrayerDesc: "",
+    trackingPrayerCompleted: "صلوات مكتملة",
+    streakLabel: "أيام متتالية",
+    trackingFastingTitle: "متتبع الصيام",
+    trackingFastingDesc: "راقب صيامك للسنة والفرض",
+    streakCurrent: "التتابع الحالي",
+    streakDays: "أيام متتالية",
+    monthProgress: "هذا الشهر",
+    upcomingFastingTitle: "جدول الصيام القادم",
+    btnComplete: "مكتمل",
+    btnMarkComplete: "تحديد كمكتمل",
+    trackingQuranTitle: "متتبع قراءة القرآن",
+    trackingQuranDesc: "راقب تقدم قراءتك للقرآن",
+    today: "اليوم",
+    recentReadingTitle: "سجل القراءة الحديث",
+    unitPagesShort: "صفحات",
+    quickActionTitle: "إجراءات سريعة",
+    quickActionDesc: "تحديث تقدم عبادتك بسهولة",
+    btnMarkPrayer: "تحديد الصلاة",
+    btnMarkPrayerDesc: "تحديث حالة الصلاة اليوم",
+    btnMarkFasting: "تحديد الصيام",
+    btnMarkFastingDesc: "تحديث حالة الصيام اليوم",
+    btnUpdateQuran: "تحديث القرآن",
+    btnUpdateQuranDesc: "تسجيل الصفحات المقروءة"
+  },
+  fr: {
+    pageTitle: "Suivi de Prière",
+    pageDesc: "Surveillez et Enregistrez Votre Culte Quotidien",
+    statsTitle: "Statistiques de la Semaine",
+    statsDesc: "Progrès de votre culte ces 7 derniers jours",
+    statsPrayer: "Prière",
+    statsFasting: "Jeûne",
+    statsQuran: "Lecture du Coran",
+    unitPrayers: "sur 35 prières",
+    unitDays: "sur 7 jours",
+    unitPages: "sur 35 pages",
+    trackingPrayerTitle: "Suivi de Prière d'Aujourd'hui",
+    trackingPrayerDesc: "",
+    trackingPrayerCompleted: "Prières Achevées",
+    streakLabel: "jours consécutifs",
+    trackingFastingTitle: "Suivi du Jeûne",
+    trackingFastingDesc: "Surveillez vos jeûnes sunnah et obligatoires",
+    streakCurrent: "Série Actuelle",
+    streakDays: "Jours consécutifs",
+    monthProgress: "Ce Mois",
+    upcomingFastingTitle: "Calendrier de Jeûne à Venir",
+    btnComplete: "Terminé",
+    btnMarkComplete: "Marquer comme Terminé",
+    trackingQuranTitle: "Suivi de Lecture du Coran",
+    trackingQuranDesc: "Surveillez vos progrès de lecture du Coran",
+    today: "Aujourd'hui",
+    recentReadingTitle: "Historique de Lecture Récent",
+    unitPagesShort: "pages",
+    quickActionTitle: "Actions Rapides",
+    quickActionDesc: "Mettez à jour vos progrès facilement",
+    btnMarkPrayer: "Marquer Prière",
+    btnMarkPrayerDesc: "Mettre à jour le statut de la prière",
+    btnMarkFasting: "Marquer Jeûne",
+    btnMarkFastingDesc: "Mettre à jour le statut du jeûne",
+    btnUpdateQuran: "Mettre à jour Coran",
+    btnUpdateQuranDesc: "Enregistrer les pages lues"
+  },
+  kr: {
+    pageTitle: "기도 추적기",
+    pageDesc: "매일의 예배를 모니터링하고 기록하세요",
+    statsTitle: "이번 주 통계",
+    statsDesc: "지난 7일간의 예배 진행 상황",
+    statsPrayer: "기도",
+    statsFasting: "단식",
+    statsQuran: "쿠란 읽기",
+    unitPrayers: "/ 35회 기도",
+    unitDays: "/ 7일",
+    unitPages: "/ 35페이지",
+    trackingPrayerTitle: "오늘의 기도 추적",
+    trackingPrayerDesc: "",
+    trackingPrayerCompleted: "완료된 기도",
+    streakLabel: "일 연속",
+    trackingFastingTitle: "단식 추적기",
+    trackingFastingDesc: "순나 및 의무 단식 모니터링",
+    streakCurrent: "현재 연속",
+    streakDays: "연속 일수",
+    monthProgress: "이번 달",
+    upcomingFastingTitle: "다가오는 단식 일정",
+    btnComplete: "완료됨",
+    btnMarkComplete: "완료로 표시",
+    trackingQuranTitle: "쿠란 읽기 추적기",
+    trackingQuranDesc: "쿠란 읽기 진행 상황 모니터링",
+    today: "오늘",
+    recentReadingTitle: "최근 읽기 기록",
+    unitPagesShort: "페이지",
+    quickActionTitle: "빠른 작업",
+    quickActionDesc: "예배 진행 상황을 쉽게 업데이트",
+    btnMarkPrayer: "기도 표시",
+    btnMarkPrayerDesc: "오늘의 기도 상태 업데이트",
+    btnMarkFasting: "단식 표시",
+    btnMarkFastingDesc: "오늘의 단식 상태 업데이트",
+    btnUpdateQuran: "쿠란 업데이트",
+    btnUpdateQuranDesc: "읽은 페이지 기록"
+  },
+  jp: {
+    pageTitle: "礼拝トラッカー",
+    pageDesc: "毎日の礼拝を監視して記録する",
+    statsTitle: "今週の統計",
+    statsDesc: "過去7日間の礼拝の進捗",
+    statsPrayer: "礼拝",
+    statsFasting: "断食",
+    statsQuran: "クルアーン読誦",
+    unitPrayers: "/ 35回の礼拝",
+    unitDays: "/ 7日間",
+    unitPages: "/ 35ページ",
+    trackingPrayerTitle: "今日の礼拝追跡",
+    trackingPrayerDesc: "",
+    trackingPrayerCompleted: "完了した礼拝",
+    streakLabel: "日連続",
+    trackingFastingTitle: "断食トラッカー",
+    trackingFastingDesc: "スンナと義務の断食を監視",
+    streakCurrent: "現在の連続記録",
+    streakDays: "連続日数",
+    monthProgress: "今月",
+    upcomingFastingTitle: "今後の断食スケジュール",
+    btnComplete: "完了",
+    btnMarkComplete: "完了としてマーク",
+    trackingQuranTitle: "クルアーン読誦トラッカー",
+    trackingQuranDesc: "クルアーン読誦の進捗を監視",
+    today: "今日",
+    recentReadingTitle: "最近の読書履歴",
+    unitPagesShort: "ページ",
+    quickActionTitle: "クイックアクション",
+    quickActionDesc: "礼拝の進捗を簡単に更新",
+    btnMarkPrayer: "礼拝をマーク",
+    btnMarkPrayerDesc: "今日の礼拝状況を更新",
+    btnMarkFasting: "断食をマーク",
+    btnMarkFastingDesc: "今日の断食状況を更新",
+    btnUpdateQuran: "クルアーン更新",
+    btnUpdateQuranDesc: "読んだページを記録"
+  }
+};
+
+// Fallback logic
+const page = content[currentLocale] || content['id'];
+
+// 5. Data Mock with Dynamic Date Format
+const localeMap: Record<Locale, string> = {
+  id: "id-ID",
+  en: "en-US",
+  ar: "ar-SA",
+  fr: "fr-FR",
+  kr: "ko-KR",
+  jp: "ja-JP",
+};
+
+const todayDate = new Date().toLocaleDateString(localeMap[currentLocale], {
+  weekday: "long",
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+// Update description with dynamic date
+page.trackingPrayerDesc = todayDate;
+
+// Mock data untuk tracking sholat (Translated Prayer Names)
+const prayerNames = {
+  subuh: { id: "Subuh", en: "Fajr", ar: "الفجر", fr: "Fajr", kr: "파즈르", jp: "ファジュル" },
+  dzuhur: { id: "Dzuhur", en: "Dhuhr", ar: "الظهر", fr: "Dhuhr", kr: "주흐르", jp: "ズフル" },
+  ashar: { id: "Ashar", en: "Asr", ar: "العصر", fr: "Asr", kr: "아스르", jp: "アスル" },
+  maghrib: { id: "Maghrib", en: "Maghrib", ar: "المغرب", fr: "Maghrib", kr: "마그리브", jp: "マグリブ" },
+  isya: { id: "Isya", en: "Isha", ar: "العشاء", fr: "Isha", kr: "이샤", jp: "イシャ" },
+};
+
+const prayerTracking = {
+  date: todayDate,
+  prayers: [
+    { name: prayerNames.subuh[currentLocale] || "Subuh", time: "04:30", completed: true, streak: 7 },
+    { name: prayerNames.dzuhur[currentLocale] || "Dzuhur", time: "12:00", completed: true, streak: 5 },
+    { name: prayerNames.ashar[currentLocale] || "Ashar", time: "15:20", completed: false, streak: 3 },
+    { name: prayerNames.maghrib[currentLocale] || "Maghrib", time: "18:00", completed: false, streak: 12 },
+    { name: prayerNames.isya[currentLocale] || "Isya", time: "19:15", completed: false, streak: 8 },
+  ],
+  totalCompleted: 2,
+  totalPrayers: 5,
+};
+
+// Mock data untuk tracking puasa (Translated Type)
+const fastingType = { id: "Puasa Senin-Kamis", en: "Monday-Thursday Fasting", ar: "صيام الاثنين والخميس", fr: "Jeûne Lundi-Jeudi", kr: "월-목 단식", jp: "月・木曜日の断食" };
+
+const fastingTracking = {
+  currentStreak: 3,
+  totalThisMonth: 15,
+  targetThisMonth: 30,
+  upcomingFasting: [
+    { date: "2024-01-15", type: fastingType[currentLocale] || fastingType['id'], completed: true },
+    { date: "2024-01-16", type: fastingType[currentLocale] || fastingType['id'], completed: true },
+    { date: "2024-01-17", type: fastingType[currentLocale] || fastingType['id'], completed: true },
+    { date: "2024-01-18", type: fastingType[currentLocale] || fastingType['id'], completed: false },
+  ],
+};
+
+// Mock data untuk tracking baca Quran
+const quranTracking = {
+  todayPages: 3,
+  targetPages: 5,
+  currentStreak: 12,
+  totalPagesThisMonth: 45,
+  targetPagesThisMonth: 150,
+  recentReading: [
+    { date: "2024-01-15", pages: 4, surah: "Al-Baqarah 1-4" },
+    { date: "2024-01-14", pages: 3, surah: "Al-Fatihah" },
+    { date: "2024-01-13", pages: 5, surah: "Al-Baqarah 5-9" },
+    { date: "2024-01-12", pages: 2, surah: "Al-Fatihah" },
+  ],
+};
+
+// Statistik mingguan
+const weeklyStats = {
+  prayer: { completed: 28, total: 35, percentage: 80 },
+  fasting: { completed: 4, total: 7, percentage: 57 },
+  quran: { pages: 18, target: 35, percentage: 51 },
+};
+---
+
+<MainLayout
+  title={`${page.pageTitle} - IbadahApp`}
+  currentLocale={currentLocale}
+>
+  <section class="gradient-primary text-white py-12" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{page.pageTitle}</h1>
+        <p class="text-lg opacity-90">{page.pageDesc}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.statsTitle}
+        </h2>
+        <p class="text-gray-600">{page.statsDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-accent">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <span class="text-2xl font-bold text-primary"
+              >{weeklyStats.prayer.percentage}%</span
+            >
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.statsPrayer}</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            {weeklyStats.prayer.completed} {page.unitPrayers}
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              class="bg-primary h-2 rounded-full"
+              style={`width: ${weeklyStats.prayer.percentage}%`}
+            >
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-accent">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+                ></path>
+              </svg>
+            </div>
+            <span class="text-2xl font-bold text-primary"
+              >{weeklyStats.fasting.percentage}%</span
+            >
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.statsFasting}</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            {weeklyStats.fasting.completed} {page.unitDays}
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              class="bg-primary h-2 rounded-full"
+              style={`width: ${weeklyStats.fasting.percentage}%`}
+            >
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-accent">
+          <div class="flex items-center justify-between mb-4">
+            <div
+              class="w-12 h-12 bg-accent-subtle rounded-lg flex items-center justify-center"
+            >
+              <svg
+                class="w-6 h-6 text-primary"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                ></path>
+              </svg>
+            </div>
+            <span class="text-2xl font-bold text-primary"
+              >{weeklyStats.quran.percentage}%</span
+            >
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.statsQuran}</h3>
+          <p class="text-sm text-gray-600 mb-3">
+            {weeklyStats.quran.pages} {page.unitPages}
+          </p>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div
+              class="bg-primary h-2 rounded-full"
+              style={`width: ${weeklyStats.quran.percentage}%`}
+            >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.trackingPrayerTitle}
+        </h2>
+        <p class="text-gray-600">{prayerTracking.date}</p>
+      </div>
+
+      <div
+        class="bg-gradient-to-br gradient-subtle rounded-2xl p-8 border border-accent"
+      >
+        <div class="text-center mb-6">
+          <div
+            class="w-20 h-20 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <span class="text-2xl font-bold text-primary"
+              >{prayerTracking.totalCompleted}/{
+                prayerTracking.totalPrayers
+              }</span
+            >
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900">{page.trackingPrayerCompleted}</h3>
+        </div>
+
+        <div class="space-y-4">
+          {
+            prayerTracking.prayers.map((prayer) => (
+              <div class="bg-white rounded-xl p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center space-x-4">
+                    <button
+                      class={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
+                        prayer.completed
+                          ? "bg-primary border-primary text-white"
+                          : "border-gray-300 hover:border-primary"
+                      } ${isRTL ? 'ml-4' : 'mr-0'}`}
+                    >
+                      {prayer.completed && (
+                        <svg
+                          class="w-5 h-5"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                        </svg>
+                      )}
+                    </button>
+                    <div class={isRTL ? 'mr-4' : 'ml-4'}>
+                      <h4 class="font-semibold text-gray-900">{prayer.name}</h4>
+                      <p class="text-sm text-gray-600">{prayer.time}</p>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm text-primary font-medium">
+                      {prayer.streak} {page.streakLabel}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.trackingFastingTitle}</h2>
+        <p class="text-gray-600">{page.trackingFastingDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{fastingTracking.currentStreak}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              {page.streakCurrent}
+            </h3>
+            <p class="text-sm text-gray-600">{page.streakDays}</p>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{fastingTracking.totalThisMonth}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.monthProgress}</h3>
+            <p class="text-sm text-gray-600">
+              {fastingTracking.totalThisMonth} {page.unitDays.replace('7', fastingTracking.targetThisMonth.toString())}
+            </p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div
+                class="bg-primary h-2 rounded-full"
+                style={`width: ${(fastingTracking.totalThisMonth / fastingTracking.targetThisMonth) * 100}%`}
+              >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
+          {page.upcomingFastingTitle}
+        </h3>
+        <div class="space-y-3">
+          {
+            fastingTracking.upcomingFasting.map((fast) => (
+              <div class="bg-white rounded-lg p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-medium text-gray-900">{fast.type}</h4>
+                    <p class="text-sm text-gray-600">{fast.date}</p>
+                  </div>
+                  <button
+                    class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      fast.completed
+                        ? "bg-accent-subtle text-primary"
+                        : "bg-gray-100 text-gray-700 hover:bg-accent-subtle hover:text-primary"
+                    }`}
+                  >
+                    {fast.completed ? page.btnComplete : page.btnMarkComplete}
+                  </button>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.trackingQuranTitle}
+        </h2>
+        <p class="text-gray-600">{page.trackingQuranDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{quranTracking.todayPages}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">{page.today}</h3>
+            <p class="text-sm text-gray-600">
+              {quranTracking.todayPages} / {quranTracking.targetPages} {page.unitPagesShort}
+            </p>
+            <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+              <div
+                class="bg-primary h-2 rounded-full"
+                style={`width: ${(quranTracking.todayPages / quranTracking.targetPages) * 100}%`}
+              >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="bg-gradient-to-br gradient-subtle rounded-xl p-6 border border-accent"
+        >
+          <div class="text-center">
+            <div
+              class="w-16 h-16 bg-accent-subtle rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <span class="text-2xl font-bold text-primary"
+                >{quranTracking.currentStreak}</span
+              >
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 mb-2">
+              {page.streakCurrent}
+            </h3>
+            <p class="text-sm text-gray-600">{page.streakDays}</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">
+          {page.recentReadingTitle}
+        </h3>
+        <div class="space-y-3">
+          {
+            quranTracking.recentReading.map((reading) => (
+              <div class="bg-white rounded-lg p-4 shadow-sm border border-accent">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h4 class="font-medium text-gray-900">{reading.surah}</h4>
+                    <p class="text-sm text-gray-600">{reading.date}</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-sm font-medium text-primary">
+                      {reading.pages} {page.unitPagesShort}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">{page.quickActionTitle}</h2>
+        <p class="text-gray-600">{page.quickActionDesc}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <button
+          class="bg-primary text-white p-6 rounded-xl hover:opacity-90 transition-colors"
+        >
+          <div class="text-center">
+            <svg
+              class="w-12 h-12 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 class="text-lg font-semibold mb-2">{page.btnMarkPrayer}</h3>
+            <p class="text-sm opacity-90">{page.btnMarkPrayerDesc}</p>
+          </div>
+        </button>
+
+        <button
+          class="bg-primary text-white p-6 rounded-xl hover:opacity-90 transition-colors"
+        >
+          <div class="text-center">
+            <svg
+              class="w-12 h-12 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+              ></path>
+            </svg>
+            <h3 class="text-lg font-semibold mb-2">{page.btnMarkFasting}</h3>
+            <p class="text-sm opacity-90">{page.btnMarkFastingDesc}</p>
+          </div>
+        </button>
+
+        <button
+          class="bg-primary text-white p-6 rounded-xl hover:opacity-90 transition-colors"
+        >
+          <div class="text-center">
+            <svg
+              class="w-12 h-12 mx-auto mb-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              ></path>
+            </svg>
+            <h3 class="text-lg font-semibold mb-2">{page.btnUpdateQuran}</h3>
+            <p class="text-sm opacity-90">{page.btnUpdateQuranDesc}</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Add click handlers for prayer checkboxes
+      const prayerCheckboxes = document.querySelectorAll(
+        'button[class*="border-2"]'
+      );
+      prayerCheckboxes.forEach((checkbox) => {
+        checkbox.addEventListener("click", () => {
+          checkbox.classList.toggle("bg-primary");
+          checkbox.classList.toggle("border-primary");
+          checkbox.classList.toggle("text-white");
+
+          const icon = checkbox.querySelector("svg");
+          if (icon) {
+            icon.classList.toggle("hidden");
+          } else {
+            checkbox.innerHTML = `
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+              </svg>
+            `;
+          }
+        });
+      });
+
+      // Add click handlers for quick action buttons
+      const quickActions = document.querySelectorAll(
+        'button[class*="bg-primary"], button[class*="bg-primary"], button[class*="bg-primary"]'
+      );
+      quickActions.forEach((button) => {
+        button.addEventListener("click", () => {
+          // Add a simple animation
+          (button as HTMLElement).style.transform = "scale(0.95)";
+          setTimeout(() => {
+            (button as HTMLElement).style.transform = "scale(1)";
+          }, 150);
+        });
+      });
+    });
+  </script>
+</MainLayout>

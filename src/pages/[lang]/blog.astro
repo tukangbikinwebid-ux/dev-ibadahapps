@@ -1,0 +1,301 @@
+---
+// 1. WAJIB: Paksa halaman ini dirender di server agar bisa baca parameter URL (?category_id=...)
+export const prerender = false;
+
+import MainLayout from "../../layouts/MainLayout.astro";
+import { ui } from "../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../utils/i18n";
+
+// 2. Setup Parameter & Translation Helper
+const { lang } = Astro.params;
+// Fallback ke 'id' jika lang tidak ada (misal di mode development tertentu)
+const currentLocale = (lang as keyof typeof ui) || 'id';
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+const l = (path: string) => getLocalizedPath(currentLocale, path);
+
+// 3. Konten Halaman Statis (Local Translations)
+const content = {
+  id: {
+    pageTitle: "Blog Islami",
+    pageDesc: "Temukan artikel-artikel bermanfaat tentang Islam, ibadah, dan kehidupan muslim yang penuh berkah",
+    filterAll: "Semua",
+    notFoundTitle: "Tidak ada artikel ditemukan",
+    notFoundDesc: "Coba pilih kategori lain atau kembali ke",
+    notFoundLink: "Semua Artikel",
+    readMore: "Baca Selengkapnya",
+    published: "Diterbitkan pada"
+  },
+  en: {
+    pageTitle: "Islamic Blog",
+    pageDesc: "Discover useful articles about Islam, worship, and a blessed Muslim lifestyle",
+    filterAll: "All",
+    notFoundTitle: "No articles found",
+    notFoundDesc: "Try choosing another category or go back to",
+    notFoundLink: "All Articles",
+    readMore: "Read More",
+    published: "Published on"
+  },
+  ar: {
+    pageTitle: "المدونة الإسلامية",
+    pageDesc: "اكتشف مقالات مفيدة عن الإسلام والعبادة وحياة المسلم المباركة",
+    filterAll: "الكل",
+    notFoundTitle: "لم يتم العثور على مقالات",
+    notFoundDesc: "حاول اختيار فئة أخرى أو العودة إلى",
+    notFoundLink: "كل المقالات",
+    readMore: "اقرأ المزيد",
+    published: "نشر في"
+  },
+  fr: {
+    pageTitle: "Blog Islamique",
+    pageDesc: "Découvrez des articles utiles sur l'Islam, le culte et un mode de vie musulman béni",
+    filterAll: "Tous",
+    notFoundTitle: "Aucun article trouvé",
+    notFoundDesc: "Essayez une autre catégorie ou retournez à",
+    notFoundLink: "Tous les articles",
+    readMore: "Lire la suite",
+    published: "Publié le"
+  },
+  kr: {
+    pageTitle: "이슬람 블로그",
+    pageDesc: "이슬람, 예배, 축복받은 무슬림 생활에 대한 유용한 기사를 찾아보세요",
+    filterAll: "전체",
+    notFoundTitle: "기사를 찾을 수 없습니다",
+    notFoundDesc: "다른 카테고리를 선택하거나 다음으로 돌아가세요",
+    notFoundLink: "모든 기사",
+    readMore: "더 읽기",
+    published: "게시일"
+  },
+  jp: {
+    pageTitle: "イスラムブログ",
+    pageDesc: "イスラム教、礼拝、祝福されたムスリムのライフスタイルに関する役立つ記事を発見する",
+    filterAll: "すべて",
+    notFoundTitle: "記事が見つかりませんでした",
+    notFoundDesc: "別のカテゴリを選択するか、以下に戻ってください",
+    notFoundLink: "すべての記事",
+    readMore: "続きを読む",
+    published: "公開日"
+  }
+};
+
+const page = content[currentLocale] || content['id'];
+
+// 4. API Fetching Logic
+const API_BASE = "https://cms.ibadahapps.com/api/v1/public";
+const pageNum = Number(Astro.url.searchParams.get("page") ?? 1);
+const categoryId = Astro.url.searchParams.get("category_id") ?? "";
+
+const articleUrl = `${API_BASE}/article?paginate=10&page=${pageNum}${categoryId ? `&category_id=${categoryId}` : ""}`;
+const categoryUrl = `${API_BASE}/article/categories?paginate=10&page=1`;
+
+console.log(`[${currentLocale}] Fetching Articles from:`, articleUrl);
+
+// Default empty data to prevent crash if fetch fails
+let articles = [];
+let pagination = { links: [] };
+let categories = [];
+let fetchError = false;
+
+try {
+  const [articleRes, categoryRes] = await Promise.all([
+    fetch(articleUrl),
+    fetch(categoryUrl),
+  ]);
+
+  if (!articleRes.ok || !categoryRes.ok) {
+    throw new Error("Failed to fetch blog data");
+  }
+
+  const articleJson = await articleRes.json();
+  const categoryJson = await categoryRes.json();
+
+  articles = articleJson.data.data || [];
+  pagination = articleJson.data || { links: [] };
+  categories = categoryJson.data.data || [];
+} catch (error) {
+  console.error("Error fetching blog data:", error);
+  fetchError = true;
+}
+
+// 5. Helper Functions
+// Helper untuk format tanggal sesuai locale
+const localeMap: Record<string, string> = {
+  id: "id-ID", en: "en-US", ar: "ar-SA", fr: "fr-FR", kr: "ko-KR", jp: "ja-JP"
+};
+
+function formatDate(dateString: string) {
+  if (!dateString) return "";
+  return new Date(dateString).toLocaleDateString(localeMap[currentLocale], {
+    year: 'numeric', month: 'long', day: 'numeric'
+  });
+}
+
+// Helper untuk format URL pagination agar tetap di dalam scope bahasa saat ini
+function formatPaginationUrl(apiUrl: string | null) {
+  if (!apiUrl) return null;
+  try {
+    const urlObj = new URL(apiUrl);
+    const params = new URLSearchParams(urlObj.search);
+    
+    // Pertahankan category_id
+    if (categoryId && !params.has('category_id')) {
+        params.append('category_id', categoryId);
+    }
+    
+    // Gunakan localized path helper
+    return l(`/blog?${params.toString()}`);
+  } catch (e) {
+    return "#";
+  }
+}
+
+// Helper untuk format URL Kategori
+function getCategoryUrl(id: string) {
+    return l(`/blog?category_id=${id}`);
+}
+
+function getAllCategoryUrl() {
+    return l(`/blog`);
+}
+
+function getArticleDetailUrl(id: string) {
+    return l(`/blog/${id}`);
+}
+
+---
+
+<MainLayout title={`${page.pageTitle} - IbadahApp`} currentLocale={currentLocale}>
+  <section class="gradient-primary text-white py-16" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{page.pageTitle}</h1>
+        <p class="text-xl text-white/80 max-w-3xl mx-auto">
+          {page.pageDesc}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 bg-secondary border-b" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-3">
+      <a
+        href={getAllCategoryUrl()}
+        class={`px-6 py-2 rounded-full text-sm font-medium transition-colors border ${
+          !categoryId
+            ? "bg-[#7A6233] text-white border-[#7A6233]"
+            : "bg-white text-gray-600 border-gray-200 hover:bg-[#7A6233]/10 hover:text-[#7A6233]"
+        }`}
+      >
+        {page.filterAll}
+      </a>
+
+      {
+        categories.map((cat: any) => {
+          const isActive = categoryId === String(cat.id);
+          return (
+            <a
+              href={getCategoryUrl(cat.id)}
+              class={`px-6 py-2 rounded-full text-sm font-medium transition-colors border ${
+                isActive
+                  ? "bg-[#7A6233] text-white border-[#7A6233]"
+                  : "bg-white text-gray-600 border-gray-200 hover:bg-[#7A6233]/10 hover:text-[#7A6233]"
+              }`}
+            >
+              {cat.name}
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="py-16 bg-secondary" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {
+        fetchError ? (
+             <div class="col-span-full text-center py-12 text-red-500">
+                Failed to load articles. Please try again later.
+             </div>
+        ) : articles.length > 0 ? (
+            articles.map((post: any) => (
+            <article class="bg-white rounded-xl shadow border border-accent/20 overflow-hidden hover:shadow-lg transition-shadow duration-300 flex flex-col h-full">
+                <img
+                src={post.image || "https://placehold.co/600x400?text=No+Image"} 
+                alt={post.title}
+                class="w-full h-48 object-cover"
+                loading="lazy"
+                />
+
+                <div class="p-6 flex-1 flex flex-col">
+                <div class="mb-2">
+                     <span class="text-xs bg-primary/10 text-primary px-2 py-1 rounded-full">
+                        {post.category?.name || "Uncategorized"}
+                    </span>
+                </div>
+
+                <h3 class="text-xl font-bold mb-2 line-clamp-2">
+                    <a href={getArticleDetailUrl(post.id)} class="hover:text-primary transition-colors">
+                    {post.title}
+                    </a>
+                </h3>
+
+                <p class="text-secondary text-sm line-clamp-3 mb-4 flex-1">
+                    {typeof post.content === "string"
+                    ? post.content.replace(/<[^>]+>/g, "").slice(0, 120) + "..."
+                    : ""}
+                </p>
+
+                <div class="mt-auto pt-4 border-t border-gray-100 flex justify-between items-center text-xs text-secondary">
+                     <span>{formatDate(post.published_at)}</span>
+                     {/* Optional: Add read more link */}
+                     {/* <a href={getArticleDetailUrl(post.id)} class="text-primary font-medium hover:underline">{page.readMore}</a> */}
+                </div>
+                </div>
+            </article>
+            ))
+        ) : (
+            <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12">
+                <p class="text-xl text-gray-500 font-semibold">{page.notFoundTitle}</p>
+                <p class="text-gray-400 mt-2">
+                    {page.notFoundDesc} <a href={getAllCategoryUrl()} class="text-primary underline">{page.notFoundLink}</a>
+                </p>
+            </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="py-12 flex justify-center gap-2" dir="ltr"> {
+      pagination.links && pagination.links.map((link: any) => {
+        // Kita perlu memproses URL dari API agar sesuai dengan routing frontend
+        const frontendUrl = formatPaginationUrl(link.url);
+        
+        // Decode HTML entities (like &laquo; or &raquo;)
+        const label = link.label
+            .replace('&laquo; Previous', '←')
+            .replace('Next &raquo;', '→');
+
+        return frontendUrl && link.url ? (
+          <a
+            href={frontendUrl}
+            class={`px-4 py-2 rounded-lg border transition-colors ${
+              link.active
+                ? "bg-primary text-white border-primary"
+                : "bg-white hover:bg-primary/10 text-gray-600"
+            }`}
+          >
+            {label}
+          </a>
+        ) : (
+          <span
+            class="px-4 py-2 text-gray-400 border rounded-lg opacity-50 cursor-not-allowed"
+          >
+            {label}
+          </span>
+        )
+      })
+    }
+  </section>
+  
+</MainLayout>

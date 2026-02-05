@@ -7,7 +7,7 @@ import FloatingButton from "../components/layout/FloatingButton.astro";
 export interface Props {
   title?: string;
   description?: string;
-  currentLocale?: "id" | "en";
+  currentLocale?: "id" | "en" | "ar" | "fr" | "kr" | "jp";
 }
 
 const { title, description, currentLocale = "id" } = Astro.props;

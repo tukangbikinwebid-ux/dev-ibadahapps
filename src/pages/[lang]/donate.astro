@@ -1,0 +1,811 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { ui } from "../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Type & Locale
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+/* =============================
+   FETCH CAMPAIGNS (SSR)
+============================= */
+let campaignList = [];
+try {
+  const res = await fetch("https://cms.ibadahapps.com/api/v1/public/campaigns");
+  const json = await res.json();
+  const campaigns = json.data ?? [];
+  campaignList = Array.isArray(campaigns) ? campaigns : (campaigns.data || []);
+} catch (e) {
+  console.error("Failed to fetch campaigns:", e);
+  campaignList = []; // Fallback empty
+}
+
+// 3. Tipe Data UI
+type LocalizedString = Partial<Record<Locale, string>>;
+
+interface PageContent {
+  pageTitle: string;
+  heroTitle: string;
+  heroDesc: string;
+  raisedLabel: string;
+  fromLabel: string;
+  btnDonate: string;
+  btnDonors: string;
+  formTitle: string;
+  formDesc: string;
+  labelAmount: string;
+  minDonation: string;
+  labelMethod: string;
+  selectMethod: string;
+  labelChannel: string;
+  labelName: string;
+  placeholderName: string;
+  labelEmail: string;
+  labelPhone: string;
+  optional: string;
+  btnPay: string;
+  btnCancel: string;
+  donorListTitle: string;
+  donorLoading: string;
+  donorEmpty: string;
+  statusPending: string;
+  statusPaid: string;
+  btnPayPending: string;
+  alertSuccessTitle: string;
+  alertSuccessText: string;
+  alertErrorTitle: string;
+  alertErrorText: string;
+  copyText: string;
+  closeBtn: string;
+}
+
+// 4. Konten Halaman Statis (Translations)
+const content: Record<Locale, PageContent> = {
+  id: {
+    pageTitle: "Donasi | IbadahApps",
+    heroTitle: "Donasi untuk Kebaikan",
+    heroDesc: "Salurkan infaq & sedekah Anda dengan aman, transparan, dan berdampak langsung.",
+    raisedLabel: "Terkumpul",
+    fromLabel: "dari",
+    btnDonate: "Donasi Sekarang",
+    btnDonors: "Lihat Donatur",
+    formTitle: "Form Donasi",
+    formDesc: "Isi data untuk melanjutkan donasi",
+    labelAmount: "Nominal Donasi (Rp)",
+    minDonation: "Minimal donasi Rp 10.000",
+    labelMethod: "Metode Pembayaran",
+    selectMethod: "Pilih Metode...",
+    labelChannel: "Pilih Bank / Channel",
+    labelName: "Nama Lengkap",
+    placeholderName: "Contoh: Hamba Allah",
+    labelEmail: "Email",
+    labelPhone: "No HP",
+    optional: "(Opsional)",
+    btnPay: "Bayar Sekarang",
+    btnCancel: "Batalkan",
+    donorListTitle: "Daftar Donatur",
+    donorLoading: "Memuat data...",
+    donorEmpty: "Belum ada donatur.",
+    statusPending: "Menunggu",
+    statusPaid: "Lunas",
+    btnPayPending: "Bayar",
+    alertSuccessTitle: "Scan QRIS",
+    alertSuccessText: "Silakan scan QRIS berikut sebelum",
+    alertErrorTitle: "Gagal",
+    alertErrorText: "Gagal memproses donasi.",
+    copyText: "Salin",
+    closeBtn: "Tutup"
+  },
+  en: {
+    pageTitle: "Donation | IbadahApps",
+    heroTitle: "Donate for Good",
+    heroDesc: "Channel your infaq & sadaqah safely, transparently, and with direct impact.",
+    raisedLabel: "Raised",
+    fromLabel: "of",
+    btnDonate: "Donate Now",
+    btnDonors: "View Donors",
+    formTitle: "Donation Form",
+    formDesc: "Fill in details to proceed",
+    labelAmount: "Donation Amount (Rp)",
+    minDonation: "Minimum donation Rp 10,000",
+    labelMethod: "Payment Method",
+    selectMethod: "Select Method...",
+    labelChannel: "Select Bank / Channel",
+    labelName: "Full Name",
+    placeholderName: "Ex: Servant of Allah",
+    labelEmail: "Email",
+    labelPhone: "Phone Number",
+    optional: "(Optional)",
+    btnPay: "Pay Now",
+    btnCancel: "Cancel",
+    donorListTitle: "Donor List",
+    donorLoading: "Loading data...",
+    donorEmpty: "No donors yet.",
+    statusPending: "Pending",
+    statusPaid: "Paid",
+    btnPayPending: "Pay",
+    alertSuccessTitle: "Scan QRIS",
+    alertSuccessText: "Please scan the QRIS below before",
+    alertErrorTitle: "Failed",
+    alertErrorText: "Failed to process donation.",
+    copyText: "Copy",
+    closeBtn: "Close"
+  },
+  ar: {
+    pageTitle: "تبرع | تطبيقات عبادة",
+    heroTitle: "تبرع للخير",
+    heroDesc: "وجه صدقاتك وإنفاقك بأمان وشفافية وتأثير مباشر.",
+    raisedLabel: "تم جمع",
+    fromLabel: "من",
+    btnDonate: "تبرع الآن",
+    btnDonors: "عرض المتبرعين",
+    formTitle: "نموذج التبرع",
+    formDesc: "املأ البيانات للمتابعة",
+    labelAmount: "مبلغ التبرع (روبية)",
+    minDonation: "الحد الأدنى للتبرع 10,000 روبية",
+    labelMethod: "طريقة الدفع",
+    selectMethod: "اختر الطريقة...",
+    labelChannel: "اختر البنك / القناة",
+    labelName: "الاسم الكامل",
+    placeholderName: "مثال: عبد الله",
+    labelEmail: "البريد الإلكتروني",
+    labelPhone: "رقم الهاتف",
+    optional: "(اختياري)",
+    btnPay: "ادفع الآن",
+    btnCancel: "إلغاء",
+    donorListTitle: "قائمة المتبرعين",
+    donorLoading: "جار التحميل...",
+    donorEmpty: "لا يوجد متبرعون بعد.",
+    statusPending: "قيد الانتظار",
+    statusPaid: "تم الدفع",
+    btnPayPending: "دفع",
+    alertSuccessTitle: "مسح QRIS",
+    alertSuccessText: "يرجى مسح QRIS أدناه قبل",
+    alertErrorTitle: "فشل",
+    alertErrorText: "فشل في معالجة التبرع.",
+    copyText: "نسخ",
+    closeBtn: "إغلاق"
+  },
+  fr: {
+    pageTitle: "Don | IbadahApps",
+    heroTitle: "Donner pour le Bien",
+    heroDesc: "Canalisez votre infaq & sadaqah en toute sécurité, transparence et avec un impact direct.",
+    raisedLabel: "Collecté",
+    fromLabel: "sur",
+    btnDonate: "Donner Maintenant",
+    btnDonors: "Voir les Donateurs",
+    formTitle: "Formulaire de Don",
+    formDesc: "Remplissez les détails pour continuer",
+    labelAmount: "Montant du Don (Rp)",
+    minDonation: "Don minimum Rp 10 000",
+    labelMethod: "Méthode de Paiement",
+    selectMethod: "Choisir la Méthode...",
+    labelChannel: "Choisir Banque / Canal",
+    labelName: "Nom Complet",
+    placeholderName: "Ex : Serviteur d'Allah",
+    labelEmail: "Email",
+    labelPhone: "Numéro de Téléphone",
+    optional: "(Optionnel)",
+    btnPay: "Payer Maintenant",
+    btnCancel: "Annuler",
+    donorListTitle: "Liste des Donateurs",
+    donorLoading: "Chargement...",
+    donorEmpty: "Pas encore de donateurs.",
+    statusPending: "En attente",
+    statusPaid: "Payé",
+    btnPayPending: "Payer",
+    alertSuccessTitle: "Scanner QRIS",
+    alertSuccessText: "Veuillez scanner le QRIS ci-dessous avant",
+    alertErrorTitle: "Échec",
+    alertErrorText: "Échec du traitement du don.",
+    copyText: "Copier",
+    closeBtn: "Fermer"
+  },
+  kr: {
+    pageTitle: "기부 | IbadahApps",
+    heroTitle: "선행을 위한 기부",
+    heroDesc: "인파크와 사다카를 안전하고 투명하며 직접적인 영향력으로 전달하세요.",
+    raisedLabel: "모금됨",
+    fromLabel: "/",
+    btnDonate: "지금 기부하기",
+    btnDonors: "기부자 보기",
+    formTitle: "기부 양식",
+    formDesc: "계속하려면 세부 정보를 입력하세요",
+    labelAmount: "기부 금액 (Rp)",
+    minDonation: "최소 기부 Rp 10,000",
+    labelMethod: "결제 방법",
+    selectMethod: "방법 선택...",
+    labelChannel: "은행 / 채널 선택",
+    labelName: "전체 이름",
+    placeholderName: "예: 알라의 종",
+    labelEmail: "이메일",
+    labelPhone: "전화번호",
+    optional: "(선택 사항)",
+    btnPay: "지금 결제",
+    btnCancel: "취소",
+    donorListTitle: "기부자 목록",
+    donorLoading: "데이터 로딩 중...",
+    donorEmpty: "아직 기부자가 없습니다.",
+    statusPending: "대기 중",
+    statusPaid: "지불됨",
+    btnPayPending: "결제",
+    alertSuccessTitle: "QRIS 스캔",
+    alertSuccessText: "다음 시간 전까지 아래 QRIS를 스캔하세요",
+    alertErrorTitle: "실패",
+    alertErrorText: "기부 처리에 실패했습니다.",
+    copyText: "복사",
+    closeBtn: "닫기"
+  },
+  jp: {
+    pageTitle: "寄付 | IbadahApps",
+    heroTitle: "善のための寄付",
+    heroDesc: "インファクとサダカを安全、透明、かつ直接的な影響力を持って届けましょう。",
+    raisedLabel: "調達済み",
+    fromLabel: "/",
+    btnDonate: "今すぐ寄付",
+    btnDonors: "寄付者を見る",
+    formTitle: "寄付フォーム",
+    formDesc: "続行するには詳細を入力してください",
+    labelAmount: "寄付金額 (Rp)",
+    minDonation: "最低寄付額 Rp 10,000",
+    labelMethod: "支払い方法",
+    selectMethod: "方法を選択...",
+    labelChannel: "銀行 / チャンネルを選択",
+    labelName: "氏名",
+    placeholderName: "例: アッラーのしもべ",
+    labelEmail: "メール",
+    labelPhone: "電話番号",
+    optional: "(オプション)",
+    btnPay: "今すぐ支払う",
+    btnCancel: "キャンセル",
+    donorListTitle: "寄付者リスト",
+    donorLoading: "データを読み込み中...",
+    donorEmpty: "寄付者はまだいません。",
+    statusPending: "保留中",
+    statusPaid: "支払い済み",
+    btnPayPending: "支払う",
+    alertSuccessTitle: "QRISスキャン",
+    alertSuccessText: "以下の時間までにQRISをスキャンしてください",
+    alertErrorTitle: "失敗",
+    alertErrorText: "寄付の処理に失敗しました。",
+    copyText: "コピー",
+    closeBtn: "閉じる"
+  }
+};
+
+const page = content[currentLocale] || content['id'];
+
+// Helper for locale mapping
+const localeMap: Record<string, string> = {
+  id: "id-ID", en: "en-US", ar: "ar-SA", fr: "fr-FR", kr: "ko-KR", jp: "ja-JP"
+};
+---
+
+<MainLayout title={page.pageTitle} currentLocale={currentLocale}>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <section class="bg-primary text-white py-24 relative overflow-hidden" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="absolute inset-0 bg-primary opacity-90"></div>
+    <div class="max-w-6xl mx-auto px-4 text-center relative z-10">
+      <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+        {page.heroTitle}
+      </h1>
+      <p class="text-xl text-white/90 max-w-2xl mx-auto font-medium">
+        {page.heroDesc}
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      {campaignList.map((c: any) => {
+        const target = c.target_amount || 1; 
+        const percent = Math.min(
+          Math.round((c.raised_amount / target) * 100),
+          100
+        );
+
+        return (
+          <article class="bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow duration-300 overflow-hidden flex flex-col h-full">
+            <div class="relative h-56 overflow-hidden group">
+               <img 
+                  src={c.image} 
+                  alt={c.title}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" 
+                  onerror="this.src='https://placehold.co/600x400?text=No+Image'"
+               />
+               <div class={`absolute top-4 ${isRTL ? 'right-4' : 'left-4'}`}>
+                  <span class="bg-white/90 backdrop-blur text-primary text-xs font-bold px-3 py-1 rounded-full shadow-sm">
+                    {c.category}
+                  </span>
+               </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow space-y-4">
+              <h3 class="text-xl font-bold text-gray-900 line-clamp-2 h-14">
+                  {c.title}
+              </h3>
+
+              <div class="space-y-2">
+                  <div class="flex justify-between text-sm font-medium text-gray-600">
+                      <span>{page.raisedLabel}</span>
+                      <span class="text-primary">{percent}%</span>
+                  </div>
+                  <div class="w-full bg-gray-200 h-2.5 rounded-full overflow-hidden" dir="ltr">
+                    <div
+                      class="bg-primary h-full rounded-full transition-all duration-1000 ease-out"
+                      style={`width:${percent}%`}
+                    ></div>
+                  </div>
+                  <div class="flex justify-between items-end mt-1">
+                      <span class="text-lg font-bold text-gray-900">Rp {c.raised_amount.toLocaleString(localeMap[currentLocale] || 'id-ID')}</span>
+                      <span class="text-xs text-gray-500 mb-1">{page.fromLabel} Rp {c.target_amount.toLocaleString(localeMap[currentLocale] || 'id-ID')}</span>
+                  </div>
+              </div>
+
+              <div class="flex-grow"></div>
+
+              <div class="grid grid-cols-1 gap-3 pt-4 border-t border-gray-100">
+                  <button
+                    class="w-full bg-primary hover:bg-primary/90 text-white py-3 rounded-xl font-bold shadow-lg shadow-primary/30 transition-all btn-donate"
+                    data-campaign-id={c.id}
+                    data-campaign-title={c.title}
+                  >
+                    {page.btnDonate}
+                  </button>
+
+                  <button
+                    class="w-full bg-white border border-gray-200 hover:border-primary hover:text-primary text-gray-600 py-2.5 rounded-xl font-semibold transition-colors btn-donors"
+                    data-campaign-id={c.id}
+                  >
+                    {page.btnDonors}
+                  </button>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <div id="donateModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm transition-opacity" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="bg-white w-full max-w-lg rounded-3xl p-6 md:p-8 space-y-6 shadow-2xl relative animate-fadeIn max-h-[90vh] overflow-y-auto custom-scrollbar">
+      
+      <div class="text-center">
+          <h3 class="text-2xl font-bold text-gray-900">{page.formTitle}</h3>
+          <p class="text-gray-500 text-sm mt-1" id="modalCampaignTitle">{page.formDesc}</p>
+      </div>
+
+      <form id="donateForm" class="space-y-4">
+        <input type="hidden" id="campaign_id" />
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">{page.labelAmount}</label>
+          <div class="relative">
+              <input class={`input-field ${isRTL ? 'pr-4' : 'pl-4'} font-bold text-lg`} id="amount" type="number" min="10000" placeholder="0" required />
+          </div>
+          <p class="text-xs text-gray-500 mt-1">{page.minDonation}</p>
+        </div>
+
+        <div class="border-t border-gray-100 my-4"></div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">{page.labelMethod}</label>
+            <select id="payment_method_select" class="input-field cursor-pointer" required>
+                <option value="" disabled selected>{page.selectMethod}</option>
+                <option value="qris">QRIS (E-Wallet)</option>
+                <option value="bank_transfer">Transfer Bank (Virtual Account)</option>
+                <option value="card">Kartu Kredit/Debit</option>
+            </select>
+        </div>
+
+        <div id="channel_container" class="hidden">
+            <label class="block text-sm font-medium text-gray-700 mb-1">{page.labelChannel}</label>
+            <select id="payment_channel_select" class="input-field cursor-pointer">
+            </select>
+        </div>
+
+        <div class="border-t border-gray-100 my-4"></div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">{page.labelName}</label>
+          <input class="input-field" id="donor_name" placeholder={page.placeholderName} required />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{page.labelEmail} <span class="text-gray-400 font-normal text-xs">{page.optional}</span></label>
+              <input class="input-field" id="donor_email" type="email" placeholder="nama@email.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1">{page.labelPhone} <span class="text-gray-400 font-normal text-xs">{page.optional}</span></label>
+              <input class="input-field" id="donor_phone" type="tel" placeholder="0812..." />
+            </div>
+        </div>
+
+        <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/30 transition-all flex justify-center items-center gap-2 mt-6" id="btnSubmitDonate">
+          <span>{page.btnPay}</span>
+        </button>
+      </form>
+
+      <button id="btnCloseDonate" class="w-full py-3 text-gray-500 hover:text-gray-700 font-medium transition-colors">
+          {page.btnCancel}
+      </button>
+    </div>
+  </div>
+
+  <div id="donorModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 backdrop-blur-sm" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="bg-white w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[80vh] animate-fadeIn">
+      
+      <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50">
+          <h3 class="text-xl font-bold text-gray-900">{page.donorListTitle}</h3>
+          <button id="btnCloseDonors" class="text-gray-400 hover:text-gray-600 bg-white p-2 rounded-full shadow-sm">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+          </button>
+      </div>
+
+      <div class="p-0 overflow-y-auto flex-grow custom-scrollbar">
+         <ul id="donorList" class="divide-y divide-gray-100"></ul>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .input-field {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #e5e7eb;
+      outline: none;
+      transition: all 0.2s;
+      background-color: #f9fafb;
+    }
+    .input-field:focus {
+      border-color: var(--color-primary);
+      background-color: #fff;
+      box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.1);
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+        animation: fadeIn 0.3s ease-out forwards;
+    }
+    
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 10px;
+    }
+  </style>
+
+  <script define:vars={{ page, localeMap, currentLocale }}>
+    
+    document.addEventListener("DOMContentLoaded", () => {
+      // --- Elements ---
+      const donateModal = document.getElementById("donateModal");
+      const donateForm = document.getElementById("donateForm");
+      const btnSubmitDonate = document.getElementById("btnSubmitDonate");
+      
+      const campaignIdInput = document.getElementById("campaign_id");
+      const modalCampaignTitle = document.getElementById("modalCampaignTitle");
+      
+      // Payment Inputs
+      const methodSelect = document.getElementById("payment_method_select");
+      const channelContainer = document.getElementById("channel_container");
+      const channelSelect = document.getElementById("payment_channel_select");
+      
+      const donorNameInput = document.getElementById("donor_name");
+      const donorEmailInput = document.getElementById("donor_email");
+      const donorPhoneInput = document.getElementById("donor_phone");
+      const amountInput = document.getElementById("amount");
+
+      const donorModal = document.getElementById("donorModal");
+      const donorList = document.getElementById("donorList");
+      const btnCloseDonate = document.getElementById("btnCloseDonate");
+      const btnCloseDonors = document.getElementById("btnCloseDonors");
+
+      // --- Utils ---
+      const maskName = (name) => {
+          if (!name) return "Hamba Allah";
+          if (name.length <= 3) return name;
+          return name.slice(0, 3) + "***";
+      };
+
+      const formatDate = (dateString) => {
+          if (!dateString) return "-";
+          const options = { 
+              day: 'numeric', month: 'short', year: 'numeric', 
+              hour: '2-digit', minute: '2-digit' 
+          };
+          return new Date(dateString).toLocaleDateString(localeMap[currentLocale] || 'id-ID', options);
+      };
+
+      // --- Payment Logic (Method & Channel) ---
+      const updateChannels = () => {
+          const method = methodSelect.value;
+          channelSelect.innerHTML = ""; // Reset
+
+          if (!method) {
+              channelContainer.classList.add("hidden");
+              return;
+          }
+
+          channelContainer.classList.remove("hidden");
+          let options = [];
+
+          if (method === "qris") {
+              options = [{ val: "qris", label: "QRIS (OVO, GoPay, Dana, dll)" }];
+          } else if (method === "bank_transfer") {
+              options = [
+                  { val: "bca", label: "Bank BCA" },
+                  { val: "bni", label: "Bank BNI" },
+                  { val: "bri", label: "Bank BRI" },
+                  { val: "cimb", label: "Bank CIMB" },
+                  { val: "permata", label: "Bank Permata" },
+                  { val: "mandiri", label: "Bank Mandiri" },
+              ];
+          } else if (method === "card") {
+              options = [{ val: "card", label: "Kartu Kredit / Debit" }];
+          }
+
+          options.forEach(opt => {
+              const el = document.createElement("option");
+              el.value = opt.val;
+              el.textContent = opt.label;
+              channelSelect.appendChild(el);
+          });
+      };
+
+      methodSelect.addEventListener("change", updateChannels);
+
+      // --- Reusable Payment Alert ---
+      const showPaymentAlert = (payment) => {
+        if (payment.payment_type === 'qris' || payment.payment_channel === 'qris') {
+            // Tampilan QRIS
+            Swal.fire({
+                title: page.alertSuccessTitle,
+                text: `${page.alertSuccessText} ${formatDate(payment.expired_at)}`,
+                imageUrl: payment.account_number, 
+                imageWidth: 250,
+                imageHeight: 250,
+                imageAlt: 'QRIS Code',
+                confirmButtonText: page.closeBtn,
+                confirmButtonColor: '#10B981',
+            });
+        } else {
+            // Tampilan Virtual Account / Lainnya
+            Swal.fire({
+                icon: 'info',
+                title: page.btnPay,
+                html: `
+                    <div class="text-left space-y-3 mt-4">
+                        <div class="bg-gray-50 p-4 rounded-lg border">
+                            <p class="text-sm text-gray-500">Channel</p>
+                            <p class="font-bold uppercase">${payment.channel || payment.payment_type}</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <p class="text-sm text-blue-600">Virtual Account / Code</p>
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-xl font-mono font-bold text-gray-800">${payment.account_number}</span>
+                                <button onclick="navigator.clipboard.writeText('${payment.account_number}').then(() => Swal.showValidationMessage('Copied!'))" class="text-blue-600 text-sm font-semibold hover:underline">
+                                    ${page.copyText}
+                                </button>
+                            </div>
+                        </div>
+                        <div class="text-center text-sm text-gray-500">
+                            Expired at: <br><b>${formatDate(payment.expired_at)}</b>
+                        </div>
+                    </div>
+                `,
+                confirmButtonText: page.closeBtn,
+                confirmButtonColor: '#10B981',
+            });
+        }
+      };
+
+      // --- Submit Donation ---
+      donateForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const campaignId = campaignIdInput.value;
+        if (!campaignId) return;
+
+        // Validasi
+        const method = methodSelect.value;
+        const channel = channelSelect.value;
+        if (!method || !channel) {
+            Swal.fire('Error', 'Please select payment method', 'warning');
+            return;
+        }
+
+        const originalBtnText = btnSubmitDonate.innerHTML;
+        btnSubmitDonate.innerHTML = `Loading...`;
+        btnSubmitDonate.disabled = true;
+
+        try {
+          const payload = {
+              donor_name: donorNameInput.value,
+              donor_email: donorEmailInput.value || null,
+              donor_phone: donorPhoneInput.value || null,
+              description: "Donasi via Web",
+              payment_method: method,
+              payment_channel: channel,
+              amount: Number(amountInput.value),
+          };
+
+          const res = await fetch(
+            `https://cms.ibadahapps.com/api/v1/public/campaigns/${campaignId}/donate`,
+            {
+              method: "POST",
+              headers: { 
+                  "Content-Type": "application/json",
+                  "Accept": "application/json"
+              },
+              body: JSON.stringify(payload),
+            }
+          );
+
+          const json = await res.json();
+          donateModal.classList.add("hidden");
+
+          if ((json.code === 200 || json.code === 201) && json.data?.payment) {
+            showPaymentAlert(json.data.payment);
+          } else {
+            Swal.fire({
+                icon: 'error',
+                title: page.alertErrorTitle,
+                text: json.message || page.alertErrorText
+            });
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          Swal.fire('Error', 'Network Error', 'error');
+        } finally {
+          btnSubmitDonate.innerHTML = originalBtnText;
+          btnSubmitDonate.disabled = false;
+        }
+      });
+
+      // --- Re-Pay Donation Logic ---
+      window.payExistingDonation = async (donationId) => {
+         try {
+             Swal.fire({
+                 title: 'Loading...',
+                 didOpen: () => Swal.showLoading()
+             });
+
+             const res = await fetch(`https://cms.ibadahapps.com/api/v1/public/campaign/donations/${donationId}`);
+             const json = await res.json();
+
+             if (json.code === 200 && json.data?.payment) {
+                 showPaymentAlert(json.data.payment);
+             } else {
+                 Swal.fire('Error', 'Data not found', 'error');
+             }
+
+         } catch (e) {
+             console.error(e);
+             Swal.fire('Error', 'Network error', 'error');
+         }
+      };
+
+      // --- Donor List Logic ---
+      document.querySelectorAll(".btn-donors").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const campaignId = btn.dataset.campaignId;
+          if (!campaignId || !donorList) return;
+          
+          donorList.innerHTML = `<div class="text-center py-8 text-gray-500">${page.donorLoading}</div>`;
+          donorModal.classList.remove("hidden");
+
+          try {
+            const res = await fetch(
+              `https://cms.ibadahapps.com/api/v1/public/campaigns/${campaignId}/donations`
+            );
+            const json = await res.json();
+            const donations = json.data?.data || json.data || [];
+
+            donorList.innerHTML = "";
+
+            if (donations.length === 0) {
+              donorList.innerHTML = `<div class="text-center py-8 text-gray-500">${page.donorEmpty}</div>`;
+            } else {
+              donations.forEach((d) => {
+                const li = document.createElement("li");
+                li.className = "p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors flex justify-between items-center";
+                
+                const isPending = d.status == 0;
+                
+                const statusBadge = isPending 
+                    ? `<span class="px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700 text-[10px] font-bold">${page.statusPending}</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold">${page.statusPaid}</span>`;
+
+                const actionButton = isPending
+                    ? `<button onclick="payExistingDonation(${d.id})" class="mt-1 text-xs bg-primary text-white px-3 py-1.5 rounded-lg hover:bg-primary/90 transition-colors shadow-sm">
+                         ${page.btnPayPending}
+                       </button>`
+                    : ``;
+
+                li.innerHTML = `
+                  <div class="flex items-center gap-3">
+                      <div class="bg-primary/10 text-primary rounded-full w-10 h-10 flex items-center justify-center font-bold text-sm">
+                          ${d.donor_name ? d.donor_name.charAt(0).toUpperCase() : "A"}
+                      </div>
+                      <div>
+                          <div class="flex items-center gap-2">
+                             <p class="font-bold text-gray-900 text-sm">${maskName(d.donor_name)}</p>
+                             ${statusBadge}
+                          </div>
+                          <p class="text-xs text-gray-500">${formatDate(d.created_at)}</p>
+                      </div>
+                  </div>
+                  <div class="text-right flex flex-col items-end">
+                      <span class="block font-bold text-primary text-sm">Rp ${d.amount?.toLocaleString(localeMap[currentLocale] || 'id-ID') || 0}</span>
+                      ${actionButton}
+                  </div>
+                `;
+                donorList.appendChild(li);
+              });
+            }
+          } catch (error) {
+            console.error(error);
+            donorList.innerHTML = `<div class="text-center py-8 text-red-500">Error loading data.</div>`;
+          }
+        });
+      });
+
+      // --- Close Modals ---
+      btnCloseDonate?.addEventListener("click", () => donateModal?.classList.add("hidden"));
+      btnCloseDonors?.addEventListener("click", () => donorModal?.classList.add("hidden"));
+      
+      [donateModal, donorModal].forEach(modal => {
+          modal?.addEventListener("click", (e) => {
+            if (e.target === modal) modal.classList.add("hidden");
+          });
+      });
+
+      // --- UI Open Logic ---
+      document.querySelectorAll(".btn-donate").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.campaignId;
+          const ctitle = btn.dataset.campaignTitle;
+          if (campaignIdInput && cid) campaignIdInput.value = cid;
+          if (modalCampaignTitle && ctitle) modalCampaignTitle.textContent = `${ctitle}`;
+          
+          donateForm.reset();
+          methodSelect.value = "";
+          updateChannels();
+          
+          donateModal.classList.remove("hidden");
+        });
+      });
+
+    });
+  </script>
+</MainLayout>

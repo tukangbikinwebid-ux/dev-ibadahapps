@@ -1,0 +1,667 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { ui } from "../../../i18n/ui";
+import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+
+// 1. Generate Static Paths
+export function getStaticPaths() {
+  return [
+    { params: { lang: "en" } },
+    { params: { lang: "ar" } },
+    { params: { lang: "fr" } },
+    { params: { lang: "kr" } },
+    { params: { lang: "jp" } },
+  ];
+}
+
+// 2. Setup Type & Translation
+type Locale = keyof typeof ui;
+const { lang } = Astro.params;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. Interface untuk Konten Halaman
+interface PrayerPageContent {
+  pageTitle: string;
+  todayScheduleTitle: string;
+  nextPrayerLabel: string;
+  inLabel: string; // "dalam" (waktu)
+  weeklyScheduleTitle: string;
+  weeklyScheduleDesc: string;
+  tableDay: string;
+  qiblaTitle: string;
+  qiblaDesc: string;
+  qiblaDirectionLabel: string;
+  qiblaDirectionValue: string; // Barat Laut / North West
+  distKaaba: string;
+  coordLocation: string;
+  additionalInfoTitle: string;
+  additionalInfoDesc: string;
+  tipsTitle: string;
+  tipsList: string[];
+  virtueTitle: string;
+  virtueText1: string;
+  virtueSource1: string;
+  virtueText2: string;
+  virtueSource2: string;
+  // Nama Sholat
+  prayers: {
+    subuh: string;
+    syuruq: string;
+    dzuhur: string;
+    ashar: string;
+    maghrib: string;
+    isya: string;
+  };
+  // Nama Hari (Senin - Minggu)
+  days: string[];
+}
+
+// 4. Data Terjemahan Lokal
+const content: Record<Locale, PrayerPageContent> = {
+  id: {
+    pageTitle: "Jadwal Sholat & Qibla",
+    todayScheduleTitle: "Jadwal Sholat Hari Ini",
+    nextPrayerLabel: "Sholat selanjutnya",
+    inLabel: "dalam",
+    weeklyScheduleTitle: "Jadwal Sholat Mingguan",
+    weeklyScheduleDesc: "Jadwal sholat untuk 7 hari ke depan",
+    tableDay: "Hari",
+    qiblaTitle: "Kompas Qibla",
+    qiblaDesc: "Arah kiblat untuk",
+    qiblaDirectionLabel: "Arah Qibla",
+    qiblaDirectionValue: "Barat Laut",
+    distKaaba: "Jarak ke Kaaba",
+    coordLocation: "Koordinat Lokasi",
+    additionalInfoTitle: "Informasi Tambahan",
+    additionalInfoDesc: "Panduan dan tips untuk ibadah yang lebih baik",
+    tipsTitle: "Tips Sholat Tepat Waktu",
+    tipsList: [
+      "Selalu siapkan waktu 5-10 menit sebelum adzan",
+      "Gunakan notifikasi untuk mengingatkan waktu sholat",
+      "Bersihkan diri dan tempat sholat sebelum waktu tiba",
+      "Bacalah doa sebelum dan sesudah sholat",
+    ],
+    virtueTitle: "Keutamaan Sholat Tepat Waktu",
+    virtueText1:
+      '"Barangsiapa yang menjaga sholat lima waktu, maka Allah akan memasukkannya ke dalam surga."',
+    virtueSource1: "HR. Bukhari",
+    virtueText2:
+      '"Sholat adalah tiang agama, barangsiapa yang mendirikannya maka ia telah mendirikan agama."',
+    virtueSource2: "HR. Tirmidzi",
+    prayers: {
+      subuh: "Subuh",
+      syuruq: "Syuruq",
+      dzuhur: "Dzuhur",
+      ashar: "Ashar",
+      maghrib: "Maghrib",
+      isya: "Isya",
+    },
+    days: ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"],
+  },
+  en: {
+    pageTitle: "Prayer Times & Qibla",
+    todayScheduleTitle: "Today's Prayer Schedule",
+    nextPrayerLabel: "Next Prayer",
+    inLabel: "in",
+    weeklyScheduleTitle: "Weekly Schedule",
+    weeklyScheduleDesc: "Prayer schedule for the next 7 days",
+    tableDay: "Day",
+    qiblaTitle: "Qibla Compass",
+    qiblaDesc: "Qibla direction for",
+    qiblaDirectionLabel: "Qibla Direction",
+    qiblaDirectionValue: "North West",
+    distKaaba: "Distance to Kaaba",
+    coordLocation: "Location Coordinates",
+    additionalInfoTitle: "Additional Information",
+    additionalInfoDesc: "Guides and tips for better worship",
+    tipsTitle: "Tips for On-Time Prayer",
+    tipsList: [
+      "Always prepare 5-10 minutes before Adhan",
+      "Use notifications to remind you of prayer times",
+      "Clean yourself and the prayer area before time arrives",
+      "Recite dua before and after prayer",
+    ],
+    virtueTitle: "Virtue of Timely Prayer",
+    virtueText1:
+      '"Whoever guards the five daily prayers, Allah will admit him into Paradise."',
+    virtueSource1: "Sahih Bukhari",
+    virtueText2:
+      '"Prayer is the pillar of religion, whoever establishes it has established the religion."',
+    virtueSource2: "HR. Tirmidzi",
+    prayers: {
+      subuh: "Fajr",
+      syuruq: "Sunrise",
+      dzuhur: "Dhuhr",
+      ashar: "Asr",
+      maghrib: "Maghrib",
+      isya: "Isha",
+    },
+    days: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+  },
+  ar: {
+    pageTitle: "مواقيت الصلاة والقبلة",
+    todayScheduleTitle: "مواقيت الصلاة اليوم",
+    nextPrayerLabel: "الصلاة القادمة",
+    inLabel: "خلال",
+    weeklyScheduleTitle: "الجدول الأسبوعي",
+    weeklyScheduleDesc: "مواقيت الصلاة للأيام السبعة القادمة",
+    tableDay: "اليوم",
+    qiblaTitle: "بوصلة القبلة",
+    qiblaDesc: "اتجاه القبلة لـ",
+    qiblaDirectionLabel: "اتجاه القبلة",
+    qiblaDirectionValue: "الشمال الغربي",
+    distKaaba: "المسافة إلى الكعبة",
+    coordLocation: "إحداثيات الموقع",
+    additionalInfoTitle: "معلومات إضافية",
+    additionalInfoDesc: "أدلة ونصائح لعبادة أفضل",
+    tipsTitle: "نصائح للصلاة في وقتها",
+    tipsList: [
+      "استعد دائمًا قبل الأذان بـ 5-10 دقائق",
+      "استخدم التنبيهات لتذكيرك بأوقات الصلاة",
+      "طهر نفسك ومكان الصلاة قبل دخول الوقت",
+      "اقرأ الدعاء قبل وبعد الصلاة",
+    ],
+    virtueTitle: "فضل الصلاة في وقتها",
+    virtueText1: '"من حافظ على الصلوات الخمس أدخله الله الجنة."',
+    virtueSource1: "رواه البخاري",
+    virtueText2: '"الصلاة عمود الدين، فمن أقامها فقد أقام الدين."',
+    virtueSource2: "رواه الترمذي",
+    prayers: {
+      subuh: "الفجر",
+      syuruq: "الشروق",
+      dzuhur: "الظهر",
+      ashar: "العصر",
+      maghrib: "المغرب",
+      isya: "العشاء",
+    },
+    days: [
+      "الاثنين",
+      "الثلاثاء",
+      "الأربعاء",
+      "الخميس",
+      "الجمعة",
+      "السبت",
+      "الأحد",
+    ],
+  },
+  fr: {
+    pageTitle: "Horaires de Prière & Qibla",
+    todayScheduleTitle: "Horaires d'aujourd'hui",
+    nextPrayerLabel: "Prochaine prière",
+    inLabel: "dans",
+    weeklyScheduleTitle: "Horaire Hebdomadaire",
+    weeklyScheduleDesc: "Horaires de prière pour les 7 prochains jours",
+    tableDay: "Jour",
+    qiblaTitle: "Boussole Qibla",
+    qiblaDesc: "Direction de la Qibla pour",
+    qiblaDirectionLabel: "Direction Qibla",
+    qiblaDirectionValue: "Nord-Ouest",
+    distKaaba: "Distance à la Kaaba",
+    coordLocation: "Coordonnées",
+    additionalInfoTitle: "Informations Supplémentaires",
+    additionalInfoDesc: "Guides et conseils pour un meilleur culte",
+    tipsTitle: "Conseils pour la prière à l'heure",
+    tipsList: [
+      "Préparez-vous toujours 5-10 minutes avant l'Adhan",
+      "Utilisez des notifications pour vous rappeler",
+      "Nettoyez-vous et la zone de prière avant l'heure",
+      "Récitez des douas avant et après la prière",
+    ],
+    virtueTitle: "Vertu de la prière",
+    virtueText1:
+      '"Quiconque préserve les cinq prières quotidiennes, Allah le fera entrer au Paradis."',
+    virtueSource1: "Sahih Bukhari",
+    virtueText2:
+      '"La prière est le pilier de la religion, quiconque l\'établit a établi la religion."',
+    virtueSource2: "HR. Tirmidzi",
+    prayers: {
+      subuh: "Fajr",
+      syuruq: "Lever",
+      dzuhur: "Dhuhr",
+      ashar: "Asr",
+      maghrib: "Maghrib",
+      isya: "Isha",
+    },
+    days: [
+      "Lundi",
+      "Mardi",
+      "Mercredi",
+      "Jeudi",
+      "Vendredi",
+      "Samedi",
+      "Dimanche",
+    ],
+  },
+  kr: {
+    pageTitle: "기도 시간 & 키블라",
+    todayScheduleTitle: "오늘의 기도 시간",
+    nextPrayerLabel: "다음 기도",
+    inLabel: "남은 시간:",
+    weeklyScheduleTitle: "주간 일정",
+    weeklyScheduleDesc: "향후 7일간의 기도 시간표",
+    tableDay: "요일",
+    qiblaTitle: "키블라 나침반",
+    qiblaDesc: "위치 기준 키블라 방향",
+    qiblaDirectionLabel: "키블라 방향",
+    qiblaDirectionValue: "북서쪽",
+    distKaaba: "카바까지의 거리",
+    coordLocation: "위치 좌표",
+    additionalInfoTitle: "추가 정보",
+    additionalInfoDesc: "더 나은 예배를 위한 가이드 및 팁",
+    tipsTitle: "정시 기도를 위한 팁",
+    tipsList: [
+      "아잔 5-10분 전에 항상 준비하세요",
+      "기도 시간을 알리기 위해 알림을 사용하세요",
+      "시간이 되기 전에 자신과 기도 장소를 청결히 하세요",
+      "기도 전후에 두아를 암송하세요",
+    ],
+    virtueTitle: "정시 기도의 미덕",
+    virtueText1:
+      '"하루 다섯 번의 기도를 지키는 자는 알라께서 낙원에 들게 하실 것이다."',
+    virtueSource1: "Sahih Bukhari",
+    virtueText2:
+      '"기도는 종교의 기둥이니, 이를 세우는 자는 종교를 세운 것이다."',
+    virtueSource2: "HR. Tirmidzi",
+    prayers: {
+      subuh: "파즈르",
+      syuruq: "일출",
+      dzuhur: "주흐르",
+      ashar: "아스르",
+      maghrib: "마그리브",
+      isya: "이샤",
+    },
+    days: ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"],
+  },
+  jp: {
+    pageTitle: "礼拝時間 & キブラ",
+    todayScheduleTitle: "今日の礼拝スケジュール",
+    nextPrayerLabel: "次の礼拝",
+    inLabel: "あと",
+    weeklyScheduleTitle: "週間スケジュール",
+    weeklyScheduleDesc: "今後7日間の礼拝スケジュール",
+    tableDay: "曜日",
+    qiblaTitle: "キブラコンパス",
+    qiblaDesc: "現在地のキブラ方向",
+    qiblaDirectionLabel: "キブラの方角",
+    qiblaDirectionValue: "北西",
+    distKaaba: "カアバまでの距離",
+    coordLocation: "位置座標",
+    additionalInfoTitle: "追加情報",
+    additionalInfoDesc: "より良い礼拝のためのガイドとヒント",
+    tipsTitle: "時間通りの礼拝のためのヒント",
+    tipsList: [
+      "アザーンの5〜10分前には準備をしましょう",
+      "礼拝時間をリマインドするために通知を使用してください",
+      "時間が来る前に自分自身と礼拝場所を清めてください",
+      "礼拝の前後にドゥアを唱えましょう",
+    ],
+    virtueTitle: "時間通りの礼拝の徳",
+    virtueText1:
+      "「五回の礼拝を守る者は、アッラーが彼を楽園に入れられるであろう。」",
+    virtueSource1: "Sahih Bukhari",
+    virtueText2: "「礼拝は宗教の柱であり、それを確立する者は宗教を確立した。」",
+    virtueSource2: "HR. Tirmidzi",
+    prayers: {
+      subuh: "ファジュル",
+      syuruq: "日の出",
+      dzuhur: "ズフル",
+      ashar: "アスル",
+      maghrib: "マグリブ",
+      isya: "イシャ",
+    },
+    days: ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"],
+  },
+};
+
+// Fallback logic
+const page = content[currentLocale] || content["id"];
+
+// 5. Helper untuk Date Format
+const localeMap: Record<Locale, string> = {
+  id: "id-ID",
+  en: "en-US",
+  ar: "ar-SA",
+  fr: "fr-FR",
+  kr: "ko-KR",
+  jp: "ja-JP",
+};
+
+// Mock data untuk jadwal sholat (Translated)
+const prayerTimes = {
+  date: new Date().toLocaleDateString(localeMap[currentLocale], {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }),
+  location: "Jakarta, Indonesia",
+  times: {
+    subuh: "04:30",
+    syuruq: "05:45",
+    dzuhur: "12:00",
+    ashar: "15:20",
+    maghrib: "18:00",
+    isya: "19:15",
+  },
+  nextPrayer: page.prayers.dzuhur,
+  timeToNext: "2:15", // Menggunakan format angka agar universal
+};
+
+// Mock data untuk jadwal sholat mingguan (Menggunakan array days dari page content)
+const weeklySchedule = page.days.map((dayName) => ({
+  day: dayName,
+  subuh: "04:30",
+  dzuhur: "12:00",
+  ashar: "15:20",
+  maghrib: "18:00",
+  isya: "19:15",
+}));
+---
+
+<MainLayout
+  title={`${page.pageTitle} - IbadahApp`}
+  currentLocale={currentLocale}
+>
+  <section class="gradient-primary text-white py-12" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          {page.pageTitle}
+        </h1>
+        <p class="text-lg opacity-90">
+          {prayerTimes.date}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="gradient-subtle rounded-2xl p-8 border border-accent">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-gray-900 mb-2">
+            {page.todayScheduleTitle}
+          </h2>
+          <p class="text-gray-600">{prayerTimes.location}</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.subuh}
+            </div>
+            <div class="text-sm text-gray-600">{page.prayers.subuh}</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.syuruq}
+            </div>
+            <div class="text-sm text-gray-600">{page.prayers.syuruq}</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.dzuhur}
+            </div>
+            <div class="text-sm text-gray-600">{page.prayers.dzuhur}</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.ashar}
+            </div>
+            <div class="text-sm text-gray-600">{page.prayers.ashar}</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.maghrib}
+            </div>
+            <div class="text-sm text-gray-600">{page.prayers.maghrib}</div>
+          </div>
+          <div class="text-center p-4 bg-white rounded-xl shadow-sm">
+            <div class="text-2xl font-bold text-primary mb-1">
+              {prayerTimes.times.isya}
+            </div>
+            <div class="text-sm text-gray-600">{page.prayers.isya}</div>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-accent-subtle rounded-xl text-center">
+          <p class="text-primary font-medium">
+            {page.nextPrayerLabel}: <span class="font-bold"
+              >{prayerTimes.nextPrayer}</span
+            >
+            {page.inLabel}
+            {prayerTimes.timeToNext}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.weeklyScheduleTitle}
+        </h2>
+        <p class="text-gray-600">{page.weeklyScheduleDesc}</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-primary text-white">
+              <tr>
+                <th class={`px-6 py-4 ${isRTL ? "text-right" : "text-left"}`}
+                  >{page.tableDay}</th
+                >
+                <th class="px-6 py-4 text-center">{page.prayers.subuh}</th>
+                <th class="px-6 py-4 text-center">{page.prayers.dzuhur}</th>
+                <th class="px-6 py-4 text-center">{page.prayers.ashar}</th>
+                <th class="px-6 py-4 text-center">{page.prayers.maghrib}</th>
+                <th class="px-6 py-4 text-center">{page.prayers.isya}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                weeklySchedule.map((day, index) => (
+                  <tr class={index % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+                    <td class="px-6 py-4 font-medium text-gray-900">
+                      {day.day}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.subuh}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.dzuhur}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.ashar}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.maghrib}
+                    </td>
+                    <td class="px-6 py-4 text-center text-gray-600">
+                      {day.isya}
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-white" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.qiblaTitle}
+        </h2>
+        <p class="text-gray-600">
+          {page.qiblaDesc} {prayerTimes.location}
+        </p>
+      </div>
+
+      <div class="gradient-subtle rounded-2xl p-8 border border-accent">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <div class="flex-1 text-center" dir="ltr">
+            <div class="relative w-64 h-64 mx-auto">
+              <div
+                class="absolute inset-0 border-8 border-accent rounded-full"
+              >
+              </div>
+              <div
+                class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-2 text-primary font-bold"
+              >
+                N
+              </div>
+              <div
+                class="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-2 text-primary font-bold"
+              >
+                S
+              </div>
+              <div
+                class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-2 text-primary font-bold"
+              >
+                W
+              </div>
+              <div
+                class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-2 text-primary font-bold"
+              >
+                E
+              </div>
+
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+              >
+                <div
+                  class="w-2 h-32 bg-red-500 rounded-full transform rotate-45 origin-bottom"
+                >
+                </div>
+              </div>
+
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-20"
+              >
+                <div
+                  class="w-8 h-8 bg-gray-800 rounded-sm flex items-center justify-center"
+                >
+                  <svg
+                    class="w-6 h-6 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M12 2L6 5v6c0 5.5 6 11 6 11s6-5.5 6-11V5L12 2zM12 10a2 2 0 100-4 2 2 0 000 4z"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+
+              <div
+                class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full"
+              >
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mt-4">
+              {page.qiblaDirectionLabel}: 292°
+            </p>
+          </div>
+
+          <div class="flex-1">
+            <div class="space-y-4">
+              <div class="bg-white p-4 rounded-xl shadow-sm">
+                <h3 class="font-semibold text-gray-900 mb-2">
+                  {page.distKaaba}
+                </h3>
+                <p class="text-2xl font-bold text-primary">8,847 km</p>
+              </div>
+              <div class="bg-white p-4 rounded-xl shadow-sm">
+                <h3 class="font-semibold text-gray-900 mb-2">
+                  {page.qiblaDirectionLabel}
+                </h3>
+                <p class="text-2xl font-bold text-primary">
+                  {page.qiblaDirectionValue}
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-xl shadow-sm">
+                <h3 class="font-semibold text-gray-900 mb-2">
+                  {page.coordLocation}
+                </h3>
+                <p class="text-sm text-gray-600" dir="ltr">
+                  -6.2088° S, 106.8456° E
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 bg-gray-50" dir={isRTL ? "rtl" : "ltr"}>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">
+          {page.additionalInfoTitle}
+        </h2>
+        <p class="text-gray-600">
+          {page.additionalInfoDesc}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            {page.tipsTitle}
+          </h3>
+          <ul class="space-y-2 text-gray-600">
+            {
+              page.tipsList.map((tip) => (
+                <li class="flex items-start">
+                  <span class={`text-primary ${isRTL ? "ml-2" : "mr-2"}`}>
+                    •
+                  </span>
+                  <span>{tip}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">
+            {page.virtueTitle}
+          </h3>
+          <div class="space-y-4">
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                {page.virtueText1}
+              </p>
+              <p class="text-xs text-gray-500 mt-2">{page.virtueSource1}</p>
+            </div>
+            <div class="p-4 bg-accent-subtle rounded-lg">
+              <p class="text-sm text-gray-700 italic">
+                {page.virtueText2}
+              </p>
+              <p class="text-xs text-gray-500 mt-2">{page.virtueSource2}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
