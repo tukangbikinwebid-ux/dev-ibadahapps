@@ -1,7 +1,7 @@
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
 import { ui } from "../../../i18n/ui";
-import { useTranslations, getLocalizedPath } from "../../../utils/i18n";
+import { useTranslations } from "../../../utils/i18n";
 
 // 1. Generate Static Paths
 export function getStaticPaths() {
@@ -14,21 +14,31 @@ export function getStaticPaths() {
   ];
 }
 
-// 2. Definisi Tipe Data (TypeScript Interface)
-// Ini kunci untuk menghindari penggunaan 'any'
-type Locale = keyof typeof ui; // 'id' | 'en' | 'ar' | ...
-type LocalizedString = Partial<Record<Locale, string>>;
+// 2. Setup Parameter & Translation Helper
+const { lang } = Astro.params;
+// Pastikan tipe data sesuai dengan key di ui.ts
+type Locale = keyof typeof ui;
+const currentLocale = lang as Locale;
+
+const t = useTranslations(currentLocale);
+const isRTL = currentLocale === "ar";
+
+// 3. DEFINISI TIPE DATA (Interface)
+// Menggunakan Record<string, string> untuk akses dinamis bahasa
+interface LocalizedString {
+  [key: string]: string | undefined;
+}
 
 interface AsmaulHusnaItem {
   number: number;
   arabic: string;
   transliteration: string;
-  meaning: LocalizedString; // Support multi-bahasa
+  meaning: LocalizedString;
   category: string;
 }
 
 interface CategoryItem {
-  name: LocalizedString; // Support multi-bahasa
+  name: LocalizedString;
   value: string;
 }
 
@@ -56,25 +66,19 @@ interface PageContent {
   practiceList: string[];
 }
 
-// 3. Setup Parameter
-const { lang } = Astro.params;
-const currentLocale = lang as Locale;
-const t = useTranslations(currentLocale);
-const isRTL = currentLocale === "ar";
-
-// 4. Data Asmaul Husna dengan Tipe Eksplisit & Full Translation
+// 4. Data Asmaul Husna (Dengan Fallback & Type Safe)
 const asmaulHusna: AsmaulHusnaItem[] = [
   {
     number: 1,
     arabic: "الرحمن",
     transliteration: "Ar-Rahman",
-    meaning: {
-      id: "Yang Maha Pengasih",
+    meaning: { 
+      id: "Yang Maha Pengasih", 
       en: "The Most Gracious",
       ar: "الرحمن",
       fr: "Le Tout-Miséricordieux",
       kr: "가장 자비로우신 분",
-      jp: "最も慈悲深い方",
+      jp: "最も慈悲深い方"
     },
     category: "Kasih Sayang",
   },
@@ -82,13 +86,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 2,
     arabic: "الرحيم",
     transliteration: "Ar-Rahim",
-    meaning: {
-      id: "Yang Maha Penyayang",
-      en: "The Most Merciful",
-      ar: "الرحيم",
-      fr: "Le Très-Miséricordieux",
-      kr: "가장 자애로우신 분",
-      jp: "最も慈愛深い方",
+    meaning: { 
+      id: "Yang Maha Penyayang", 
+      en: "The Most Merciful" 
     },
     category: "Kasih Sayang",
   },
@@ -96,13 +96,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 3,
     arabic: "الملك",
     transliteration: "Al-Malik",
-    meaning: {
-      id: "Yang Maha Merajai",
-      en: "The King",
-      ar: "الملك",
-      fr: "Le Souverain",
-      kr: "왕",
-      jp: "王",
+    meaning: { 
+      id: "Yang Maha Merajai", 
+      en: "The King" 
     },
     category: "Kekuasaan",
   },
@@ -110,13 +106,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 4,
     arabic: "القدوس",
     transliteration: "Al-Quddus",
-    meaning: {
-      id: "Yang Maha Suci",
-      en: "The Most Holy",
-      ar: "القدوس",
-      fr: "Le Saint",
-      kr: "지극히 거룩하신 분",
-      jp: "最も神聖な方",
+    meaning: { 
+      id: "Yang Maha Suci", 
+      en: "The Most Holy" 
     },
     category: "Kesucian",
   },
@@ -124,13 +116,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 5,
     arabic: "السلام",
     transliteration: "As-Salam",
-    meaning: {
-      id: "Yang Maha Memberi Kesejahteraan",
-      en: "The Source of Peace",
-      ar: "السلام",
-      fr: "La Paix",
-      kr: "평화를 주시는 분",
-      jp: "平安を与え給う方",
+    meaning: { 
+      id: "Yang Maha Memberi Kesejahteraan", 
+      en: "The Source of Peace" 
     },
     category: "Perlindungan",
   },
@@ -138,13 +126,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 6,
     arabic: "المؤمن",
     transliteration: "Al-Mu'min",
-    meaning: {
-      id: "Yang Maha Memberi Keamanan",
-      en: "The Guardian of Faith",
-      ar: "المؤمن",
-      fr: "La Sauvegarde",
-      kr: "믿음을 주시는 분",
-      jp: "信仰の守護者",
+    meaning: { 
+      id: "Yang Maha Memberi Keamanan", 
+      en: "The Guardian of Faith" 
     },
     category: "Perlindungan",
   },
@@ -152,13 +136,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 7,
     arabic: "المهيمن",
     transliteration: "Al-Muhaimin",
-    meaning: {
-      id: "Yang Maha Memelihara",
-      en: "The Protector",
-      ar: "المهيمن",
-      fr: "Le Préservateur",
-      kr: "보호자",
-      jp: "守護者",
+    meaning: { 
+      id: "Yang Maha Memelihara", 
+      en: "The Protector" 
     },
     category: "Perlindungan",
   },
@@ -166,13 +146,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 8,
     arabic: "العزيز",
     transliteration: "Al-Aziz",
-    meaning: {
-      id: "Yang Maha Perkasa",
-      en: "The Almighty",
-      ar: "العزيز",
-      fr: "Le Tout Puissant",
-      kr: "전능하신 분",
-      jp: "偉大なる方",
+    meaning: { 
+      id: "Yang Maha Perkasa", 
+      en: "The Almighty" 
     },
     category: "Kekuasaan",
   },
@@ -180,13 +156,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 9,
     arabic: "الجبار",
     transliteration: "Al-Jabbar",
-    meaning: {
-      id: "Yang Maha Kuasa",
-      en: "The Compeller",
-      ar: "الجبار",
-      fr: "Le Contraignant",
-      kr: "강제하시는 분",
-      jp: "修復者",
+    meaning: { 
+      id: "Yang Maha Kuasa", 
+      en: "The Compeller" 
     },
     category: "Kekuasaan",
   },
@@ -194,13 +166,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 10,
     arabic: "المتكبر",
     transliteration: "Al-Mutakabbir",
-    meaning: {
-      id: "Yang Maha Megah",
-      en: "The Majestic",
-      ar: "المتكبر",
-      fr: "Le Superbe",
-      kr: "가장 위대하신 분",
-      jp: "至高者",
+    meaning: { 
+      id: "Yang Maha Megah", 
+      en: "The Majestic" 
     },
     category: "Kekuasaan",
   },
@@ -208,13 +176,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 11,
     arabic: "الخالق",
     transliteration: "Al-Khaliq",
-    meaning: {
-      id: "Yang Maha Pencipta",
-      en: "The Creator",
-      ar: "الخالق",
-      fr: "Le Créateur",
-      kr: "창조주",
-      jp: "創造者",
+    meaning: { 
+      id: "Yang Maha Pencipta", 
+      en: "The Creator" 
     },
     category: "Kebijaksanaan",
   },
@@ -222,13 +186,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 12,
     arabic: "البارئ",
     transliteration: "Al-Bari",
-    meaning: {
-      id: "Yang Maha Mengadakan",
-      en: "The Maker",
-      ar: "البارئ",
-      fr: "Le Producteur",
-      kr: "만드시는 분",
-      jp: "創り給う方",
+    meaning: { 
+      id: "Yang Maha Mengadakan", 
+      en: "The Evolver" 
     },
     category: "Kebijaksanaan",
   },
@@ -236,13 +196,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 13,
     arabic: "المصور",
     transliteration: "Al-Musawwir",
-    meaning: {
-      id: "Yang Maha Membentuk",
-      en: "The Fashioner",
-      ar: "المصور",
-      fr: "Le Formateur",
-      kr: "형상을 만드시는 분",
-      jp: "形作る方",
+    meaning: { 
+      id: "Yang Maha Membentuk", 
+      en: "The Fashioner" 
     },
     category: "Kebijaksanaan",
   },
@@ -250,13 +206,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 14,
     arabic: "الغفار",
     transliteration: "Al-Ghaffar",
-    meaning: {
-      id: "Yang Maha Pengampun",
-      en: "The Great Forgiver",
-      ar: "الغفار",
-      fr: "Le Grand Pardonneur",
-      kr: "용서하시는 분",
-      jp: "許し給う方",
+    meaning: { 
+      id: "Yang Maha Pengampun", 
+      en: "The Great Forgiver" 
     },
     category: "Kasih Sayang",
   },
@@ -264,13 +216,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 15,
     arabic: "القهار",
     transliteration: "Al-Qahhar",
-    meaning: {
-      id: "Yang Maha Memaksa",
-      en: "The Subduer",
-      ar: "القهار",
-      fr: "Le Dominateur Suprême",
-      kr: "지배하시는 분",
-      jp: "征服者",
+    meaning: { 
+      id: "Yang Maha Memaksa", 
+      en: "The Subduer" 
     },
     category: "Kekuasaan",
   },
@@ -278,13 +226,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 16,
     arabic: "الوهاب",
     transliteration: "Al-Wahhab",
-    meaning: {
-      id: "Yang Maha Pemberi",
-      en: "The Bestower",
-      ar: "الوهاب",
-      fr: "Le Donateur",
-      kr: "부여하시는 분",
-      jp: "授与者",
+    meaning: { 
+      id: "Yang Maha Pemberi", 
+      en: "The Bestower" 
     },
     category: "Kasih Sayang",
   },
@@ -292,13 +236,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 17,
     arabic: "الرزاق",
     transliteration: "Ar-Razzaq",
-    meaning: {
-      id: "Yang Maha Pemberi Rezeki",
-      en: "The Provider",
-      ar: "الرزاق",
-      fr: "Le Pourvoyeur",
-      kr: "공급하시는 분",
-      jp: "糧を与え給う方",
+    meaning: { 
+      id: "Yang Maha Pemberi Rezeki", 
+      en: "The Provider" 
     },
     category: "Kasih Sayang",
   },
@@ -306,13 +246,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 18,
     arabic: "الفتاح",
     transliteration: "Al-Fattah",
-    meaning: {
-      id: "Yang Maha Pembuka",
-      en: "The Opener",
-      ar: "الفتاح",
-      fr: "L'Ouvreur",
-      kr: "여시는 분",
-      jp: "開く方",
+    meaning: { 
+      id: "Yang Maha Pembuka", 
+      en: "The Opener" 
     },
     category: "Kebijaksanaan",
   },
@@ -320,13 +256,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 19,
     arabic: "العليم",
     transliteration: "Al-Alim",
-    meaning: {
-      id: "Yang Maha Mengetahui",
-      en: "The All-Knowing",
-      ar: "العليم",
-      fr: "L'Omniscient",
-      kr: "전지하신 분",
-      jp: "全知者",
+    meaning: { 
+      id: "Yang Maha Mengetahui", 
+      en: "The All-Knowing" 
     },
     category: "Kebijaksanaan",
   },
@@ -334,13 +266,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 20,
     arabic: "القابض",
     transliteration: "Al-Qabid",
-    meaning: {
-      id: "Yang Maha Menyempitkan",
-      en: "The Withholder",
-      ar: "القابض",
-      fr: "Celui qui retient",
-      kr: "거두시는 분",
-      jp: "抑制する方",
+    meaning: { 
+      id: "Yang Maha Menyempitkan", 
+      en: "The Constrictor" 
     },
     category: "Kekuasaan",
   },
@@ -348,13 +276,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 21,
     arabic: "الباسط",
     transliteration: "Al-Basit",
-    meaning: {
-      id: "Yang Maha Melapangkan",
-      en: "The Expander",
-      ar: "الباسط",
-      fr: "Celui qui étend",
-      kr: "펼치시는 분",
-      jp: "拡大する方",
+    meaning: { 
+      id: "Yang Maha Melapangkan", 
+      en: "The Expander" 
     },
     category: "Kekuasaan",
   },
@@ -362,13 +286,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 22,
     arabic: "الخافض",
     transliteration: "Al-Khafid",
-    meaning: {
-      id: "Yang Maha Merendahkan",
-      en: "The Abaser",
-      ar: "الخافض",
-      fr: "Celui qui abaisse",
-      kr: "낮추시는 분",
-      jp: "下げる方",
+    meaning: { 
+      id: "Yang Maha Merendahkan", 
+      en: "The Abaser" 
     },
     category: "Kekuasaan",
   },
@@ -376,13 +296,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 23,
     arabic: "الرافع",
     transliteration: "Ar-Rafi",
-    meaning: {
-      id: "Yang Maha Meninggikan",
-      en: "The Exalter",
-      ar: "الرافع",
-      fr: "Celui qui élève",
-      kr: "높이시는 분",
-      jp: "高める方",
+    meaning: { 
+      id: "Yang Maha Meninggikan", 
+      en: "The Exalter" 
     },
     category: "Kekuasaan",
   },
@@ -390,13 +306,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 24,
     arabic: "المعز",
     transliteration: "Al-Mu'izz",
-    meaning: {
-      id: "Yang Maha Memuliakan",
-      en: "The Bestower of Honors",
-      ar: "المعز",
-      fr: "Celui qui donne la puissance",
-      kr: "영예롭게 하시는 분",
-      jp: "栄誉を与える方",
+    meaning: { 
+      id: "Yang Maha Memuliakan", 
+      en: "The Giver of Honour" 
     },
     category: "Kekuasaan",
   },
@@ -404,13 +316,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 25,
     arabic: "المذل",
     transliteration: "Al-Mudhill",
-    meaning: {
-      id: "Yang Maha Menghinakan",
-      en: "The Dishonorer",
-      ar: "المذل",
-      fr: "Celui qui humilie",
-      kr: "낮추시는 분",
-      jp: "辱める方",
+    meaning: { 
+      id: "Yang Maha Menghinakan", 
+      en: "The Giver of Dishonour" 
     },
     category: "Kekuasaan",
   },
@@ -418,13 +326,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 26,
     arabic: "السميع",
     transliteration: "As-Sami",
-    meaning: {
-      id: "Yang Maha Mendengar",
-      en: "The All-Hearing",
-      ar: "السميع",
-      fr: "L'Audient",
-      kr: "들으시는 분",
-      jp: "全聴者",
+    meaning: { 
+      id: "Yang Maha Mendengar", 
+      en: "The All-Hearing" 
     },
     category: "Kebijaksanaan",
   },
@@ -432,13 +336,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 27,
     arabic: "البصير",
     transliteration: "Al-Basir",
-    meaning: {
-      id: "Yang Maha Melihat",
-      en: "The All-Seeing",
-      ar: "البصير",
-      fr: "Le Voyant",
-      kr: "보시는 분",
-      jp: "全視者",
+    meaning: { 
+      id: "Yang Maha Melihat", 
+      en: "The All-Seeing" 
     },
     category: "Kebijaksanaan",
   },
@@ -446,13 +346,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 28,
     arabic: "الحكم",
     transliteration: "Al-Hakam",
-    meaning: {
-      id: "Yang Maha Menetapkan",
-      en: "The Judge",
-      ar: "الحكم",
-      fr: "L'Arbitre",
-      kr: "심판자",
-      jp: "審判者",
+    meaning: { 
+      id: "Yang Maha Menetapkan", 
+      en: "The Judge" 
     },
     category: "Kebijaksanaan",
   },
@@ -460,13 +356,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 29,
     arabic: "العدل",
     transliteration: "Al-Adl",
-    meaning: {
-      id: "Yang Maha Adil",
-      en: "The Just",
-      ar: "العدل",
-      fr: "Le Juste",
-      kr: "정의로우신 분",
-      jp: "公正な方",
+    meaning: { 
+      id: "Yang Maha Adil", 
+      en: "The Just" 
     },
     category: "Kebijaksanaan",
   },
@@ -474,13 +366,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 30,
     arabic: "اللطيف",
     transliteration: "Al-Latif",
-    meaning: {
-      id: "Yang Maha Lembut",
-      en: "The Subtle One",
-      ar: "اللطيف",
-      fr: "Le Doux",
-      kr: "섬세하신 분",
-      jp: "微妙な方",
+    meaning: { 
+      id: "Yang Maha Lembut", 
+      en: "The Subtle One" 
     },
     category: "Kasih Sayang",
   },
@@ -488,13 +376,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 31,
     arabic: "الخبير",
     transliteration: "Al-Khabir",
-    meaning: {
-      id: "Yang Maha Mengetahui",
-      en: "The All-Aware",
-      ar: "الخبير",
-      fr: "Le Bien-Informé",
-      kr: "통달하신 분",
-      jp: "全知者",
+    meaning: { 
+      id: "Yang Maha Mengetahui", 
+      en: "The All-Aware" 
     },
     category: "Kebijaksanaan",
   },
@@ -502,13 +386,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 32,
     arabic: "الحليم",
     transliteration: "Al-Halim",
-    meaning: {
-      id: "Yang Maha Penyantun",
-      en: "The Forbearing",
-      ar: "الحليم",
-      fr: "Le Clément",
-      kr: "관용을 베푸시는 분",
-      jp: "寛容な方",
+    meaning: { 
+      id: "Yang Maha Penyantun", 
+      en: "The Forbearing" 
     },
     category: "Kasih Sayang",
   },
@@ -516,13 +396,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 33,
     arabic: "العظيم",
     transliteration: "Al-Azim",
-    meaning: {
-      id: "Yang Maha Agung",
-      en: "The Magnificent",
-      ar: "العظيم",
-      fr: "L'Immense",
-      kr: "위대하신 분",
-      jp: "壮大な方",
+    meaning: { 
+      id: "Yang Maha Agung", 
+      en: "The Magnificent" 
     },
     category: "Kekuasaan",
   },
@@ -530,13 +406,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 34,
     arabic: "الغفور",
     transliteration: "Al-Ghafur",
-    meaning: {
-      id: "Yang Maha Pengampun",
-      en: "The Forgiver",
-      ar: "الغفور",
-      fr: "Le Pardonneur",
-      kr: "용서하시는 분",
-      jp: "赦す方",
+    meaning: { 
+      id: "Yang Maha Pengampun", 
+      en: "The Forgiver" 
     },
     category: "Kasih Sayang",
   },
@@ -544,13 +416,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 35,
     arabic: "الشكور",
     transliteration: "Ash-Shakur",
-    meaning: {
-      id: "Yang Maha Mensyukuri",
-      en: "The Appreciative",
-      ar: "الشكور",
-      fr: "Le Reconnaissant",
-      kr: "감사하시는 분",
-      jp: "感謝する方",
+    meaning: { 
+      id: "Yang Maha Mensyukuri", 
+      en: "The Appreciative" 
     },
     category: "Kasih Sayang",
   },
@@ -558,13 +426,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 36,
     arabic: "العلي",
     transliteration: "Al-Ali",
-    meaning: {
-      id: "Yang Maha Tinggi",
-      en: "The Highest",
-      ar: "العلي",
-      fr: "Le Sublime",
-      kr: "가장 높으신 분",
-      jp: "至高の方",
+    meaning: { 
+      id: "Yang Maha Tinggi", 
+      en: "The Highest" 
     },
     category: "Kekuasaan",
   },
@@ -572,13 +436,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 37,
     arabic: "الكبير",
     transliteration: "Al-Kabir",
-    meaning: {
-      id: "Yang Maha Besar",
-      en: "The Greatest",
-      ar: "الكبير",
-      fr: "Le Grand",
-      kr: "가장 크신 분",
-      jp: "偉大な方",
+    meaning: { 
+      id: "Yang Maha Besar", 
+      en: "The Greatest" 
     },
     category: "Kekuasaan",
   },
@@ -586,13 +446,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 38,
     arabic: "الحفيظ",
     transliteration: "Al-Hafiz",
-    meaning: {
-      id: "Yang Maha Memelihara",
-      en: "The Preserver",
-      ar: "الحفيظ",
-      fr: "Le Gardien",
-      kr: "보존하시는 분",
-      jp: "守護者",
+    meaning: { 
+      id: "Yang Maha Memelihara", 
+      en: "The Preserver" 
     },
     category: "Perlindungan",
   },
@@ -600,13 +456,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 39,
     arabic: "المقيت",
     transliteration: "Al-Muqit",
-    meaning: {
-      id: "Yang Maha Pemberi Kecukupan",
-      en: "The Nourisher",
-      ar: "المقيت",
-      fr: "Le Nourricier",
-      kr: "양식을 주시는 분",
-      jp: "養う方",
+    meaning: { 
+      id: "Yang Maha Pemberi Kecukupan", 
+      en: "The Nourisher" 
     },
     category: "Kasih Sayang",
   },
@@ -614,13 +466,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 40,
     arabic: "الحسيب",
     transliteration: "Al-Hasib",
-    meaning: {
-      id: "Yang Maha Membuat Perhitungan",
-      en: "The Reckoner",
-      ar: "الحسيب",
-      fr: "Celui qui tient compte",
-      kr: "계산하시는 분",
-      jp: "清算者",
+    meaning: { 
+      id: "Yang Maha Membuat Perhitungan", 
+      en: "The Reckoner" 
     },
     category: "Kebijaksanaan",
   },
@@ -628,13 +476,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 41,
     arabic: "الجليل",
     transliteration: "Al-Jalil",
-    meaning: {
-      id: "Yang Maha Mulia",
-      en: "The Majestic",
-      ar: "الجليل",
-      fr: "Le Majestueux",
-      kr: "존엄하신 분",
-      jp: "威厳のある方",
+    meaning: { 
+      id: "Yang Maha Mulia", 
+      en: "The Majestic" 
     },
     category: "Kekuasaan",
   },
@@ -642,13 +486,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 42,
     arabic: "الكريم",
     transliteration: "Al-Karim",
-    meaning: {
-      id: "Yang Maha Mulia",
-      en: "The Generous",
-      ar: "الكريم",
-      fr: "Le Généreux",
-      kr: "관대하신 분",
-      jp: "寛大な方",
+    meaning: { 
+      id: "Yang Maha Mulia", 
+      en: "The Generous" 
     },
     category: "Kasih Sayang",
   },
@@ -656,13 +496,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 43,
     arabic: "الرقيب",
     transliteration: "Ar-Raqib",
-    meaning: {
-      id: "Yang Maha Mengawasi",
-      en: "The Watchful",
-      ar: "الرقيب",
-      fr: "L'Observateur",
-      kr: "지켜보시는 분",
-      jp: "監視者",
+    meaning: { 
+      id: "Yang Maha Mengawasi", 
+      en: "The Watchful" 
     },
     category: "Kebijaksanaan",
   },
@@ -670,13 +506,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 44,
     arabic: "المجيب",
     transliteration: "Al-Mujib",
-    meaning: {
-      id: "Yang Maha Mengabulkan",
-      en: "The Responsive",
-      ar: "المجيب",
-      fr: "Celui qui exauce",
-      kr: "응답하시는 분",
-      jp: "応える方",
+    meaning: { 
+      id: "Yang Maha Mengabulkan", 
+      en: "The Responsive" 
     },
     category: "Kasih Sayang",
   },
@@ -684,13 +516,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 45,
     arabic: "الواسع",
     transliteration: "Al-Wasi",
-    meaning: {
-      id: "Yang Maha Luas",
-      en: "The All-Encompassing",
-      ar: "الواسع",
-      fr: "Le Vaste",
-      kr: "광대하신 분",
-      jp: "広大なる方",
+    meaning: { 
+      id: "Yang Maha Luas", 
+      en: "The All-Encompassing" 
     },
     category: "Kekuasaan",
   },
@@ -698,13 +526,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 46,
     arabic: "الحكيم",
     transliteration: "Al-Hakim",
-    meaning: {
-      id: "Yang Maha Bijaksana",
-      en: "The Wise",
-      ar: "الحكيم",
-      fr: "Le Sage",
-      kr: "지혜로우신 분",
-      jp: "賢明な方",
+    meaning: { 
+      id: "Yang Maha Bijaksana", 
+      en: "The Wise" 
     },
     category: "Kebijaksanaan",
   },
@@ -712,13 +536,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 47,
     arabic: "الودود",
     transliteration: "Al-Wadud",
-    meaning: {
-      id: "Yang Maha Mencintai",
-      en: "The Loving",
-      ar: "الودود",
-      fr: "Le Tout-Affectueux",
-      kr: "사랑하시는 분",
-      jp: "愛する方",
+    meaning: { 
+      id: "Yang Maha Mencintai", 
+      en: "The Loving" 
     },
     category: "Kasih Sayang",
   },
@@ -726,13 +546,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 48,
     arabic: "المجيد",
     transliteration: "Al-Majid",
-    meaning: {
-      id: "Yang Maha Mulia",
-      en: "The Glorious",
-      ar: "المجيد",
-      fr: "Le Glorieux",
-      kr: "영광스러운 분",
-      jp: "栄光ある方",
+    meaning: { 
+      id: "Yang Maha Mulia", 
+      en: "The Glorious" 
     },
     category: "Kekuasaan",
   },
@@ -740,13 +556,9 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 49,
     arabic: "الباعث",
     transliteration: "Al-Ba'ith",
-    meaning: {
-      id: "Yang Maha Membangkitkan",
-      en: "The Resurrecter",
-      ar: "الباعث",
-      fr: "Celui qui ressuscite",
-      kr: "부활시키시는 분",
-      jp: "蘇らせる方",
+    meaning: { 
+      id: "Yang Maha Membangkitkan", 
+      en: "The Resurrecter" 
     },
     category: "Kekuasaan",
   },
@@ -754,30 +566,26 @@ const asmaulHusna: AsmaulHusnaItem[] = [
     number: 50,
     arabic: "الشهيد",
     transliteration: "Ash-Shahid",
-    meaning: {
-      id: "Yang Maha Menyaksikan",
-      en: "The Witness",
-      ar: "الشهيد",
-      fr: "Le Témoin",
-      kr: "증인",
-      jp: "目撃者",
+    meaning: { 
+      id: "Yang Maha Menyaksikan", 
+      en: "The Witness" 
     },
     category: "Kebijaksanaan",
   },
 ];
 
-// 5. Data Kategori dengan Tipe Eksplisit
+// 5. Data Kategori
 const categories: CategoryItem[] = [
   { name: { id: "Semua", en: "All", ar: "الكل", fr: "Tous", kr: "전체", jp: "すべて" }, value: "all" },
-  { name: { id: "Kasih Sayang", en: "Mercy", ar: "الرحمة", fr: "Miséricorde", kr: "자비", jp: "慈悲" }, value: "Kasih Sayang" },
-  { name: { id: "Kekuasaan", en: "Power", ar: "القدرة", fr: "Puissance", kr: "권능", jp: "権力" }, value: "Kekuasaan" },
-  { name: { id: "Kebijaksanaan", en: "Wisdom", ar: "الحكمة", fr: "Sagesse", kr: "지혜", jp: "知恵" }, value: "Kebijaksanaan" },
-  { name: { id: "Perlindungan", en: "Protection", ar: "الحماية", fr: "Protection", kr: "보호", jp: "保護" }, value: "Perlindungan" },
-  { name: { id: "Kesucian", en: "Holiness", ar: "القداسة", fr: "Sainteté", kr: "신성", jp: "神聖" }, value: "Kesucian" },
+  { name: { id: "Kasih Sayang", en: "Mercy", ar: "الرحمة" }, value: "Kasih Sayang" },
+  { name: { id: "Kekuasaan", en: "Power", ar: "القدرة" }, value: "Kekuasaan" },
+  { name: { id: "Kebijaksanaan", en: "Wisdom", ar: "الحكمة" }, value: "Kebijaksanaan" },
+  { name: { id: "Perlindungan", en: "Protection", ar: "الحماية" }, value: "Perlindungan" },
+  { name: { id: "Kesucian", en: "Holiness", ar: "القداسة" }, value: "Kesucian" },
 ];
 
-// 6. Konten Halaman (Page Specific Content)
-const content: Partial<Record<Locale, PageContent>> = {
+// 6. Konten Halaman Statis (Local Translations)
+const content: Record<Locale, PageContent> = {
   id: {
     pageTitle: "Asmaul Husna",
     pageDesc: "99 Nama Allah yang Indah • Dengan Makna dan Keutamaannya",
@@ -952,8 +760,8 @@ const page = content[currentLocale] || content['en'] || content['id']!;
               ]}
               data-category={category.value}
             >
-              {/* Type-safe access */}
-              {category.name[currentLocale] || category.name['id']}
+              {/* Fallback ke ID jika bahasa belum tersedia */}
+              {category.name[currentLocale] || category.name['en'] || category.name['id']}
             </button>
           ))
         }
@@ -975,7 +783,7 @@ const page = content[currentLocale] || content['en'] || content['id']!;
         id="asmaul-husna-grid"
       >
         {
-          asmaulHusna.slice(0, 50).map((name) => (
+          asmaulHusna.map((name) => (
             <div
               class="bg-white rounded-xl p-4 border border-accent-subtle hover:shadow-md transition-all duration-200 cursor-pointer group"
               data-category={name.category}
@@ -998,8 +806,8 @@ const page = content[currentLocale] || content['en'] || content['id']!;
                 {name.transliteration}
               </h3>
               <p class="text-sm text-secondary text-center">
-                {/* Type-safe access */}
-                {name.meaning[currentLocale] || name.meaning['id']}
+                {/* Fallback translation */}
+                {name.meaning[currentLocale] || name.meaning['en'] || name.meaning['id']}
               </p>
               <div class="mt-3 flex justify-center">
                 <button class="text-primary hover:text-accent-dark">
@@ -1115,7 +923,7 @@ const page = content[currentLocale] || content['en'] || content['id']!;
                 {page.spiritualDesc}
               </p>
               <ul class="text-secondary text-sm space-y-1">
-                {page.spiritualList.map(item => (
+                {page.spiritualList.map((item: string) => (
                   <li>• {item}</li>
                 ))}
               </ul>
@@ -1143,7 +951,7 @@ const page = content[currentLocale] || content['en'] || content['id']!;
             {page.methodTitle}
           </h3>
           <ul class="space-y-2 text-secondary">
-            {page.methodList.map(item => (
+            {page.methodList.map((item: string) => (
               <li class="flex items-start">
                 <span class={`text-primary ${isRTL ? 'ml-2' : 'mr-2'}`}>•</span>
                 <span>{item}</span>
@@ -1157,7 +965,7 @@ const page = content[currentLocale] || content['en'] || content['id']!;
             {page.practiceTitle}
           </h3>
           <ul class="space-y-2 text-secondary">
-            {page.practiceList.map(item => (
+            {page.practiceList.map((item: string) => (
               <li class="flex items-start">
                 <span class={`text-primary ${isRTL ? 'ml-2' : 'mr-2'}`}>•</span>
                 <span>{item}</span>
